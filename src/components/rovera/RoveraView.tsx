@@ -1484,9 +1484,18 @@ export default function RoveraView() {
           <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
             About the Master Developer
           </p>
-          <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-medium tracking-[-0.05em] text-zinc-950 leading-[1.04]">
-            Where Luxury Find Its Address
-          </h2>
+          <div className="flex justify-center px-1 sm:px-2 py-1">
+            <h2 className="sr-only">Where Luxury Find Its Address</h2>
+            <Image
+              src="/images/rovera/where-luxury-chrome.png"
+              alt="Where Luxury Find Its Address"
+              width={1336}
+              height={157}
+              quality={90}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 680px, 780px"
+              className="w-full max-w-[340px] sm:max-w-[560px] md:max-w-[680px] lg:max-w-[780px] h-auto object-contain select-none pointer-events-none"
+            />
+          </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
             STTHIRA Developments Private Limited is an elite luxury plotted real estate developer in India. Founded on the bedrock principle of institutional permanence, forensic legal clarity, and understated brutalist architectural restraint. ROVERA represents our premier plotted sanctuary in North Bangalore.
           </p>
