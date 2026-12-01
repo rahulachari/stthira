@@ -52,7 +52,7 @@ export default function PartnershipBanner() {
               />
             </div>
             <span className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-neutral-500 font-sans -mt-2">
-              Featured Flagship • 3 Acres Enclave
+              New Plotted Initiative • Coming Soon
             </span>
           </Link>
         </div>

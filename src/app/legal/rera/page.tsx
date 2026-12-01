@@ -12,9 +12,9 @@ export default function ReraDisclosuresPage() {
   const rovera = DEVELOPMENTS[0];
 
   return (
-    <div className="bg-white text-neutral-900 pt-24">
+    <div className="bg-white text-neutral-900">
       {/* Header */}
-      <section className="bg-black text-white py-20 sm:py-28 border-b border-neutral-900">
+      <section className="bg-black text-white pt-32 pb-20 sm:pt-36 sm:pb-28 border-b border-neutral-900">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <Link
             href="/"
@@ -47,46 +47,38 @@ export default function ReraDisclosuresPage() {
           </p>
         </div>
 
-        {/* Project By Project Regulatory Audit Table */}
+        {/* Corporate Pre-Launch Regulatory Framework */}
         <div className="space-y-6">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            PROJECT REGULATORY DOSSIER: ROVERA
+            NEW INITIATIVES &amp; STATUTORY TRANSPARENCY
           </h2>
           <div className="border border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4 bg-neutral-100 font-medium text-black">
               <span>Regulatory Parameter</span>
-              <span className="sm:col-span-2">Official Verified Status</span>
+              <span className="sm:col-span-2">Official Corporate Standard</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
               <span className="text-neutral-500 font-medium">Master Brand</span>
               <span className="sm:col-span-2 text-black font-medium">{rovera.brand} ({COMPANY_INFO.legalEntity})</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Development Offering</span>
-              <span className="sm:col-span-2 text-black font-medium">{rovera.name}</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Development Type</span>
-              <span className="sm:col-span-2 text-black">{rovera.category} Luxury Plotted Development</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Location</span>
-              <span className="sm:col-span-2 text-black">{rovera.location}</span>
+              <span className="text-neutral-500 font-medium">Upcoming Flagship</span>
+              <span className="sm:col-span-2 text-black font-medium">{rovera.name} — {rovera.statusBadge}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
               <span className="text-neutral-500 font-medium">RERA Registration Status</span>
               <span className="sm:col-span-2 text-black font-semibold">{rovera.reraStatus}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">RERA Registration No.</span>
+              <span className="text-neutral-500 font-medium">Regulatory Publication</span>
               <span className="sm:col-span-2 text-neutral-600">
-                Statutory dossier submitted to the regulatory authority. Official registration certificate details will be prominently displayed on this page upon formal issuance, in compliance with Section 3 &amp; 11 of the Act.
+                Official project registration numbers and sanctioned plan dossiers are published prominently upon formal issuance by the competent regulatory authority, in compliance with Section 3 &amp; 11 of the Act.
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
               <span className="text-neutral-500 font-medium">Statutory Solicitations</span>
               <span className="sm:col-span-2 text-neutral-600">
-                No bookings, financial advances, or binding allotments are accepted prior to RERA registration. This portal serves strictly for conceptual architectural review and customer interest registration.
+                No bookings, financial advances, or binding allotments are accepted prior to RERA registration. This portal serves strictly for conceptual architectural review and early interest registration.
               </span>
             </div>
           </div>

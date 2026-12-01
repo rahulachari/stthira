@@ -12,9 +12,9 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-neutral-900 pt-24">
+    <div className="bg-white text-neutral-900">
       {/* Editorial Header */}
-      <section className="bg-black text-white py-24 sm:py-32 relative overflow-hidden">
+      <section className="bg-black text-white pt-32 pb-24 sm:pt-40 sm:pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20 pointer-events-none">
           <Image
             src="/images/stthira/brand-story.jpg"
@@ -272,7 +272,7 @@ export default function AboutPage() {
             DISCOVER OUR PLOTTED DEVELOPMENTS
           </h2>
           <p className="text-neutral-400 text-sm sm:text-base font-sans font-light leading-relaxed max-w-xl mx-auto">
-            Experience ROVERA, our premier 3-acre boutique luxury plotted sanctuary on Devanahalli–Doddaballapura Road in North Bengaluru.
+            Discover STTHIRA&apos;s expanding portfolio of architectural plotted developments, anchored by our upcoming flagship initiative, ROVERA.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

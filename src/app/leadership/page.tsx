@@ -12,9 +12,9 @@ export const metadata = {
 
 export default function LeadershipPage() {
   return (
-    <div className="bg-white text-neutral-900 pt-24">
+    <div className="bg-white text-neutral-900">
       {/* Header */}
-      <section className="bg-black text-white py-24 sm:py-32 border-b border-neutral-900">
+      <section className="bg-black text-white pt-32 pb-24 sm:pt-40 sm:pb-32 border-b border-neutral-900">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-4xl space-y-6">
             <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-sans block">

@@ -23,9 +23,9 @@ export default function PhilosophyPage() {
   ];
 
   return (
-    <div className="bg-white text-neutral-900 pt-24">
+    <div className="bg-white text-neutral-900">
       {/* Editorial Hero Header */}
-      <section className="bg-black text-white py-24 sm:py-36 relative overflow-hidden border-b border-neutral-900">
+      <section className="bg-black text-white pt-32 pb-24 sm:pt-44 sm:pb-36 relative overflow-hidden border-b border-neutral-900">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
           <div className="max-w-4xl space-y-6">
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-neutral-400 font-sans">

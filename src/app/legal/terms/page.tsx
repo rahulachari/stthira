@@ -10,8 +10,8 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-white text-neutral-900 pt-24">
-      <section className="bg-black text-white py-20 sm:py-28 border-b border-neutral-900">
+    <div className="bg-white text-neutral-900">
+      <section className="bg-black text-white pt-32 pb-20 sm:pt-36 sm:pb-28 border-b border-neutral-900">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <Link
             href="/"

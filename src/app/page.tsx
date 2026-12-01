@@ -21,77 +21,39 @@ import ReelGallery from "@/components/ui/ReelGallery";
 import FlexCarousel from "@/components/ui/FlexCarousel";
 import DotMatrixNumber from "@/components/ui/DotMatrixNumber";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { DEVELOPMENTS, FAQS } from "@/lib/data";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function HomePage() {
-  const rovera = DEVELOPMENTS[0];
   const [modalOpen, setModalOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<string>("rovera-1");
+  const [openFaq, setOpenFaq] = useState<string>("stthira-1");
   const { t } = useLanguage();
 
-  // Curated 4 essential FAQs for prospective luxury plot buyers
+  // Curated 4 essential FAQs focused on STTHIRA & early registration
   const coreFaqs = [
-    {
-      id: "rovera-1",
-      q: "What is ROVERA by STTHIRA?",
-      a: "ROVERA is our flagship 3-acre boutique luxury plotted sanctuary located on Devanahalli–Doddaballapura Road in North Bengaluru, offering exclusive residential villa plots with monumental double-height entrance architecture, 100% underground utilities, and a private boutique clubhouse.",
-    },
     {
       id: "stthira-1",
       q: "What is STTHIRA's development guarantee?",
-      a: "Every STTHIRA project comes with 100% clear legal title, certified 30-year forensic legal audits by senior advocates, statutory RERA approvals, and institutional-grade infrastructure completed prior to handover.",
+      a: "Every STTHIRA project is anchored by 100% clear legal title, certified 30-year forensic legal audits by senior advocates, statutory compliance, and institutional-grade infrastructure.",
     },
     {
-      id: "rovera-3",
-      q: "Where is ROVERA located and how is connectivity?",
-      a: "ROVERA is strategically located in the high-growth North Bengaluru international corridor, approximately 18 minutes from Kempegowda International Airport (BLR), with rapid signal-free access to major tech parks, top international schools, and tertiary hospitals.",
+      id: "rovera-1",
+      q: "What is ROVERA by STTHIRA?",
+      a: "ROVERA is STTHIRA's upcoming flagship boutique plotted initiative currently in early initiation in North Bengaluru. Comprehensive particulars will be unveiled ahead of formal launch.",
+    },
+    {
+      id: "legal-1",
+      q: "How does STTHIRA verify land titles and statutory approvals?",
+      a: "Every land parcel undergoes exhaustive 30-year forensic title due diligence and cadastral verification prior to launch, with complete transparency in regulatory disclosures.",
     },
     {
       id: "buying-1",
-      q: "How can I schedule a private site walkthrough?",
-      a: "You can click 'Enquire Now' or connect directly on WhatsApp with our concierge desk. Our relationship directors arrange private, chauffeured site visits and one-on-one legal title walkthroughs.",
+      q: "How can I register early interest or connect with STTHIRA?",
+      a: "You can click 'Enquire Now' or connect directly on WhatsApp with our advisory desk to receive priority launch updates and private consultation slots.",
     },
   ];
 
   // Visual Curation Items for React Bits FlexCarousel
   const architecturalArchiveItems = [
-    {
-      src: "/images/rovera/rovera-avenues.jpg",
-      alt: "50-Foot Tree-Lined Arterial Boulevards",
-      title: "Arterial Boulevards",
-      subtitle: "50-Ft Tree Canopy • Underground Electrical Grid",
-    },
-    {
-      src: "/images/rovera/rovera-clubhouse.jpg",
-      alt: "The Monolith Club Pavilion",
-      title: "The Monolith Club",
-      subtitle: "20,000 Sq.Ft Concrete & Flamed Basalt Architecture",
-    },
-    {
-      src: "/images/rovera/rovera-wellness-pavilion.jpg",
-      alt: "Aura Vitality Spa & Wellness Pavilion",
-      title: "Vitality Spa Pavilion",
-      subtitle: "Flamed Granite & Slatted Teak Zen Sanctuary",
-    },
-    {
-      src: "/images/stthira/aerial-view.jpg",
-      alt: "42+ Acre Master Plan Matrix",
-      title: "Master Plan Matrix",
-      subtitle: "42+ Acre Plotted Enclave • 186 Curated Villa Parcels",
-    },
-    {
-      src: "/images/stthira/landscape-nature.jpg",
-      alt: "The Forest Spine Conserved Bioswales",
-      title: "The Forest Spine",
-      subtitle: "3+ Acres Native Woodland • Rainwater Aquifers",
-    },
-    {
-      src: "/images/stthira/lifestyle-amenities.jpg",
-      alt: "Zenith Championship Sports Arena",
-      title: "Zenith Sports Arena",
-      subtitle: "Plexicushion Tennis Court • Glass Padel Court",
-    },
     {
       src: "/images/stthira/entrance-structure.jpg",
       alt: "Monumental Entrance Gateways",
@@ -103,6 +65,30 @@ export default function HomePage() {
       alt: "Architectural Permanence & Structural Honesty",
       title: "Structural Permanence",
       subtitle: "Timeless Plotted Living • Generational Wealth",
+    },
+    {
+      src: "/images/stthira/landscape-nature.jpg",
+      alt: "Conserved Native Woodland & Bioswales",
+      title: "Native Ecological Spines",
+      subtitle: "Preserved Flora • Rainwater Aquifers",
+    },
+    {
+      src: "/images/stthira/aerial-view.jpg",
+      alt: "Master Plan Matrix",
+      title: "Master Plan Discipline",
+      subtitle: "Institutional Layout Planning • Wide Avenues",
+    },
+    {
+      src: "/images/stthira/brand-story.jpg",
+      alt: "Sculptural Concrete & Natural Stone",
+      title: "Monolithic Restraint",
+      subtitle: "Board-Formed Concrete • Architectural Purity",
+    },
+    {
+      src: "/images/stthira/lifestyle-amenities.jpg",
+      alt: "Curated Community & Wellness Zones",
+      title: "Wellness & Open Skies",
+      subtitle: "Low-Density Living • Quietude by Design",
     },
   ];
 
@@ -212,55 +198,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03. FEATURED MASTER DEVELOPMENT: ROVERA (North Bengaluru) */}
+      {/* 03. UPCOMING INITIATIVE TEASER: ROVERA (Concise — Full experience on ROVERA showcase) */}
       <section id="rovera" className="py-20 sm:py-28 bg-[#fafafa] border-b border-neutral-200">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 pb-6 border-b border-neutral-200">
             <div>
               <span className="text-xs uppercase tracking-[0.25em] text-neutral-500 block mb-1 font-medium">
-                Featured Flagship Estate
+                New Plotted Initiative
               </span>
               <h2 className="font-editorial text-3xl sm:text-5xl uppercase tracking-tight text-black font-light">
                 ROVERA • NORTH BENGALURU
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
+            <Link
+              href="/developments/rovera"
               className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded text-xs uppercase tracking-widest font-semibold hover:bg-neutral-800 transition-colors cursor-pointer self-start sm:self-auto shadow"
             >
-              <span>Download Brochure</span>
+              <span>Visit ROVERA</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
           </div>
 
-          {/* Large Visual Card */}
+          {/* Minimal Upcoming Card */}
           <div className="bg-white border border-neutral-200 rounded-xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
             {/* Project Image */}
-            <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[420px] bg-neutral-900">
+            <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] bg-neutral-900">
               <Image
-                src={rovera.coverImage || "/images/stthira/hero-cinematic.jpg"}
-                alt="ROVERA Master Plotted Community"
+                src="/images/stthira/modern-architecture.jpg"
+                alt="ROVERA by STTHIRA — Upcoming Initiative"
                 fill
                 priority
                 className="object-cover object-center grayscale contrast-115 hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute top-4 left-4 bg-black text-white px-3 py-1.5 rounded text-[10px] uppercase tracking-widest font-semibold shadow">
-                Now Enquiring — Phase 1
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 bg-black/75 backdrop-blur-md p-4 rounded text-white flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase tracking-widest text-neutral-400 block">
-                    Strategic Corridor
-                  </span>
-                  <span className="text-sm font-medium">
-                    18 Mins to Kempegowda International Airport (BLR)
-                  </span>
-                </div>
+                New Initiative • Coming Soon
               </div>
             </div>
 
-            {/* Project Quick Overview */}
+            {/* Concise Brand Summary */}
             <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="relative h-9 w-32">
@@ -273,41 +248,8 @@ export default function HomePage() {
                 </div>
 
                 <p className="text-neutral-600 text-sm leading-relaxed font-light">
-                  An exclusive 3-acre boutique luxury plotted sanctuary featuring 24 bespoke residential parcels, monumental double-height entrance architecture, 100% underground utilities, and serene tree-lined boulevards on Devanahalli–Doddaballapura Road.
+                  ROVERA marks STTHIRA&apos;s upcoming flagship plotted development in North Bengaluru. Currently in its early initiation stage, complete architectural details and launch milestones will be shared soon.
                 </p>
-
-                {/* 4 Quick Key Numbers in Dot Matrix Display */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className="p-3 bg-neutral-50 rounded border border-neutral-200">
-                    <span className="text-neutral-400 text-[10px] uppercase tracking-wider block mb-1">Total Acreage</span>
-                    <div className="flex items-center gap-1.5">
-                      <DotMatrixNumber value="3" size="xs" color="#111111" inactiveColor="rgba(0,0,0,0.08)" />
-                      <span className="text-xs font-semibold text-neutral-800 font-sans">Acres</span>
-                    </div>
-                  </div>
-                  <div className="p-3 bg-neutral-50 rounded border border-neutral-200">
-                    <span className="text-neutral-400 text-[10px] uppercase tracking-wider block mb-1">Plot Count</span>
-                    <div className="flex items-center gap-1.5">
-                      <DotMatrixNumber value="24" size="xs" color="#111111" inactiveColor="rgba(0,0,0,0.08)" />
-                      <span className="text-xs font-semibold text-neutral-800 font-sans">Plots</span>
-                    </div>
-                  </div>
-                  <div className="p-3 bg-neutral-50 rounded border border-neutral-200">
-                    <span className="text-neutral-400 text-[10px] uppercase tracking-wider block mb-1">Plot Sizes</span>
-                    <div className="flex items-center flex-wrap gap-1">
-                      <DotMatrixNumber value="1,500" size="xs" color="#111111" inactiveColor="rgba(0,0,0,0.08)" />
-                      <span className="text-xs text-neutral-400 font-sans">–</span>
-                      <DotMatrixNumber value="4,000+" size="xs" color="#111111" inactiveColor="rgba(0,0,0,0.08)" />
-                      <span className="text-[10px] font-semibold text-neutral-700 font-sans">sq ft</span>
-                    </div>
-                  </div>
-                  <div className="p-3 bg-neutral-50 rounded border border-neutral-200">
-                    <span className="text-neutral-400 text-[10px] uppercase tracking-wider block mb-1">Statutory Status</span>
-                    <span className="text-xs font-bold text-neutral-900 font-doto tracking-widest uppercase">
-                      RERA Approved
-                    </span>
-                  </div>
-                </div>
               </div>
 
               {/* Action Buttons */}
@@ -317,13 +259,13 @@ export default function HomePage() {
                   onClick={() => setModalOpen(true)}
                   className="flex-1 bg-black text-white py-3.5 px-5 rounded text-xs uppercase tracking-widest font-semibold hover:bg-neutral-800 transition-colors text-center cursor-pointer shadow"
                 >
-                  Schedule Site Visit
+                  Register Early Interest
                 </button>
                 <Link
                   href="/developments/rovera"
                   className="flex-1 border border-neutral-300 text-neutral-800 py-3.5 px-5 rounded text-xs uppercase tracking-widest font-semibold hover:border-black hover:text-black transition-colors text-center flex items-center justify-center gap-1.5"
                 >
-                  <span>View Details</span>
+                  <span>Explore ROVERA</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -364,7 +306,7 @@ export default function HomePage() {
               href="/gallery"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-neutral-300 hover:text-white transition-colors"
             >
-              <span>Explore Gallery ({rovera.galleryImages.length} Plates)</span>
+              <span>Explore Architectural Gallery</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -493,8 +435,8 @@ export default function HomePage() {
               <h2 className="font-editorial text-3xl sm:text-4xl uppercase tracking-tight text-black font-light leading-tight">
                 LET&apos;S CONNECT
               </h2>
-              <p className="text-neutral-600 text-sm leading-relaxed font-light">
-                Speak directly with a senior relationship manager to review ROVERA plot layouts, pricing, and certified legal title dossiers.
+                <p className="text-neutral-600 text-sm leading-relaxed font-light">
+                Speak directly with our senior relationship directors to learn about STTHIRA&apos;s institutional land philosophy, governance standards, and upcoming initiatives.
               </p>
               <div className="pt-3 border-t border-neutral-200">
                 <span className="text-[10px] uppercase tracking-widest text-neutral-500 block">
@@ -513,7 +455,7 @@ export default function HomePage() {
 
             {/* Right Clean 3-Field Form */}
             <div className="md:col-span-7">
-              <EnquiryForm defaultDevelopment="ROVERA (North Bengaluru)" className="bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl border-neutral-200/90" />
+              <EnquiryForm defaultDevelopment="STTHIRA Portfolio Enquiry" className="bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl border-neutral-200/90" />
             </div>
           </div>
         </div>
@@ -523,7 +465,7 @@ export default function HomePage() {
       <EnquiryModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        projectName="ROVERA (North Bengaluru)"
+        projectName="STTHIRA Portfolio Enquiry"
       />
     </div>
   );

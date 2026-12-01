@@ -55,7 +55,7 @@ export default function Header() {
       hasDropdown: true,
       subItems: [
         { name: "All Developments", href: "/developments", badge: "Portfolio" },
-        { name: "ROVERA", href: "/developments/rovera", badge: "Featured • Phase 1" },
+        { name: "ROVERA", href: "/developments/rovera", badge: "New Initiative" },
         { name: "STTHIRA TERRA", href: "/developments/terra", badge: "Eco-Sanctuary" },
       ],
     },
@@ -70,7 +70,7 @@ export default function Header() {
       hasDropdown: true,
       subItems: [
         { name: "All Developments", href: "/developments", badge: "Portfolio" },
-        { name: "ROVERA", href: "/developments/rovera", badge: "Featured • Phase 1" },
+        { name: "ROVERA", href: "/developments/rovera", badge: "New Initiative" },
         { name: "STTHIRA TERRA", href: "/developments/terra", badge: "Eco-Sanctuary" },
       ],
     },
@@ -112,8 +112,8 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-30 transition-colors duration-300 py-3 sm:py-4 ${
           isRovera
             ? "bg-transparent border-none text-white pointer-events-none"
-            : scrolled
-            ? "bg-black/80 backdrop-blur-md text-white border-b border-neutral-900"
+            : scrolled || pathname !== "/"
+            ? "bg-black/95 backdrop-blur-md text-white border-b border-neutral-900"
             : "bg-transparent text-white"
         }`}
       >

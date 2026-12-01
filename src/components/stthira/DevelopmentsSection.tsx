@@ -76,7 +76,7 @@ export default function DevelopmentsSection() {
               </h3>
             </div>
             <p className="text-xs font-sans text-neutral-400 mt-2 line-clamp-1">
-              Boutique 3-Acre Plotted Sanctuary • Devanahalli–Doddaballapura Road
+              New Plotted Initiative • Coming Soon
             </p>
           </button>
 

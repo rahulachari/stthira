@@ -111,7 +111,7 @@ export default function CinematicHero() {
       <EnquiryModal
         isOpen={enquiryOpen}
         onClose={() => setEnquiryOpen(false)}
-        projectName="ROVERA (North Bengaluru)"
+        projectName="STTHIRA Portfolio Enquiry"
       />
     </section>
   );

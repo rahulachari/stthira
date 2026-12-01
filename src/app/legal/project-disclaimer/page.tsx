@@ -3,17 +3,16 @@ import { ArrowLeft } from "lucide-react";
 import { COMPANY_INFO, DEVELOPMENTS } from "@/lib/data";
 
 export const metadata = {
-  title: "Project Disclaimer — ROVERA & Developments Portfolio | STTHIRA",
+  title: "Project Disclaimer — Developments Portfolio | STTHIRA",
   description:
-    "Statutory project disclaimer regarding ROVERA and plotted developments offered by STTHIRA Developments Private Limited.",
+    "Statutory project disclaimer regarding upcoming plotted developments offered by STTHIRA Developments Private Limited.",
 };
 
 export default function ProjectDisclaimerPage() {
-  const rovera = DEVELOPMENTS[0];
 
   return (
-    <div className="bg-white text-neutral-900 pt-24">
-      <section className="bg-black text-white py-20 sm:py-28 border-b border-neutral-900">
+    <div className="bg-white text-neutral-900">
+      <section className="bg-black text-white pt-32 pb-20 sm:pt-36 sm:pb-28 border-b border-neutral-900">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <Link
             href="/"
@@ -29,7 +28,7 @@ export default function ProjectDisclaimerPage() {
             PROJECT &amp; MARKETING DISCLAIMER
           </h1>
           <p className="font-sans text-neutral-400 text-xs sm:text-sm mt-3 uppercase tracking-wider">
-            STTHIRA Plotted Developments Portfolio • ROVERA Showcase
+            STTHIRA Plotted Developments Portfolio
           </p>
         </div>
       </section>
@@ -40,16 +39,16 @@ export default function ProjectDisclaimerPage() {
             01. CORPORATE BRAND &amp; PROJECT HIERARCHY
           </h2>
           <p>
-            <strong>STTHIRA</strong> ({COMPANY_INFO.legalEntity}) is the primary master development corporate identity. <strong>ROVERA</strong> is an individual luxury plotted development offering executed under the ownership and development parentage of STTHIRA. All communications, marketing dockets, agreements, and corporate governance originate from STTHIRA.
+            <strong>STTHIRA</strong> ({COMPANY_INFO.legalEntity}) is the primary master development corporate identity. Individual residential developments initiated under STTHIRA, including our upcoming flagship initiative <strong>ROVERA</strong>, operate under the ownership, governance, and corporate parentage of STTHIRA.
           </p>
         </div>
 
         <div className="space-y-4">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            02. STATUTORY SANCTIONS &amp; SPECIFICATIONS
+            02. CONCEPTUAL OVERVIEW &amp; SPECIFICATIONS
           </h2>
           <p>
-            The project specifications, amenities, road widths, landscaping installations, clubhouse facilities, and plot configurations described for ROVERA reflect the approved master plan and conceptual architectural master guidelines.
+            All architectural renders, master plan visuals, landscape installations, and conceptual specifications displayed across upcoming initiatives are purely indicative and subject to statutory planning sanctions.
           </p>
           <p>
             STTHIRA reserves the statutory prerogative to effect reasonable alterations or modifications as may be directed by statutory competent authorities or architectural consultants during ongoing execution.

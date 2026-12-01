@@ -23,7 +23,7 @@ export default function TerraProjectPage() {
   const project = DEVELOPMENTS.find((d) => d.slug === "terra") || DEVELOPMENTS[1];
 
   return (
-    <div className="bg-white text-neutral-900 pt-20">
+    <div className="bg-white text-neutral-900">
       {/* 01. FULL-SCREEN CINEMATIC PROJECT HERO */}
       <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center overflow-hidden bg-black text-white">
         <div className="absolute inset-0 z-0">
