@@ -111,7 +111,7 @@ export default function TerraProjectPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-neutral-100 border border-neutral-200 p-8 sm:p-12 space-y-8">
+            <div className="lg:col-span-7 bg-white border border-neutral-200 p-8 sm:p-12 space-y-8">
               <h3 className="font-editorial text-2xl uppercase tracking-wider text-black">
                 CONCEPTUAL SPECIFICATIONS
               </h3>

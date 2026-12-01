@@ -114,7 +114,7 @@ export default function ContactPage() {
             </div>
 
             {/* Interactive Map Visual */}
-            <div className="border border-neutral-300 bg-neutral-100 p-4 space-y-3">
+            <div className="border border-neutral-200 bg-white p-4 space-y-3 shadow-xs">
               <div className="flex items-center justify-between text-xs uppercase tracking-widest text-neutral-500 font-sans">
                 <span>Headquarters Location Map</span>
                 <Globe className="w-3.5 h-3.5" />

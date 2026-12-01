@@ -50,7 +50,7 @@ export default function JournalPage() {
       </section>
 
       {/* Filter and Search Bar */}
-      <section className="py-12 border-b border-neutral-200 bg-neutral-50">
+      <section className="py-12 border-b border-neutral-200 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Search Input */}
@@ -115,7 +115,7 @@ export default function JournalPage() {
             {filtered.map((article) => (
               <article
                 key={article.slug}
-                className="group flex flex-col justify-between border border-neutral-200 bg-neutral-50 hover:bg-white hover:border-black transition-all duration-300 shadow-sm hover:shadow-lg"
+                className="group flex flex-col justify-between border border-neutral-200 bg-white hover:bg-white hover:border-black transition-all duration-300 shadow-sm hover:shadow-lg"
               >
                 <div>
                   <div className="relative aspect-[16/10] overflow-hidden bg-neutral-200">

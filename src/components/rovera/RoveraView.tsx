@@ -642,7 +642,7 @@ export default function RoveraView() {
       </section>
 
       {/* 03. SECTION: PROJECT SNAPSHOT (#snapshot) — EXACT IMAGE 2 DESIGN */}
-      <section id="snapshot" className="py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
+      <section id="snapshot" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="max-w-2xl">
@@ -735,7 +735,7 @@ export default function RoveraView() {
       </section>
 
       {/* 05. SECTION: ARCHITECTURAL STATEMENT & DOUBLE-HEIGHT GATES (#gates) */}
-      <section id="gates" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="gates" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-14">
             <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
@@ -838,7 +838,7 @@ export default function RoveraView() {
 
 
       {/* 07. SECTION: WHY ROVERA (#why-rovera) */}
-      <section id="why-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="why-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12 sm:mb-16">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
@@ -953,7 +953,7 @@ export default function RoveraView() {
       </section>
 
       {/* 09. SECTION: GALLERY (#gallery) — DIRECT FROM LAGOS.CO.IN */}
-      <section id="gallery" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="gallery" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-10 text-center mx-auto">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
@@ -1024,7 +1024,7 @@ export default function RoveraView() {
       </section>
 
       {/* 11. SECTION: MASTER PLAN (#master-plan) */}
-      <section id="master-plan" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="master-plan" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#d09800] mb-2">
@@ -1069,22 +1069,22 @@ export default function RoveraView() {
 
             {/* Plot Configuration Highlights Bar */}
             <div className="mt-6 pt-6 border-t border-zinc-100 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-              <div className="p-4 bg-[#fafaf8] rounded-xl border border-zinc-200/80">
+              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
                 <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Courtyard Plot</span>
                 <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">1,500 Sq.Ft</span>
                 <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">30&apos; × 50&apos; • 6 Plots</span>
               </div>
-              <div className="p-4 bg-[#fafaf8] rounded-xl border border-zinc-200/80">
+              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
                 <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Signature Plot</span>
                 <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">2,400 Sq.Ft</span>
                 <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">40&apos; × 60&apos; • 12 Plots</span>
               </div>
-              <div className="p-4 bg-[#fafaf8] rounded-xl border border-zinc-200/80">
+              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
                 <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Grand Estate</span>
                 <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">3,500 Sq.Ft</span>
                 <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">50&apos; × 70&apos; • 4 Plots</span>
               </div>
-              <div className="p-4 bg-[#fafaf8] rounded-xl border border-zinc-200/80">
+              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
                 <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Bespoke Corner</span>
                 <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">4,800 Sq.Ft</span>
                 <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">Dual-Road • 2 Plots</span>
@@ -1118,7 +1118,7 @@ export default function RoveraView() {
       </section>
 
       {/* 12. SECTION: PROJECT WALKTHROUGH VIDEO (#walkthrough) */}
-      <section ref={walkthroughSectionRef} id="walkthrough" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section ref={walkthroughSectionRef} id="walkthrough" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#d09800] mb-2">
@@ -1183,7 +1183,7 @@ export default function RoveraView() {
 
 
       {/* 14. SECTION: LOCATION & CONNECTIVITY (#location / #connected) */}
-      <section id="location" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="location" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12">
             <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
@@ -1286,7 +1286,7 @@ export default function RoveraView() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 bg-[#fafaf8] border border-zinc-200 rounded-2xl space-y-4">
+            <div className="p-8 bg-white border border-zinc-200 rounded-2xl space-y-4">
               <p className="text-zinc-700 text-sm sm:text-base leading-relaxed italic font-light">
                 &ldquo;Plotted developments in North Bangalore are usually either sprawling crowded layouts or remote farmland without civil infrastructure. ROVERA hits the exact sweet spot — an intimate 3-acre gated sanctuary with double-height gates, institutional underground piping, and complete freehold ownership.&rdquo;
               </p>
@@ -1299,7 +1299,7 @@ export default function RoveraView() {
               </div>
             </div>
 
-            <div className="p-8 bg-[#fafaf8] border border-zinc-200 rounded-2xl space-y-4">
+            <div className="p-8 bg-white border border-zinc-200 rounded-2xl space-y-4">
               <p className="text-zinc-700 text-sm sm:text-base leading-relaxed italic font-light">
                 &ldquo;Our vision at STTHIRA is unapologetic: create generational plotted estates that outlast market cycles. We limit ROVERA to just 24 families to protect their solitude, their capital, and their architectural sovereignty.&rdquo;
               </p>
@@ -1316,7 +1316,7 @@ export default function RoveraView() {
       </section>
 
       {/* 16. SECTION: PRICING & PAYMENT STRUCTURE (#pricing) — EXACT LAGOS DESIGN */}
-      <section id="pricing" className="py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
+      <section id="pricing" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12 sm:mb-14">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
@@ -1454,7 +1454,7 @@ export default function RoveraView() {
                   <button
                     type="button"
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 sm:p-6 bg-[#fafaf8] hover:bg-zinc-100 flex items-center justify-between gap-4 transition-colors cursor-pointer"
+                    className="w-full text-left p-5 sm:p-6 bg-white hover:bg-zinc-100 flex items-center justify-between gap-4 transition-colors cursor-pointer"
                   >
                     <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950 tracking-[-0.02em]">
                       {faq.question}
@@ -1476,7 +1476,7 @@ export default function RoveraView() {
       </section>
 
       {/* 18. SECTION: ABOUT THE DEVELOPER (#about-stthira) */}
-      <section id="about-stthira" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section id="about-stthira" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
           <div className="flex justify-center">
             <StthiraEmblem className="text-zinc-950 w-10 h-12" />
@@ -1538,7 +1538,7 @@ export default function RoveraView() {
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="Enter your name"
-                      className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white/75 backdrop-blur-xs text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
+                      className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
                     />
                   </div>
 
@@ -1570,7 +1570,7 @@ export default function RoveraView() {
                           setFormPhone(digitsOnly);
                         }}
                         placeholder="10-digit mobile number"
-                        className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white/75 backdrop-blur-xs text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
+                        className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
                       />
                       {formPhone.length > 0 && formPhone.length < 10 && (
                         <p className="text-[11px] text-amber-600 mt-1 pl-1 font-mono">
@@ -1590,7 +1590,7 @@ export default function RoveraView() {
                         value={formEmail}
                         onChange={(e) => setFormEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white/75 backdrop-blur-xs text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
+                        className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
                       />
                     </div>
                   </div>
@@ -1602,7 +1602,7 @@ export default function RoveraView() {
                     <select
                       value={formConfig}
                       onChange={(e) => setFormConfig(e.target.value)}
-                      className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white/75 backdrop-blur-xs text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
+                      className="w-full h-12 px-4 rounded-xl border border-zinc-300/80 bg-white text-zinc-900 text-base sm:text-sm focus:outline-hidden focus:border-[#d09800] focus:bg-white transition-all shadow-2xs"
                     >
                       <option value="Courtyard Villa Parcel (1,500 Sq.Ft)">Courtyard Villa Parcel (1,500 Sq.Ft)</option>
                       <option value="Signature Sanctuary Plot (2,400 Sq.Ft)">Signature Sanctuary Plot (2,400 Sq.Ft)</option>

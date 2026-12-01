@@ -18,11 +18,11 @@
   :root {
     --background: #FFFFFF;
     --foreground: #111111;
-    --muted: #F5F5F3;
+    --muted: #FFFFFF;
     --muted-foreground: #737373;
     --border: #E5E5E5;
     --input: #E5E5E5;
-    --secondary-bg: #F5F5F3;
+    --secondary-bg: #FFFFFF;
     --dark-charcoal: #171717;
     --secondary-text: #777777;
     --border-color: #DADADA;

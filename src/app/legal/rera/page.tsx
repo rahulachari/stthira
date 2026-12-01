@@ -37,7 +37,7 @@ export default function ReraDisclosuresPage() {
 
       {/* RERA Policy Body */}
       <section className="py-20 max-w-4xl mx-auto px-6 sm:px-8 font-sans text-neutral-800 text-sm sm:text-base leading-relaxed font-light space-y-10">
-        <div className="bg-neutral-50 border-l-4 border-black p-6 sm:p-8 space-y-3">
+        <div className="bg-white border-l-4 border-black p-6 sm:p-8 space-y-3">
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-black font-semibold">
             <ShieldCheck className="w-4 h-4" />
             <span>Corporate Compliance Statement</span>
@@ -53,7 +53,7 @@ export default function ReraDisclosuresPage() {
             NEW INITIATIVES &amp; STATUTORY TRANSPARENCY
           </h2>
           <div className="border border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4 bg-neutral-100 font-medium text-black">
+            <div className="grid grid-cols-1 sm:grid-cols-3 p-4 bg-white font-medium text-black">
               <span>Regulatory Parameter</span>
               <span className="sm:col-span-2">Official Corporate Standard</span>
             </div>
@@ -113,7 +113,7 @@ export default function ReraDisclosuresPage() {
         </div>
 
         {/* RERA Official Portal Link Notice */}
-        <div className="p-6 bg-neutral-100 border border-neutral-300 text-xs text-neutral-700 space-y-2">
+        <div className="p-6 bg-white border border-neutral-300 text-xs text-neutral-700 space-y-2">
           <p className="font-medium text-black uppercase tracking-wider">
             Official Regulatory Verification:
           </p>

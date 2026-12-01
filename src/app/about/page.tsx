@@ -134,7 +134,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 border border-neutral-200 space-y-4 bg-neutral-50">
+            <div className="p-8 border border-neutral-200 space-y-4 bg-white shadow-xs">
               <span className="font-mono text-xs text-neutral-500 block">01 / INTEGRITY</span>
               <h3 className="font-editorial text-2xl uppercase tracking-wide text-black">
                 Fiduciary Transparency
@@ -144,7 +144,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-8 border border-neutral-200 space-y-4 bg-neutral-50">
+            <div className="p-8 border border-neutral-200 space-y-4 bg-white shadow-xs">
               <span className="font-mono text-xs text-neutral-500 block">02 / RESTRAINT</span>
               <h3 className="font-editorial text-2xl uppercase tracking-wide text-black">
                 Architectural Discipline
@@ -154,7 +154,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="p-8 border border-neutral-200 space-y-4 bg-neutral-50">
+            <div className="p-8 border border-neutral-200 space-y-4 bg-white shadow-xs">
               <span className="font-mono text-xs text-neutral-500 block">03 / STEWARDSHIP</span>
               <h3 className="font-editorial text-2xl uppercase tracking-wide text-black">
                 Ecological Reverence
@@ -168,7 +168,7 @@ export default function AboutPage() {
       </section>
 
       {/* 06, 07 & 08: APPROACH TO LAND & QUALITY */}
-      <section className="py-24 sm:py-32 bg-neutral-100 border-b border-neutral-200">
+      <section className="py-24 sm:py-32 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 relative aspect-[4/3] bg-neutral-900 border border-neutral-300 overflow-hidden shadow-xl">

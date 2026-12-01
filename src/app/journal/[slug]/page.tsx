@@ -112,7 +112,7 @@ export default async function JournalArticlePage({
         </div>
 
         {/* Corporate Editorial Note */}
-        <div className="mt-16 p-8 bg-neutral-50 border border-neutral-200 space-y-3">
+        <div className="mt-16 p-8 bg-white border border-neutral-200 space-y-3">
           <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-sans block">
             STTHIRA Research &amp; Legal Standard
           </span>
@@ -123,7 +123,7 @@ export default async function JournalArticlePage({
       </div>
 
       {/* Related Publications */}
-      <section className="py-20 bg-neutral-100 border-t border-neutral-200">
+      <section className="py-20 bg-white border-t border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="border-b border-neutral-200 pb-6 mb-12 flex items-center justify-between">
             <h3 className="font-editorial text-3xl uppercase tracking-wider text-black">

@@ -65,7 +65,7 @@ export default function DevelopmentsPage() {
           {filtered.map((dev) => (
             <div
               key={dev.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center border border-neutral-200 p-6 sm:p-12 bg-neutral-50 hover:border-black transition-all duration-500 group shadow-sm hover:shadow-xl"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center border border-neutral-200 p-6 sm:p-12 bg-white hover:border-black transition-all duration-500 group shadow-sm hover:shadow-xl"
             >
               {/* Media Preview */}
               <div className="lg:col-span-7 relative aspect-[16/10] bg-neutral-900 overflow-hidden border border-neutral-300">
@@ -159,7 +159,7 @@ export default function DevelopmentsPage() {
       </section>
 
       {/* Scalability Notice & Fiduciary Statement */}
-      <section className="py-20 bg-neutral-100 border-t border-neutral-200">
+      <section className="py-20 bg-white border-t border-neutral-200">
         <div className="max-w-4xl mx-auto px-6 text-center space-y-4">
           <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-sans block">
             Future Development Pipeline

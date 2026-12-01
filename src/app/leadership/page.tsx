@@ -93,7 +93,7 @@ export default function LeadershipPage() {
               </div>
 
               {/* Leadership Message Quote */}
-              <div className="bg-neutral-50 border-l-4 border-black p-6 sm:p-8 space-y-2">
+              <div className="bg-white border-l-4 border-black p-6 sm:p-8 space-y-2">
                 <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-sans block">
                   Leadership Message
                 </span>
@@ -116,7 +116,7 @@ export default function LeadershipPage() {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans text-neutral-800">
                   {LEADERSHIP_INFO.governanceCommitments.map((item) => (
-                    <div key={item} className="flex items-center gap-2 p-3 bg-neutral-50 border border-neutral-200">
+                    <div key={item} className="flex items-center gap-2 p-3 bg-white border border-neutral-200">
                       <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
                       <span>{item}</span>
                     </div>
@@ -132,7 +132,7 @@ export default function LeadershipPage() {
       <PartnershipBanner />
 
       {/* Corporate Stewardship Principles */}
-      <section className="py-24 bg-neutral-100 border-b border-neutral-200">
+      <section className="py-24 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-3xl mb-16">
             <span className="text-xs uppercase tracking-[0.3em] text-neutral-500 font-sans block mb-2">

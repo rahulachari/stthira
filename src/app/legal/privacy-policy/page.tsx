@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
           <p>
             For any inquiries, requests for data erasure, or grievances under the DPDP Act, please address correspondence to our designated Data Protection &amp; Compliance Officer:
           </p>
-          <div className="p-6 bg-neutral-100 border border-neutral-200 text-xs sm:text-sm font-sans space-y-1">
+          <div className="p-6 bg-white border border-neutral-200 text-xs sm:text-sm font-sans space-y-1">
             <p><strong>Compliance Officer:</strong> Legal Secretariat &amp; Grievance Redressal</p>
             <p><strong>Corporate Entity:</strong> {COMPANY_INFO.legalEntity}</p>
             <p><strong>Address:</strong> {COMPANY_INFO.address}</p>

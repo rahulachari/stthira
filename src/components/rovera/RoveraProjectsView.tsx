@@ -827,7 +827,7 @@ export default function RoveraProjectsView() {
   ];
 
   return (
-    <div className="relative w-full bg-[#FAFAFA] text-zinc-950 min-h-screen selection:bg-[#d09800] selection:text-white font-sans antialiased">
+    <div className="relative w-full bg-white text-zinc-950 min-h-screen selection:bg-[#d09800] selection:text-white font-sans antialiased">
       {/* Yodezeen Signature Circular Cursor */}
       <YodezeenCursor />
 
@@ -864,9 +864,9 @@ export default function RoveraProjectsView() {
           Activated when a project card or plate is clicked
           ========================================================================= */}
       {selectedProject ? (
-        <section className="relative w-full min-h-screen pb-24 bg-[#FAFAFA] text-zinc-950 animate-fade-in">
+        <section className="relative w-full min-h-screen pb-24 bg-white text-zinc-950 animate-fade-in">
           {/* Top Sticky Nav */}
-          <div className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-zinc-200 py-3 sm:py-4 px-4 sm:px-12 flex items-center justify-between shadow-2xs">
+          <div className="sticky top-0 z-40 w-full bg-white border-b border-zinc-200 py-3 sm:py-4 px-4 sm:px-12 flex items-center justify-between shadow-2xs">
             <button
               type="button"
               onClick={() => setSelectedProject(null)}
@@ -1161,7 +1161,7 @@ export default function RoveraProjectsView() {
             - Top frosted blur glass overlay with smooth blur gradient
             - Frosted FILTERS card with large stacked typography (Red circle replica)
             ========================================================================= */
-        <section className="fixed inset-0 z-40 bg-[#FAFAFA] text-zinc-950 overflow-hidden select-none animate-fade-in">
+        <section className="fixed inset-0 z-40 bg-white text-zinc-950 overflow-hidden select-none animate-fade-in">
           
           {/* =====================================================================
               1. TOP FROSTED BLUR GRADIENT OVERLAY (Exact Screenshot Replica)
@@ -1370,10 +1370,10 @@ export default function RoveraProjectsView() {
             VIEW C: ALL PROJECTS STANDARD VIEW (Exact Screenshot 1 Replica)
             Clean Light Background, Minimalist Filter Row, 2 / 4 Layout Density
             ========================================================================= */
-        <section className="relative w-full min-h-screen bg-[#FAFAFA] text-zinc-950 pb-24">
+        <section className="relative w-full min-h-screen bg-white text-zinc-950 pb-24">
           
           {/* Top Architectural Navigation Bar */}
-          <header className="w-full bg-[#FAFAFA] border-b border-zinc-200/80 py-3.5 sm:py-4 px-4 sm:px-12 flex items-center justify-between">
+          <header className="w-full bg-white border-b border-zinc-200/80 py-3.5 sm:py-4 px-4 sm:px-12 flex items-center justify-between">
             <Link
               href="/developments/rovera#we-do"
               className="group inline-flex items-center gap-2 sm:gap-3 text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-zinc-600 hover:text-black transition-colors"

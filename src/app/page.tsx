@@ -199,7 +199,7 @@ export default function HomePage() {
       </section>
 
       {/* 03. UPCOMING INITIATIVE TEASER: ROVERA (Concise — Full experience on ROVERA showcase) */}
-      <section id="rovera" className="py-20 sm:py-28 bg-[#fafafa] border-b border-neutral-200">
+      <section id="rovera" className="py-20 sm:py-28 bg-white border-b border-neutral-200">
         <div className="max-w-6xl mx-auto px-6 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 pb-6 border-b border-neutral-200">
             <div>
@@ -379,7 +379,7 @@ export default function HomePage() {
       </section>
 
       {/* 08. STREAMLINED FAQ (Just 4 Core, Clear Questions) */}
-      <section className="py-20 sm:py-28 bg-[#fafafa] border-b border-neutral-200">
+      <section className="py-20 sm:py-28 bg-white border-b border-neutral-200">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <div className="text-center mb-12">
             <span className="text-xs uppercase tracking-[0.25em] text-neutral-500 font-medium block mb-1">
@@ -423,14 +423,14 @@ export default function HomePage() {
       </section>
 
       {/* 09. CLEAN ASSETZ-STYLE INLINE ENQUIRY SECTION */}
-      <section id="enquiry" className="relative py-24 sm:py-32 bg-neutral-100/40 overflow-hidden">
+      <section id="enquiry" className="relative py-24 sm:py-32 bg-white overflow-hidden">
         {/* React Bits Pro Reel Gallery: Tilted reels of images that glide as you scroll (Enquire Now section only) */}
         <ReelGallery />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Advisory Card */}
-            <div className="md:col-span-5 bg-white/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-neutral-200/90 shadow-2xl space-y-4">
+            <div className="md:col-span-5 bg-white p-8 sm:p-10 rounded-2xl border border-neutral-200/90 shadow-2xl space-y-4">
               <StthiraEmblem className="text-black w-8 h-10" />
               <h2 className="font-editorial text-3xl sm:text-4xl uppercase tracking-tight text-black font-light leading-tight">
                 LET&apos;S CONNECT
@@ -455,7 +455,7 @@ export default function HomePage() {
 
             {/* Right Clean 3-Field Form */}
             <div className="md:col-span-7">
-              <EnquiryForm defaultDevelopment="STTHIRA Portfolio Enquiry" className="bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl border-neutral-200/90" />
+              <EnquiryForm defaultDevelopment="STTHIRA Portfolio Enquiry" className="bg-white shadow-2xl rounded-2xl border-neutral-200/90" />
             </div>
           </div>
         </div>

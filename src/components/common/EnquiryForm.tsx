@@ -143,7 +143,7 @@ export default function EnquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t("form.fullname", "Name")}
-            className="w-full pl-11 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
+            className="w-full pl-11 pr-4 py-3.5 bg-white border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
           />
         </div>
 
@@ -175,7 +175,7 @@ export default function EnquiryForm({
                 setPhone(digitsOnly);
               }}
               placeholder={t("form.phone", "Contact No * (10 Digits)")}
-              className="w-full pl-11 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
+              className="w-full pl-11 pr-4 py-3.5 bg-white border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
             />
           </div>
           {phone.length > 0 && phone.length < 10 && (
@@ -195,7 +195,7 @@ export default function EnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t("form.email", "Email")}
-            className="w-full pl-11 pr-4 py-3.5 bg-neutral-50 border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
+            className="w-full pl-11 pr-4 py-3.5 bg-white border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-black focus:ring-1 focus:ring-black transition-all"
           />
         </div>
 
