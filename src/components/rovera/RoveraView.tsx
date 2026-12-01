@@ -1484,16 +1484,16 @@ export default function RoveraView() {
           <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
             About the Master Developer
           </p>
-          <div className="flex justify-center px-1 sm:px-2 py-1">
+          <div className="flex justify-center px-2 py-2">
             <h2 className="sr-only">Where Luxury Find Its Address</h2>
             <Image
               src="/images/rovera/where-luxury-chrome.png"
               alt="Where Luxury Find Its Address"
-              width={1336}
-              height={157}
+              width={900}
+              height={305}
               quality={90}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 680px, 780px"
-              className="w-full max-w-[340px] sm:max-w-[560px] md:max-w-[680px] lg:max-w-[780px] h-auto object-contain select-none pointer-events-none"
+              sizes="(max-width: 640px) 85vw, (max-width: 1024px) 460px, 520px"
+              className="w-full max-w-[290px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[520px] h-auto object-contain select-none pointer-events-none"
             />
           </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
