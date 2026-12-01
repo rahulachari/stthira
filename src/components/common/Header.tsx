@@ -109,24 +109,22 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-500 py-3 sm:py-4 ${
+        className={`fixed top-0 left-0 right-0 z-30 transition-colors duration-300 py-3 sm:py-4 ${
           isRovera
-            ? scrolled
-              ? "bg-black/35 backdrop-blur-md text-white border-b border-white/10"
-              : "bg-transparent text-white"
+            ? "bg-transparent border-none text-white pointer-events-none"
             : scrolled
             ? "bg-black/80 backdrop-blur-md text-white border-b border-neutral-900"
             : "bg-transparent text-white"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
-          {/* LEFT SIDE BRANDING: On ROVERA page, show ROVERA branding on the left! Otherwise STTHIRA */}
+          {/* LEFT SIDE BRANDING: On ROVERA page, clean floating ROVERA logo on left with zero background bar */}
           {isRovera ? (
             <Link
               href="/developments/rovera"
-              className="group flex items-center gap-3 shrink-0 mr-2 sm:mr-6 xl:mr-10 transition-opacity hover:opacity-90"
+              className="pointer-events-auto group flex items-center gap-3 shrink-0 mr-2 sm:mr-6 xl:mr-10 transition-opacity hover:opacity-90"
             >
-              <div className="relative h-7 sm:h-9 w-28 sm:w-36 select-none shrink-0">
+              <div className={`relative h-7 sm:h-9 w-28 sm:w-36 select-none shrink-0 transition-all duration-300 ${!scrolled ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}>
                 <Image
                   src="/images/rovera/rovera-logo-color.png"
                   alt="ROVERA"
@@ -221,46 +219,50 @@ export default function Header() {
             </nav>
           )}
 
-          {/* RIGHT SIDE ACTIONS */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Global Enquiry (Only shown on non-ROVERA pages; on ROVERA navbar is ultra-clean with only Menu icon) */}
+          {/* RIGHT SIDE ACTIONS: Floating capsule + dark action pill matching clean transparent layout */}
+          <div className={`flex items-center gap-2.5 sm:gap-3 ${isRovera ? "pointer-events-auto" : ""}`}>
+            {/* Global Enquiry (Only shown on non-ROVERA pages; on ROVERA navbar is ultra-clean floating pills) */}
             {!isRovera && (
               <button
                 type="button"
                 onClick={() => setEnquiryModalOpen(true)}
-                className="px-4 sm:px-5 py-2 rounded-full bg-[#d09800] hover:bg-[#b58400] text-black text-xs uppercase tracking-wider font-semibold font-mono transition-all shadow-sm cursor-pointer shrink-0"
+                className="px-4 sm:px-5 py-2 rounded-full bg-[#d09800] hover:bg-[#b58400] text-black text-xs uppercase tracking-wider font-semibold font-mono transition-colors shadow-sm cursor-pointer shrink-0"
               >
                 Enquiry
               </button>
             )}
 
-            {/* ON ROVERA: STTHIRA Branding placed on the RIGHT side */}
+            {/* ON ROVERA: Floating white pill container for STTHIRA Developments branding (readable on dark hero & light sections) */}
             {isRovera && (
               <Link
                 href="/"
-                className="hidden md:flex items-center gap-2 shrink-0 border-l border-white/20 pl-4 ml-1 transition-opacity hover:opacity-85 text-white"
+                className="hidden md:flex items-center gap-2 shrink-0 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-zinc-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.08)] px-4 py-1.5 transition-all hover:shadow-md text-zinc-950"
                 title="STTHIRA Developments (Parent Master Developer)"
               >
-                <StthiraEmblem className="text-[#C5A880] w-4 h-5 transition-transform group-hover:scale-105 shrink-0" />
+                <StthiraEmblem className="text-[#d09800] w-3.5 h-4.5 shrink-0" />
                 <div className="flex flex-col text-left">
-                  <span className="font-editorial text-xs tracking-[0.18em] font-medium uppercase text-white">
+                  <span className="font-editorial text-[11px] tracking-[0.18em] font-semibold uppercase text-zinc-950 leading-tight">
                     STTHIRA
                   </span>
-                  <span className="text-[7px] tracking-[0.25em] uppercase -mt-0.5 text-neutral-300 font-sans">
+                  <span className="text-[7px] tracking-[0.22em] uppercase -mt-0.5 text-zinc-500 font-sans">
                     DEVELOPMENTS
                   </span>
                 </div>
               </Link>
             )}
 
-            {/* Menu Toggle: On ROVERA, visible on ALL screen sizes with buttery-smooth open/close animation */}
+            {/* Menu Toggle: On ROVERA, sleek floating dark pill button matching reference */}
             <div className={`items-center shrink-0 ${isRovera ? "flex" : "flex lg:hidden"}`}>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={mobileMenuOpen}
-                className="py-2 px-3 sm:px-3.5 transition-all duration-300 cursor-pointer shrink-0 flex items-center gap-2.5 rounded-full border border-white/25 hover:border-white/40 bg-black/40 hover:bg-white/15 text-white backdrop-blur-md"
+                className={`py-2 px-3.5 sm:px-4 transition-colors duration-300 cursor-pointer shrink-0 flex items-center gap-2.5 rounded-full ${
+                  isRovera
+                    ? "bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.14)]"
+                    : "border border-white/25 hover:border-white/40 bg-black/40 hover:bg-white/15 text-white backdrop-blur-md"
+                }`}
               >
                 {/* Precision animated morphing hamburger-to-close icon */}
                 <div className="relative w-5 h-3.5 flex flex-col justify-between items-center overflow-visible">
