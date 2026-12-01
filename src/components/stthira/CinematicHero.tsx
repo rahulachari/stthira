@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import { useLanguage } from "@/context/LanguageContext";
-import StthiraEmblem from "@/components/stthira/StthiraEmblem";
 import ElectricLogo from "@/components/ui/ElectricLogo";
 
 export default function CinematicHero() {
@@ -14,19 +14,17 @@ export default function CinematicHero() {
 
   return (
     <section id="hero" className="relative h-screen min-h-[700px] w-full flex items-center justify-center overflow-hidden bg-black text-white">
-      {/* Background Cinematic Luxury Architectural Video — Pure, Unbranded, Timeless */}
+      {/* Background Monumental Architectural Still — Crisp, Instant Load */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/images/stthira/hero-cinematic.jpg"
-          className="absolute inset-0 w-full h-full object-cover object-center contrast-105 brightness-95 scale-105"
-        >
-          <source src="/videos/stthira/stthira-hero-clean.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="/images/stthira/hero-cinematic.jpg"
+          alt="STTHIRA Monumental Entrance Architecture"
+          fill
+          priority
+          quality={88}
+          sizes="100vw"
+          className="object-cover object-center contrast-105 brightness-95 scale-105"
+        />
 
         {/* Sophisticated Luxury Gradients for High Legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/60 pointer-events-none" />

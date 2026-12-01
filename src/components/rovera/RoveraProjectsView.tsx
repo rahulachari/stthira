@@ -898,8 +898,8 @@ export default function RoveraProjectsView() {
               alt={selectedProject.title}
               fill
               priority
-              quality={95}
-              className="object-cover object-center filter contrast-105"
+              quality={85}
+              className="object-cover object-center contrast-105"
               sizes="100vw"
             />
             {/* Cinematic Gradient at the bottom */}

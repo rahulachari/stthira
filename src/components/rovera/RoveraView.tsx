@@ -91,7 +91,10 @@ function AnimatedCounter({
 export default function RoveraView() {
   const [pageLoading, setPageLoading] = useState(true);
   const [loadingFading, setLoadingFading] = useState(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const walkthroughSectionRef = useRef<HTMLElement | null>(null);
+  const walkthroughVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const wasPlayingAudioRef = useRef(false);
 
@@ -104,11 +107,13 @@ export default function RoveraView() {
     }
   };
 
-  // If audio is playing in hero section, automatically pause/mute when scrolling down past hero
+  // Auto-pause/mute Hero video when scrolled away to eliminate off-screen GPU video overhead
   useEffect(() => {
+    const heroEl = heroSectionRef.current;
+    let isHeroVisible = true;
+
     const handleScroll = () => {
       if (!heroVideoRef.current) return;
-      // Scroll threshold: 55% of viewport height (past hero section)
       const isPastHero = window.scrollY > window.innerHeight * 0.55;
 
       if (isPastHero) {
@@ -118,7 +123,6 @@ export default function RoveraView() {
           setIsHeroMuted(true);
         }
       } else {
-        // When user scrolls back up into hero, restore audio if user had unmuted it
         if (wasPlayingAudioRef.current && heroVideoRef.current.muted) {
           heroVideoRef.current.muted = false;
           setIsHeroMuted(false);
@@ -126,8 +130,51 @@ export default function RoveraView() {
       }
     };
 
+    const heroObserver =
+      heroEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const video = heroVideoRef.current;
+              if (!video) return;
+              isHeroVisible = Boolean(entry?.isIntersecting);
+              if (isHeroVisible) {
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    if (heroEl && heroObserver) heroObserver.observe(heroEl);
+
+    // Walkthrough video: only play when visible in viewport so 8.3MB decode doesn't lag scroll
+    const wtEl = walkthroughSectionRef.current;
+    const wtObserver =
+      wtEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              const video = walkthroughVideoRef.current;
+              if (!video) return;
+              if (entry?.isIntersecting) {
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            },
+            { rootMargin: "150px 0px", threshold: 0.05 }
+          )
+        : null;
+
+    if (wtEl && wtObserver) wtObserver.observe(wtEl);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      heroObserver?.disconnect();
+      wtObserver?.disconnect();
+    };
   }, []);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -176,33 +223,45 @@ export default function RoveraView() {
       }
     }
 
-    // Play loading page GIF for full cycle (1.8s) before smooth theatrical cross-dissolve
+    let doneTimer: ReturnType<typeof setTimeout> | null = null;
+    // Play loading page GIF cleanly (1.1s) before GPU-only opacity/scale cross-dissolve
     const fadeTimer = setTimeout(() => {
       setLoadingFading(true);
-      const doneTimer = setTimeout(() => {
+      doneTimer = setTimeout(() => {
         setPageLoading(false);
         if (typeof window !== "undefined") {
           window.scrollTo(0, 0);
         }
-      }, 700);
-      return () => clearTimeout(doneTimer);
-    }, 1800);
+      }, 500);
+    }, 1100);
 
-    return () => clearTimeout(fadeTimer);
+    return () => {
+      clearTimeout(fadeTimer);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
   }, []);
 
-  // Lock scroll completely while loading screen is visible to prevent opening from the middle
+  // Lock Lenis + scroll cleanly while loading screen is visible, then release immediately
   useEffect(() => {
+    type LenisHandle = {
+      scrollTo: (target: number, opts?: { immediate?: boolean }) => void;
+      resize: () => void;
+      stop: () => void;
+      start: () => void;
+    };
+    const globalLenis = (window as unknown as { __lenis?: LenisHandle }).__lenis;
+
     if (typeof document !== "undefined") {
       if (pageLoading) {
         document.body.style.overflow = "hidden";
+        globalLenis?.stop();
         window.scrollTo(0, 0);
       } else {
         document.body.style.overflow = "";
         window.scrollTo(0, 0);
-        const globalLenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts?: { immediate?: boolean }) => void; resize: () => void } }).__lenis;
         if (globalLenis) {
           globalLenis.scrollTo(0, { immediate: true });
+          globalLenis.start();
           globalLenis.resize();
         }
       }
@@ -211,10 +270,11 @@ export default function RoveraView() {
       if (typeof document !== "undefined") {
         document.body.style.overflow = "";
       }
+      globalLenis?.start();
     };
   }, [pageLoading]);
 
-  // Luxury scroll animation observer for text, cards, and images
+  // Fast, eager scroll reveal observer so sections appear fluidly with zero delay
   useEffect(() => {
     if (pageLoading || typeof window === "undefined" || !("IntersectionObserver" in window)) return;
 
@@ -223,19 +283,20 @@ export default function RoveraView() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
 
-    const timer = setTimeout(() => {
+    const raf = requestAnimationFrame(() => {
       const elements = document.querySelectorAll(".reveal-on-scroll");
       elements.forEach((el) => observer.observe(el));
-    }, 150);
+    });
 
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(raf);
       observer.disconnect();
     };
   }, [pageLoading]);
@@ -349,8 +410,6 @@ export default function RoveraView() {
     src: `/images/rovera/lagos-landscape${e}.webp`,
     alt: `ROVERA landscape view ${e}`,
   }));
-
-  const activeGalleryList = galleryCategory === "Clubhouse" ? clubhouseGallery : landscapeGallery;
 
   const connectivityList = [
     {
@@ -511,12 +570,12 @@ export default function RoveraView() {
             setTimeout(() => {
               setPageLoading(false);
               window.scrollTo(0, 0);
-            }, 250);
+            }, 220);
           }}
-          className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-white cursor-pointer select-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-white cursor-pointer select-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             loadingFading
-              ? "opacity-0 pointer-events-none scale-105 filter blur-[2px]"
-              : "opacity-100 scale-100 filter blur-0"
+              ? "opacity-0 pointer-events-none scale-[1.03]"
+              : "opacity-100 scale-100"
           }`}
         >
           <div className="relative w-64 sm:w-80 md:w-96 max-w-[85vw] aspect-[551/308]">
@@ -532,7 +591,10 @@ export default function RoveraView() {
         </div>
       )}
       {/* 01. MONUMENTAL HERO SECTION (High-Definition Cinematic Cheetah Video Background) */}
-      <section className="relative w-full h-[100dvh] min-h-[640px] flex flex-col justify-end items-center overflow-hidden bg-black text-white border-b border-zinc-900 pb-8 sm:pb-10">
+      <section
+        ref={heroSectionRef}
+        className="relative w-full h-[100dvh] min-h-[640px] flex flex-col justify-end items-center overflow-hidden bg-black text-white border-b border-zinc-900 pb-8 sm:pb-10"
+      >
         
         {/* Full-bleed Edge-to-Edge Cinematic Cheetah Video Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -628,12 +690,12 @@ export default function RoveraView() {
             ].map((item, idx) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -6 }}
-                className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center justify-center min-h-[130px] sm:min-h-[160px] border border-zinc-200/80 shadow-xs hover:border-[#d09800]/50 hover:shadow-md transition-all duration-300 cursor-default"
+                className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center justify-center min-h-[130px] sm:min-h-[160px] border border-zinc-200/80 shadow-xs hover:border-[#d09800]/50 hover:shadow-md transition-[border-color,box-shadow] duration-300 cursor-default"
               >
                 <p className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#d09800]">
                   <AnimatedCounter
@@ -687,14 +749,15 @@ export default function RoveraView() {
             </p>
           </div>
 
-          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-zinc-200 shadow-xl mb-12 bg-zinc-950">
+          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-zinc-200 shadow-xl mb-12 bg-zinc-200">
             <Image
               src="/images/rovera/rovera-grand-double-height-gate.jpg"
               alt="ROVERA Double-Height Grand Entrance Gate"
               fill
-              priority
-              quality={95}
-              className="object-cover object-center filter contrast-105"
+              loading="eager"
+              quality={85}
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1152px"
+              className="object-cover object-center contrast-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 text-white">
@@ -800,25 +863,27 @@ export default function RoveraView() {
                 }`}
               >
                 <motion.div
-                  initial={{ opacity: 0, x: idx % 2 === 1 ? 40 : -40 }}
+                  initial={{ opacity: 0, x: idx % 2 === 1 ? 32 : -32 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative overflow-hidden aspect-[4/3] md:aspect-auto min-h-[260px] md:min-h-[380px] bg-zinc-900"
+                  viewport={{ once: true, margin: "-20px" }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative overflow-hidden aspect-[4/3] md:aspect-auto min-h-[260px] md:min-h-[380px] bg-zinc-200"
                 >
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
+                    loading="eager"
+                    quality={85}
                     sizes="(max-width: 768px) 100vw, 60vw"
-                    className="object-cover object-center hover:scale-105 transition-transform duration-700"
+                    className="object-cover object-center hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </motion.div>
                 <motion.div
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true, margin: "-20px" }}
+                  transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className="flex flex-col justify-center p-6 sm:p-10 lg:p-12"
                 >
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#d09800] mb-3 font-semibold">
@@ -856,20 +921,22 @@ export default function RoveraView() {
             {lagosAmenities.map((item, idx) => (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: (idx % 4) * 0.07 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.45, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -4 }}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl group border border-zinc-200/90 shadow-xs bg-zinc-900 cursor-pointer"
+                className="relative aspect-[4/3] overflow-hidden rounded-2xl group border border-zinc-200/90 shadow-xs bg-zinc-200 cursor-pointer transition-[border-color,box-shadow] duration-300"
                 onClick={() => setSelectedLightboxImage(item.src)}
               >
                 <Image
                   src={item.src}
                   alt={item.label}
                   fill
+                  loading="eager"
+                  quality={85}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                 <p className="absolute bottom-3 left-3 right-3 text-white text-xs sm:text-sm md:text-base font-medium drop-shadow-sm leading-tight">
@@ -915,33 +982,44 @@ export default function RoveraView() {
             ))}
           </div>
 
-          {/* Gallery Image Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-            {activeGalleryList.map((item, idx) => (
-              <motion.div
-                key={item.src}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: (idx % 3) * 0.08 }}
-                whileHover={{ y: -4 }}
-                onClick={() => setSelectedLightboxImage(item.src)}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl group cursor-pointer border border-zinc-200/90 shadow-xs bg-zinc-900"
+          {/* Gallery Image Grids — both categories kept mounted & eager for instant 0ms tab switching */}
+          {(["Clubhouse", "Landscape"] as const).map((cat) => {
+            const list = cat === "Clubhouse" ? clubhouseGallery : landscapeGallery;
+            const isActive = galleryCategory === cat;
+            return (
+              <div
+                key={cat}
+                className={isActive ? "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" : "hidden"}
               >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors pointer-events-none" />
-                <span className="absolute bottom-2.5 right-2.5 text-[9px] text-white/90 tracking-wide font-light pointer-events-none bg-black/40 px-2 py-0.5 rounded-sm backdrop-blur-sm">
-                  Artist&apos;s impression
-                </span>
-              </motion.div>
-            ))}
-          </div>
+                {list.map((item, idx) => (
+                  <motion.div
+                    key={item.src}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: "-20px" }}
+                    transition={{ duration: 0.45, delay: (idx % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -4 }}
+                    onClick={() => setSelectedLightboxImage(item.src)}
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl group cursor-pointer border border-zinc-200/90 shadow-xs bg-zinc-200 transition-[border-color,box-shadow] duration-300"
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      loading="eager"
+                      quality={85}
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors pointer-events-none" />
+                    <span className="absolute bottom-2.5 right-2.5 text-[9px] text-white/90 tracking-wide font-light pointer-events-none bg-black/40 px-2 py-0.5 rounded-sm backdrop-blur-sm">
+                      Artist&apos;s impression
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -963,16 +1041,17 @@ export default function RoveraView() {
           {/* Master Plan Showcase Card */}
           <div className="bg-white border border-zinc-200/90 rounded-3xl p-3 sm:p-6 shadow-xl overflow-hidden group relative">
             <div
-              className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-950 cursor-pointer"
+              className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-200 cursor-pointer"
               onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
             >
               <Image
                 src="/images/rovera/rovera-master-plan-3acres.jpg"
                 alt="ROVERA 3-Acre Master Plan Cadastral Layout"
                 fill
-                priority
-                quality={95}
-                className="object-contain sm:object-cover group-hover:scale-[1.02] transition-transform duration-700"
+                loading="eager"
+                quality={85}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1104px"
+                className="object-contain sm:object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out"
               />
               <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 pointer-events-none">
                 <span className="bg-[#d09800] text-black font-semibold text-[10px] sm:text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
@@ -1039,7 +1118,7 @@ export default function RoveraView() {
       </section>
 
       {/* 12. SECTION: PROJECT WALKTHROUGH VIDEO (#walkthrough) */}
-      <section id="walkthrough" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
+      <section ref={walkthroughSectionRef} id="walkthrough" className="reveal-on-scroll py-20 sm:py-28 bg-[#fafaf8] border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#d09800] mb-2">
@@ -1055,11 +1134,11 @@ export default function RoveraView() {
 
           <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-zinc-200 shadow-xl bg-black">
             <video
-              autoPlay
+              ref={walkthroughVideoRef}
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               poster="/images/rovera/rovera-aerial-3acres.jpg"
               className="w-full h-full object-cover object-center"
             >
@@ -1254,12 +1333,12 @@ export default function RoveraView() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
             {/* Card 1: Curated Plot */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
@@ -1275,7 +1354,7 @@ export default function RoveraView() {
               <button
                 type="button"
                 onClick={() => openEnquiry("1,500 Sq.Ft Curated Plot Cost Sheet")}
-                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-all duration-300 shadow-xs cursor-pointer"
+                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-colors duration-300 shadow-xs cursor-pointer"
               >
                 Get Cost Sheet
               </button>
@@ -1283,12 +1362,12 @@ export default function RoveraView() {
 
             {/* Card 2: Signature Plot (Featured) */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.08 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-zinc-950 text-white shadow-2xl md:scale-[1.02] border border-zinc-800 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-zinc-950 text-white shadow-2xl md:scale-[1.02] border border-zinc-800 transition-shadow duration-300 flex flex-col justify-between relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 bg-[#d09800] text-black text-[10px] font-mono font-bold uppercase tracking-widest px-3.5 sm:px-4 py-1 rounded-bl-xl">
                 Most Popular
@@ -1307,7 +1386,7 @@ export default function RoveraView() {
               <button
                 type="button"
                 onClick={() => openEnquiry("2,400 Sq.Ft Signature Plot Cost Sheet")}
-                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-[#d09800] text-black hover:bg-white hover:text-black transition-all duration-300 shadow-md cursor-pointer"
+                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-[#d09800] text-black hover:bg-white hover:text-black transition-colors duration-300 shadow-md cursor-pointer"
               >
                 Get Cost Sheet
               </button>
@@ -1315,12 +1394,12 @@ export default function RoveraView() {
 
             {/* Card 3: Grand Estate */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.16 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
@@ -1588,7 +1667,8 @@ export default function RoveraView() {
               src={selectedLightboxImage}
               alt="Architectural Render Fullscreen View"
               fill
-              quality={98}
+              quality={90}
+              sizes="(max-width: 1280px) 95vw, 1024px"
               className="object-contain"
             />
           </div>

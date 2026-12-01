@@ -390,8 +390,14 @@ export function AnimatedFooter({
     window.addEventListener("touchstart", onPointerMove as EventListener, { passive: true });
 
     // ── Unified render loop: ASCII + parallax + reveal curtain ───────────
+    // Only run RAF when footer is visible in/near the viewport so page scrolling stays 100% lag-free
     let rafId = 0;
+    let isInView = false;
+
     const frame = () => {
+      rafId = 0;
+      if (!isInView) return;
+
       const now = Date.now();
       for (const hand of hands) renderHand(hand, now);
 
@@ -411,7 +417,26 @@ export function AnimatedFooter({
 
       rafId = requestAnimationFrame(frame);
     };
-    rafId = requestAnimationFrame(frame);
+
+    const startRaf = () => {
+      if (!rafId && isInView) {
+        rafId = requestAnimationFrame(frame);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView) {
+          startRaf();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    visibilityObserver.observe(root);
 
     // ── Reveal (chars + curtain) ─────────────────────────
     const chars = gsap.utils.toArray<HTMLElement>(root.querySelectorAll("[data-af-char]"));
@@ -481,6 +506,7 @@ export function AnimatedFooter({
     // ── Cleanup ──────────────────────────────────────────────────────────
     return () => {
       cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove as EventListener);
       window.removeEventListener("touchmove", onPointerMove as EventListener);
       window.removeEventListener("touchstart", onPointerMove as EventListener);
