@@ -117,7 +117,11 @@ export default function Header() {
             : "bg-transparent text-white"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+        <div
+          className={`w-full flex items-center justify-between ${
+            isRovera ? "px-4 sm:px-6 lg:px-8" : "px-4 sm:px-6 lg:px-10"
+          }`}
+        >
           {/* LEFT SIDE BRANDING: On ROVERA page, clean floating ROVERA logo on left with zero background bar */}
           {isRovera ? (
             <Link
