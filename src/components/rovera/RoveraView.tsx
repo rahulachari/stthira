@@ -1482,14 +1482,14 @@ export default function RoveraView() {
           <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
             About the Master Developer
           </p>
-          <div className="flex justify-center px-1 sm:px-2 py-2">
+          <div className="flex justify-center pt-1 pb-1">
             <h2 className="sr-only">Where Luxury Find Its Address</h2>
             <InteractiveChromeWordmark
               src="/images/rovera/where-luxury-chrome.png"
               alt="Where Luxury Find Its Address"
               aspectRatio={1024 / 151}
-              hoverRadius={60}
-              className="w-full max-w-[340px] sm:max-w-[540px] md:max-w-[680px] lg:max-w-[780px]"
+              hoverRadius={58}
+              className="w-full max-w-[330px] sm:max-w-[520px] md:max-w-[640px] lg:max-w-[680px]"
             />
           </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">

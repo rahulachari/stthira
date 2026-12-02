@@ -13,15 +13,15 @@ interface InteractiveChromeWordmarkProps {
 
 /**
  * Interactive cursor-reactive liquid chrome canvas for rendered typography.
- * Preserves the exact original metallic colors and transparent background while
- * parting chrome droplets around the cursor on spring physics and rippling on click,
- * matching the tactile motion of HalftoneWordmarkFooter.
+ * Draws the full hi-DPI raster image by default so unaffected letters never lose
+ * pixel resolution, and parts only disturbed micro-shards on spring physics around
+ * the cursor (plus click shockwave), sampling full-DPR chrome texture patches.
  */
 export default function InteractiveChromeWordmark({
   src,
   alt,
   aspectRatio = 1024 / 151,
-  hoverRadius = 62,
+  hoverRadius = 60,
   className = "",
 }: InteractiveChromeWordmarkProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -44,105 +44,128 @@ export default function InteractiveChromeWordmark({
     let awake = false;
     let raf = 0;
 
-    // Extra canvas bleed so pushed chrome particles never clip at the edge
-    const BLEED = 24;
-    let viewW = 0;
-    let viewH = 0;
-    let imgDrawW = 0;
-    let imgDrawH = 0;
+    // Logical bleed margin around wrapRef so displaced chrome shards never clip
+    const BLEED = 28;
+    let dpr = 1;
+    let bleedDev = 28;
+    let drawDevW = 0;
+    let drawDevH = 0;
+    let hiCanvas: HTMLCanvasElement | null = null;
 
-    // Flat stride-6 Float32Array per droplet: [x, y, vx, vy, hx, hy]
+    // Stride-6 Float32Array per non-empty hi-res cell: [x, y, vx, vy, hx, hy] (in device px)
     let coords = new Float32Array(0);
-    let colors: string[] = [];
-    let dotRadius = 1.7;
-    let dotCount = 0;
+    // Stride-4 Uint16Array per cell source rect in hiCanvas: [bx, by, cw, ch]
+    let rects = new Uint16Array(0);
+    let cellCount = 0;
+    let displacedIdx = new Int32Array(0);
 
-    let pointerX = -1e5;
-    let pointerY = -1e5;
+    let pointerX = -1e6;
+    let pointerY = -1e6;
     let ring = { x: 0, y: 0, t: -1 };
-    let isSettled = true;
+    let hasDisplaced = false;
 
     const img = new window.Image();
     img.crossOrigin = "anonymous";
 
-    const buildParticles = () => {
+    const drawStatic = () => {
+      if (!hiCanvas) return;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(hiCanvas, bleedDev, bleedDev);
+    };
+
+    const buildGrid = () => {
       if (!img.complete || !img.naturalWidth || !wrap) return;
       const rect = wrap.getBoundingClientRect();
-      imgDrawW = Math.max(200, Math.round(rect.width));
-      imgDrawH = Math.max(40, Math.round(imgDrawW / aspectRatio));
-      viewW = imgDrawW + BLEED * 2;
-      viewH = imgDrawH + BLEED * 2;
+      const imgDrawW = Math.max(200, Math.round(rect.width));
+      const imgDrawH = Math.max(40, Math.round(imgDrawW / aspectRatio));
+      const viewW = imgDrawW + BLEED * 2;
+      const viewH = imgDrawH + BLEED * 2;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(viewW * dpr);
-      canvas.height = Math.round(viewH * dpr);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bleedDev = Math.round(BLEED * dpr);
+      drawDevW = Math.round(imgDrawW * dpr);
+      drawDevH = Math.round(imgDrawH * dpr);
+
+      canvas.width = drawDevW + bleedDev * 2;
+      canvas.height = drawDevH + bleedDev * 2;
       canvas.style.width = `${viewW}px`;
       canvas.style.height = `${viewH}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.style.left = `${-BLEED}px`;
+      canvas.style.top = `${-BLEED}px`;
 
-      // Sample pixel colors at crisp logical grid resolution
-      const gap = imgDrawW < 420 ? 2.6 : 3.0;
-      dotRadius = gap * 0.62;
+      // Render crisp high-DPI source buffer matching exact canvas device resolution
+      const off = document.createElement("canvas");
+      off.width = drawDevW;
+      off.height = drawDevH;
+      const octx = off.getContext("2d");
+      if (!octx) return;
+      octx.imageSmoothingEnabled = true;
+      octx.imageSmoothingQuality = "high";
+      octx.drawImage(img, 0, 0, drawDevW, drawDevH);
+      hiCanvas = off;
 
-      const sampler = document.createElement("canvas");
-      sampler.width = imgDrawW;
-      sampler.height = imgDrawH;
-      const sctx = sampler.getContext("2d");
-      if (!sctx) return;
-      sctx.drawImage(img, 0, 0, imgDrawW, imgDrawH);
-      const data = sctx.getImageData(0, 0, imgDrawW, imgDrawH).data;
+      const data = octx.getImageData(0, 0, drawDevW, drawDevH).data;
+      // Integer backing-pixel cell size (~2.5 logical px) prevents any subpixel clearRect seams
+      const cellDev = Math.max(2, Math.round(2.5 * dpr));
 
       const tmpCoords: number[] = [];
-      const tmpColors: string[] = [];
+      const tmpRects: number[] = [];
 
-      for (let py = 0; py < imgDrawH; py += gap) {
-        const sy = Math.min(imgDrawH - 1, Math.round(py));
-        for (let px = 0; px < imgDrawW; px += gap) {
-          const sx = Math.min(imgDrawW - 1, Math.round(px));
-          const idx = (sy * imgDrawW + sx) * 4;
-          const a = data[idx + 3];
-          if (a < 40) continue;
+      for (let by = 0; by < drawDevH; by += cellDev) {
+        const ch = Math.min(cellDev, drawDevH - by);
+        for (let bx = 0; bx < drawDevW; bx += cellDev) {
+          const cw = Math.min(cellDev, drawDevW - bx);
 
-          // Quantize slightly (multiples of 4) so CSS fillStyle switching is ultra-fast
-          const r = data[idx] & 0xfc;
-          const g = data[idx + 1] & 0xfc;
-          const b = data[idx + 2] & 0xfc;
+          // Include cell if any pixel inside it is visible so anti-aliased chrome edges stay crisp
+          let hasOpaque = false;
+          for (let py = by; py < by + ch && !hasOpaque; py++) {
+            const row = py * drawDevW;
+            for (let px = bx; px < bx + cw; px++) {
+              if (data[(row + px) * 4 + 3] >= 24) {
+                hasOpaque = true;
+                break;
+              }
+            }
+          }
+          if (!hasOpaque) continue;
 
-          const hx = px + BLEED;
-          const hy = py + BLEED;
+          const hx = bx + bleedDev;
+          const hy = by + bleedDev;
           tmpCoords.push(hx, hy, 0, 0, hx, hy);
-          tmpColors.push(a >= 245 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${(a / 255).toFixed(2)})`);
+          tmpRects.push(bx, by, cw, ch);
         }
       }
 
       coords = new Float32Array(tmpCoords);
-      colors = tmpColors;
-      dotCount = tmpColors.length;
-      isSettled = true;
-    };
-
-    const drawStatic = () => {
-      if (!img.complete || !img.naturalWidth) return;
-      ctx.clearRect(0, 0, viewW, viewH);
-      ctx.drawImage(img, BLEED, BLEED, imgDrawW, imgDrawH);
+      rects = new Uint16Array(tmpRects);
+      cellCount = tmpRects.length / 4;
+      displacedIdx = new Int32Array(cellCount);
+      hasDisplaced = false;
     };
 
     const drawFrame = (now: number) => {
-      if (reducedMotion || (isSettled && pointerX < -1e4 && (ring.t < 0 || now - ring.t > 900))) {
+      if (!hiCanvas) return;
+      if (reducedMotion || (!hasDisplaced && pointerX < -1e5 && (ring.t < 0 || now - ring.t > 900))) {
         drawStatic();
         awake = false;
         return;
       }
 
-      ctx.clearRect(0, 0, viewW, viewH);
-
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t;
-      const ringR = ringAge * 0.85;
-      const effR = Math.min(hoverRadius, Math.max(36, imgDrawH * 0.72));
+      const ringR = ringAge * 0.85 * dpr;
+      const ringBand = 28 * dpr;
+      const effR = Math.min(hoverRadius * dpr, Math.max(36 * dpr, drawDevH * 0.72));
       const r2 = effR * effR;
-      let moving = false;
+      const pushScale = 2.4 * dpr;
+      const shockScale = 3.0 * dpr;
+      const velEps = 0.02 * dpr;
+      const distEps = 0.14 * dpr;
 
-      for (let i = 0; i < dotCount; i++) {
+      let displacedCount = 0;
+      let stillMoving = false;
+
+      for (let i = 0; i < cellCount; i++) {
         const j = i * 6;
         let x = coords[j];
         let y = coords[j + 1];
@@ -157,7 +180,7 @@ export default function InteractiveChromeWordmark({
         const d2 = dx * dx + dy * dy;
         if (d2 < r2) {
           const d = Math.sqrt(d2) + 0.001;
-          const f = (1 - d / effR) * 2.5;
+          const f = (1 - d / effR) * pushScale;
           vx += (dx / d) * f;
           vy += (dy / d) * f;
         }
@@ -167,21 +190,25 @@ export default function InteractiveChromeWordmark({
           const rdx = hx - ring.x;
           const rdy = hy - ring.y;
           const dist = Math.hypot(rdx, rdy) || 1;
-          const band = 1 - Math.min(1, Math.abs(dist - ringR) / 28);
+          const band = 1 - Math.min(1, Math.abs(dist - ringR) / ringBand);
           if (band > 0) {
-            const impulse = band * 3.0 * (1 - ringAge / 900);
+            const impulse = band * shockScale * (1 - ringAge / 900);
             vx += (rdx / dist) * impulse;
             vy += (rdy / dist) * impulse;
           }
         }
 
-        vx = (vx + (hx - x) * 0.07) * 0.82;
-        vy = (vy + (hy - y) * 0.07) * 0.82;
+        vx = (vx + (hx - x) * 0.075) * 0.81;
+        vy = (vy + (hy - y) * 0.075) * 0.81;
         x += vx;
         y += vy;
 
-        if (Math.abs(vx) + Math.abs(vy) > 0.025 || Math.abs(x - hx) + Math.abs(y - hy) > 0.06) {
-          moving = true;
+        const speed = Math.abs(vx) + Math.abs(vy);
+        const offset = Math.abs(x - hx) + Math.abs(y - hy);
+
+        if (speed > velEps || offset > distEps) {
+          if (speed > velEps) stillMoving = true;
+          displacedIdx[displacedCount++] = i;
         } else {
           x = hx;
           y = hy;
@@ -193,18 +220,49 @@ export default function InteractiveChromeWordmark({
         coords[j + 1] = y;
         coords[j + 2] = vx;
         coords[j + 3] = vy;
-
-        ctx.fillStyle = colors[i];
-        ctx.beginPath();
-        ctx.arc(x, y, dotRadius, 0, 6.2832);
-        ctx.fill();
       }
 
-      isSettled = !moving;
-      awake = moving || ringAge < 900;
+      hasDisplaced = displacedCount > 0;
+      awake = stillMoving || ringAge < 900;
 
-      // Only snap back to sharp raster image when all droplets are home AND pointer has left
-      if (!awake && isSettled && pointerX < -1e4) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Crisp full-resolution chrome layer stays 100% untouched where not displaced
+      ctx.drawImage(hiCanvas, bleedDev, bleedDev);
+
+      if (displacedCount > 0) {
+        // Pass 1: vacate home cells cleanly at integer device-pixel boundaries
+        for (let k = 0; k < displacedCount; k++) {
+          const i = displacedIdx[k];
+          const j = i * 6;
+          const r = i * 4;
+          ctx.clearRect(coords[j + 4], coords[j + 5], rects[r + 2], rects[r + 3]);
+        }
+
+        // Pass 2: draw displaced full-DPR chrome texture micro-shards
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        for (let k = 0; k < displacedCount; k++) {
+          const i = displacedIdx[k];
+          const j = i * 6;
+          const r = i * 4;
+          const cw = rects[r + 2];
+          const ch = rects[r + 3];
+          ctx.drawImage(
+            hiCanvas,
+            rects[r],
+            rects[r + 1],
+            cw,
+            ch,
+            coords[j],
+            coords[j + 1],
+            cw,
+            ch
+          );
+        }
+      }
+
+      if (!hasDisplaced && !awake) {
         drawStatic();
       }
     };
@@ -221,30 +279,32 @@ export default function InteractiveChromeWordmark({
     const wake = () => {
       if (reducedMotion || !visible) return;
       awake = true;
-      isSettled = false;
       if (!raf) raf = requestAnimationFrame(loop);
     };
 
-    const toLocal = (clientX: number, clientY: number) => {
+    const toDeviceLocal = (clientX: number, clientY: number) => {
       const b = canvas.getBoundingClientRect();
-      return [clientX - b.left, clientY - b.top];
+      return [
+        (clientX - b.left) * (canvas.width / Math.max(1, b.width)),
+        (clientY - b.top) * (canvas.height / Math.max(1, b.height)),
+      ];
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      const [lx, ly] = toLocal(e.clientX, e.clientY);
+      const [lx, ly] = toDeviceLocal(e.clientX, e.clientY);
       pointerX = lx;
       pointerY = ly;
       wake();
     };
 
     const onPointerLeave = () => {
-      pointerX = -1e5;
-      pointerY = -1e5;
+      pointerX = -1e6;
+      pointerY = -1e6;
       wake();
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      const [lx, ly] = toLocal(e.clientX, e.clientY);
+      const [lx, ly] = toDeviceLocal(e.clientX, e.clientY);
       pointerX = lx;
       pointerY = ly;
       ring = { x: lx, y: ly, t: performance.now() };
@@ -254,14 +314,14 @@ export default function InteractiveChromeWordmark({
     img.onload = () => {
       if (!alive) return;
       setImageReady(true);
-      buildParticles();
+      buildGrid();
       drawStatic();
     };
     img.src = src;
 
     const ro = new ResizeObserver(() => {
       if (!img.complete || !img.naturalWidth) return;
-      buildParticles();
+      buildGrid();
       drawStatic();
     });
     ro.observe(wrap);
@@ -295,25 +355,24 @@ export default function InteractiveChromeWordmark({
   return (
     <div
       ref={wrapRef}
-      className={`relative flex items-center justify-center touch-pan-y cursor-pointer select-none ${className}`}
+      className={`relative mx-auto touch-pan-y cursor-pointer select-none ${className}`}
       style={{ aspectRatio: String(aspectRatio) }}
     >
       <span className="sr-only">{alt}</span>
-      {/* Canvas overhangs slightly via BLEED (-24px) so displaced chrome particles never clip */}
+      {/* Canvas overhangs wrapRef via BLEED offset so displaced chrome shards never clip or shift layout */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className={`pointer-events-none block transition-opacity duration-300 ${
+        className={`pointer-events-none absolute block transition-opacity duration-300 ${
           imageReady ? "opacity-100" : "opacity-0"
         }`}
-        style={{ margin: "-24px" }}
       />
       {!imageReady && (
         <Image
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 680px, 780px"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 640px, 680px"
           className="object-contain pointer-events-none"
         />
       )}
