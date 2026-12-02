@@ -133,18 +133,18 @@ export default function RoveraView() {
     const heroObserver =
       heroEl && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
-            ([entry]) => {
-              const video = heroVideoRef.current;
-              if (!video) return;
-              isHeroVisible = Boolean(entry?.isIntersecting);
-              if (isHeroVisible) {
-                video.play().catch(() => {});
-              } else {
-                video.pause();
-              }
-            },
-            { threshold: 0.01 }
-          )
+          ([entry]) => {
+            const video = heroVideoRef.current;
+            if (!video) return;
+            isHeroVisible = Boolean(entry?.isIntersecting);
+            if (isHeroVisible) {
+              video.play().catch(() => { });
+            } else {
+              video.pause();
+            }
+          },
+          { threshold: 0.01 }
+        )
         : null;
 
     if (heroEl && heroObserver) heroObserver.observe(heroEl);
@@ -154,17 +154,17 @@ export default function RoveraView() {
     const wtObserver =
       wtEl && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
-            ([entry]) => {
-              const video = walkthroughVideoRef.current;
-              if (!video) return;
-              if (entry?.isIntersecting) {
-                video.play().catch(() => {});
-              } else {
-                video.pause();
-              }
-            },
-            { rootMargin: "150px 0px", threshold: 0.05 }
-          )
+          ([entry]) => {
+            const video = walkthroughVideoRef.current;
+            if (!video) return;
+            if (entry?.isIntersecting) {
+              video.play().catch(() => { });
+            } else {
+              video.pause();
+            }
+          },
+          { rootMargin: "150px 0px", threshold: 0.05 }
+        )
         : null;
 
     if (wtEl && wtObserver) wtObserver.observe(wtEl);
@@ -572,11 +572,10 @@ export default function RoveraView() {
               window.scrollTo(0, 0);
             }, 220);
           }}
-          className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-white cursor-pointer select-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            loadingFading
-              ? "opacity-0 pointer-events-none scale-[1.03]"
-              : "opacity-100 scale-100"
-          }`}
+          className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-white cursor-pointer select-none transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${loadingFading
+            ? "opacity-0 pointer-events-none scale-[1.03]"
+            : "opacity-100 scale-100"
+            }`}
         >
           <div className="relative w-64 sm:w-80 md:w-96 max-w-[85vw] aspect-[551/308]">
             <Image
@@ -595,7 +594,7 @@ export default function RoveraView() {
         ref={heroSectionRef}
         className="relative w-full h-[100dvh] min-h-[640px] flex flex-col justify-end items-center overflow-hidden bg-black text-white border-b border-zinc-900 pb-8 sm:pb-10"
       >
-        
+
         {/* Full-bleed Edge-to-Edge Cinematic Cheetah Video Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <video
@@ -858,9 +857,8 @@ export default function RoveraView() {
             {whyRoveraItems.map((item, idx) => (
               <div
                 key={item.id}
-                className={`grid md:grid-cols-[1.2fr_0.8fr] gap-6 md:gap-10 items-stretch rounded-3xl bg-white border border-zinc-200/90 shadow-xs overflow-hidden ${
-                  idx % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""
-                }`}
+                className={`grid md:grid-cols-[1.2fr_0.8fr] gap-6 md:gap-10 items-stretch rounded-3xl bg-white border border-zinc-200/90 shadow-xs overflow-hidden ${idx % 2 === 1 ? "md:[&>div:first-child]:order-2" : ""
+                  }`}
               >
                 <motion.div
                   initial={{ opacity: 0, x: idx % 2 === 1 ? 32 : -32 }}
@@ -971,11 +969,10 @@ export default function RoveraView() {
                 key={tab}
                 type="button"
                 onClick={() => setGalleryCategory(tab)}
-                className={`px-6 h-11 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
-                  galleryCategory === tab
-                    ? "bg-zinc-950 text-white border-zinc-950 shadow-sm"
-                    : "border-zinc-300 text-zinc-600 bg-white hover:border-zinc-950 hover:text-zinc-950"
-                }`}
+                className={`px-6 h-11 rounded-full text-sm font-medium border transition-colors cursor-pointer ${galleryCategory === tab
+                  ? "bg-zinc-950 text-white border-zinc-950 shadow-sm"
+                  : "border-zinc-300 text-zinc-600 bg-white hover:border-zinc-950 hover:text-zinc-950"
+                  }`}
               >
                 {tab}
               </button>
@@ -1484,16 +1481,16 @@ export default function RoveraView() {
           <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
             About the Master Developer
           </p>
-          <div className="flex justify-center px-2 py-2">
+          <div className="flex justify-center px-1 sm:px-2 py-2">
             <h2 className="sr-only">Where Luxury Find Its Address</h2>
             <Image
               src="/images/rovera/where-luxury-chrome.png"
               alt="Where Luxury Find Its Address"
-              width={900}
-              height={305}
+              width={1024}
+              height={151}
               quality={90}
-              sizes="(max-width: 640px) 85vw, (max-width: 1024px) 460px, 520px"
-              className="w-full max-w-[290px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[520px] h-auto object-contain select-none pointer-events-none"
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 680px, 780px"
+              className="w-full max-w-[340px] sm:max-w-[540px] md:max-w-[680px] lg:max-w-[780px] h-auto object-contain select-none pointer-events-none"
             />
           </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
