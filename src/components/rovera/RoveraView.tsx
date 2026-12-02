@@ -41,6 +41,7 @@ import EnquiryModal from "@/components/common/EnquiryModal";
 import StthiraEmblem from "@/components/stthira/StthiraEmblem";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import AnimatedFooter from "@/components/ui/animated-footer";
+import InteractiveChromeWordmark from "@/components/ui/InteractiveChromeWordmark";
 
 function formatIndianNumber(num: number) {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(num));
@@ -1483,14 +1484,12 @@ export default function RoveraView() {
           </p>
           <div className="flex justify-center px-1 sm:px-2 py-2">
             <h2 className="sr-only">Where Luxury Find Its Address</h2>
-            <Image
+            <InteractiveChromeWordmark
               src="/images/rovera/where-luxury-chrome.png"
               alt="Where Luxury Find Its Address"
-              width={1024}
-              height={151}
-              quality={90}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 680px, 780px"
-              className="w-full max-w-[340px] sm:max-w-[540px] md:max-w-[680px] lg:max-w-[780px] h-auto object-contain select-none pointer-events-none"
+              aspectRatio={1024 / 151}
+              hoverRadius={60}
+              className="w-full max-w-[340px] sm:max-w-[540px] md:max-w-[680px] lg:max-w-[780px]"
             />
           </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
