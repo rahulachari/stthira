@@ -41,7 +41,7 @@ import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
-import RoveraLocationMap, { type CategoryKey } from "@/components/rovera/RoveraLocationMap";
+import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
 
 function formatIndianNumber(num: number) {
@@ -182,7 +182,6 @@ export default function RoveraView() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [activeMapCategory, setActiveMapCategory] = useState<CategoryKey | null>("connectivity");
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
   const [formName, setFormName] = useState("");
@@ -1259,19 +1258,15 @@ export default function RoveraView() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-            {/* Left Dark Black & Orange Map (2-finger mobile touch enabled) */}
+            {/* Left Google Map (2-finger mobile touch enabled) */}
             <div className="lg:col-span-6">
-              <RoveraLocationMap
-                activeCategory={activeMapCategory}
-                onSelectCategory={setActiveMapCategory}
-              />
+              <RoveraLocationMap />
             </div>
 
-            {/* Right 6 Clean Category Cards matching Lagos Layout — synced interactively with Dark Map */}
+            {/* Right 6 Clean Category Cards matching Reference Layout */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
               {[
                 {
-                  key: "connectivity" as CategoryKey,
                   title: "Connectivity",
                   icon: Plane,
                   items: [
@@ -1281,7 +1276,6 @@ export default function RoveraView() {
                   ],
                 },
                 {
-                  key: "schools" as CategoryKey,
                   title: "Schools & Universities",
                   icon: GraduationCap,
                   items: [
@@ -1291,7 +1285,6 @@ export default function RoveraView() {
                   ],
                 },
                 {
-                  key: "healthcare" as CategoryKey,
                   title: "Healthcare & Daily",
                   icon: HeartPulse,
                   items: [
@@ -1301,7 +1294,6 @@ export default function RoveraView() {
                   ],
                 },
                 {
-                  key: "workplaces" as CategoryKey,
                   title: "Workplaces",
                   icon: Building2,
                   items: [
@@ -1311,7 +1303,6 @@ export default function RoveraView() {
                   ],
                 },
                 {
-                  key: "sports" as CategoryKey,
                   title: "Sports & Leisure",
                   icon: Trophy,
                   items: [
@@ -1320,7 +1311,6 @@ export default function RoveraView() {
                   ],
                 },
                 {
-                  key: "nature" as CategoryKey,
                   title: "Nature & Tourism",
                   icon: Trees,
                   items: [
@@ -1330,24 +1320,12 @@ export default function RoveraView() {
                 },
               ].map((group) => {
                 const Icon = group.icon;
-                const isSelected = activeMapCategory === group.key;
                 return (
-                  <button
+                  <div
                     key={group.title}
-                    type="button"
-                    onClick={() => setActiveMapCategory(group.key)}
-                    onMouseEnter={() => setActiveMapCategory(group.key)}
-                    className={`text-left bg-white border rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3 transition-colors cursor-pointer ${
-                      isSelected
-                        ? "border-orange-500 ring-1 ring-orange-500/20"
-                        : "border-zinc-200/90 hover:border-orange-400"
-                    }`}
+                    className="bg-white border border-zinc-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3"
                   >
-                    <Icon
-                      className={`w-5 h-5 stroke-[1.6] transition-colors ${
-                        isSelected ? "text-orange-500" : "text-zinc-700"
-                      }`}
-                    />
+                    <Icon className="w-5 h-5 text-zinc-700 stroke-[1.6]" />
                     <h3 className="font-sans text-base font-semibold text-zinc-950 tracking-tight">
                       {group.title}
                     </h3>
@@ -1356,7 +1334,7 @@ export default function RoveraView() {
                         <li key={line}>{line}</li>
                       ))}
                     </ul>
-                  </button>
+                  </div>
                 );
               })}
             </div>

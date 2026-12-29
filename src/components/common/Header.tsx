@@ -4,28 +4,70 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const pathname = usePathname();
   const isLegalOrSub = pathname?.startsWith("/legal") || pathname?.startsWith("/admin");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    let ticking = false;
+
+    const updateHeaderTheme = () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const isScrolledNow = y > 20 || Boolean(isLegalOrSub);
+      setScrolled(isScrolledNow);
+
+      if (isLegalOrSub || y < 20) {
+        // Legal dark hero header or main full-bleed Hero video -> light text on dark glass
+        setOnDark(true);
+        return;
+      }
+
+      // Check whether the top-docked header vertical center sits over a dark band (#walkthrough etc.)
+      const triggerY = 34;
+      const darkSections = document.querySelectorAll(
+        "section.bg-black, [data-theme='dark']"
+      );
+      let overDark = false;
+      for (let i = 0; i < darkSections.length; i++) {
+        const rect = darkSections[i].getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom >= triggerY) {
+          overDark = true;
+          break;
+        }
+      }
+      setOnDark(overDark);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateHeaderTheme();
+          ticking = false;
+        });
+      }
+    };
+
+    updateHeaderTheme();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isLegalOrSub]);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Suppress global navbar on /projects immersive gallery view — uses dedicated back button & controls
   if (pathname === "/projects" || pathname?.startsWith("/projects/")) {
@@ -50,22 +92,18 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-30 transition-colors duration-300 py-3 sm:py-4 ${
-          isLegalOrSub
-            ? "bg-black/95 backdrop-blur-md text-white border-b border-neutral-900"
-            : scrolled
-            ? "bg-white/95 backdrop-blur-md text-zinc-950 border-b border-zinc-200/80 shadow-2xs"
-            : "bg-transparent border-none text-white pointer-events-none"
+        className={`rovera-header ${scrolled ? "scrolled" : ""} ${
+          onDark ? "theme-on-dark" : "theme-on-light"
         }`}
       >
-        <div className="w-full flex items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left Floating ROVERA Brand */}
+        <div className="rovera-header-inner">
+          {/* Left Side: ROVERA Brand */}
           <Link
             href="/"
-            className="pointer-events-auto group flex items-center gap-3 shrink-0 transition-opacity hover:opacity-90"
+            className="group flex items-center shrink-0 transition-opacity hover:opacity-90"
           >
             <div
-              className={`relative h-8 sm:h-12 md:h-14 w-24 sm:w-44 md:w-52 select-none shrink-0 transition-all duration-300 ${
+              className={`relative h-7 sm:h-10 md:h-11 w-24 sm:w-36 md:w-40 select-none shrink-0 transition-all duration-300 ${
                 !scrolled ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""
               }`}
             >
@@ -74,46 +112,64 @@ export default function Header() {
                 alt="ROVERA"
                 fill
                 priority
-                sizes="(max-width: 640px) 112px, 208px"
+                sizes="(max-width: 640px) 96px, 160px"
                 className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Right Side Cluster: MENU Button Beside STTHIRA Logo at Outer Corner */}
-          <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto shrink-0">
+          {/* Right Side Only: Enquiry Pill + Menu Button + STTHIRA Logo */}
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+            {/* 1. Signature Expanding Circle Enquiry Pill Button */}
+            <button
+              type="button"
+              onClick={() => setEnquiryModalOpen(true)}
+              className="rovera-enquiry-btn font-mono text-[10px] sm:text-xs uppercase tracking-wider shrink-0"
+            >
+              <span className="rovera-enquiry-icon">
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" />
+              </span>
+              <span>Enquiry</span>
+            </button>
+
+            {/* 2. Menu Button Beside STTHIRA Logo */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
-              className="py-2 px-3 sm:px-4 transition-colors duration-300 cursor-pointer shrink-0 flex items-center gap-2 sm:gap-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.14)]"
+              className={`px-3 sm:px-3.5 py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 ${
+                onDark || !scrolled
+                  ? "bg-white/12 hover:bg-white/20 text-white border-white/25 backdrop-blur-md"
+                  : "bg-zinc-950/90 hover:bg-zinc-950 text-white border-zinc-800/80 shadow-xs"
+              }`}
             >
-              <div className="relative w-4 sm:w-5 h-3.5 flex flex-col justify-between items-center overflow-visible">
+              <div className="relative w-4 h-3 flex flex-col justify-between items-center overflow-visible">
                 <span
-                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
-                    mobileMenuOpen ? "translate-y-[6px] rotate-45" : "translate-y-0 rotate-0"
+                  className={`h-[1.5px] w-4 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
+                    mobileMenuOpen ? "translate-y-[5px] rotate-45" : "translate-y-0 rotate-0"
                   }`}
                 />
                 <span
-                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`h-[1.5px] w-4 rounded-full bg-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     mobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
                   }`}
                 />
                 <span
-                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
-                    mobileMenuOpen ? "-translate-y-[6px] -rotate-45" : "translate-y-0 rotate-0"
+                  className={`h-[1.5px] w-4 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
+                    mobileMenuOpen ? "-translate-y-[5px] -rotate-45" : "translate-y-0 rotate-0"
                   }`}
                 />
               </div>
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold min-w-[30px] sm:min-w-[34px] text-left transition-opacity duration-200 text-white">
+              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest font-semibold text-white">
                 {mobileMenuOpen ? "Close" : "Menu"}
               </span>
             </button>
 
+            {/* 3. STTHIRA Crest & Logo */}
             <Link
               href="/#about"
-              className="flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-zinc-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.08)] px-2.5 py-1.5 sm:px-4 sm:py-1.5 transition-all hover:shadow-md text-zinc-950"
+              className="flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full px-1.5 py-1 transition-opacity hover:opacity-80"
               title="About STTHIRA Developments"
             >
               <svg
@@ -121,7 +177,9 @@ export default function Header() {
                 fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
-                className="w-3.5 h-4 sm:w-4 sm:h-5 text-[#d09800] shrink-0"
+                className={`w-4 h-5 sm:w-5 sm:h-6 shrink-0 transition-colors duration-200 ${
+                  onDark || !scrolled ? "text-[#f0b822]" : "text-[#d09800]"
+                }`}
               >
                 <path
                   id="stthira-hdr-tier"
@@ -136,10 +194,18 @@ export default function Header() {
                 <use href="#stthira-hdr-tier" x="248" y="280" />
               </svg>
               <div className="flex flex-col text-left leading-none">
-                <span className="font-editorial text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] font-semibold uppercase text-zinc-950">
+                <span
+                  className={`font-editorial text-[9.5px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] font-semibold uppercase transition-colors duration-200 ${
+                    onDark || !scrolled ? "text-white" : "text-zinc-950"
+                  }`}
+                >
                   STTHIRA
                 </span>
-                <span className="text-[6.5px] sm:text-[7px] tracking-[0.2em] sm:tracking-[0.22em] uppercase mt-0.5 text-zinc-500 font-sans">
+                <span
+                  className={`text-[6px] sm:text-[7px] tracking-[0.18em] sm:tracking-[0.22em] uppercase mt-0.5 font-sans transition-colors duration-200 ${
+                    onDark || !scrolled ? "text-zinc-300" : "text-zinc-500"
+                  }`}
+                >
                   DEVELOPMENTS
                 </span>
               </div>
