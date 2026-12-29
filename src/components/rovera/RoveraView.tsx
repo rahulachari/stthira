@@ -182,7 +182,7 @@ export default function RoveraView() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [galleryCategory, setGalleryCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
+  const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
   const [formName, setFormName] = useState("");
   const [formPhone, setFormPhone] = useState("");
@@ -386,13 +386,19 @@ export default function RoveraView() {
     },
   ];
 
-  // 02. Amenities (12 exact cards from lagos.co.in)
-  const lagosAmenities = [
+  // 02. Amenities grouped cleanly under Clubhouse & Landscape
+  const clubhouseAmenities = [
     { src: "/images/rovera/amenities/lagos-amenities-clubhouse-exterior.webp", label: "Clubhouse Exterior" },
     { src: "/images/rovera/amenities/lagos-amenities-clubhouse-entrance.webp", label: "Clubhouse Entrance" },
     { src: "/images/rovera/amenities/lagos-amenities-swimming-pool.webp", label: "Swimming Pool" },
     { src: "/images/rovera/amenities/lagos-amenities-coffee-bar.webp", label: "Coffee Bar" },
     { src: "/images/rovera/amenities/lagos-amenities-party-space.webp", label: "Party Space" },
+    { src: "/images/rovera/lagos-clubhouse2.webp", label: "Resident Lounge & Salon" },
+    { src: "/images/rovera/lagos-clubhouse3.webp", label: "Sunken Pool Terrace" },
+    { src: "/images/rovera/lagos-clubhouse9.webp", label: "Wellness & Courtyard Pavilion" },
+  ];
+
+  const landscapeAmenities = [
     { src: "/images/rovera/amenities/lagos-amenities-jogging-track-with-play-area.webp", label: "Jogging Track with Play Area" },
     { src: "/images/rovera/amenities/lagos-amenities-kids-park.webp", label: "Kids Park" },
     { src: "/images/rovera/amenities/lagos-amenities-pet-park.webp", label: "Pet Park" },
@@ -400,18 +406,12 @@ export default function RoveraView() {
     { src: "/images/rovera/amenities/lagos-amenities-senior-citizen-park.webp", label: "Senior Citizen Park" },
     { src: "/images/rovera/amenities/lagos-amenities-barbecue-area.webp", label: "Barbecue Area" },
     { src: "/images/rovera/amenities/lagos-amenities-wide-driveways.webp", label: "Wide Driveways" },
+    { src: "/images/rovera/lagos-landscape1.webp", label: "Botanical Central Spine" },
+    { src: "/images/rovera/lagos-landscape3.webp", label: "Shaded Pergola Walkways" },
+    { src: "/images/rovera/lagos-landscape4.webp", label: "Lush Garden Boulevards" },
+    { src: "/images/rovera/lagos-landscape6.webp", label: "Native Woodland Amphitheatre" },
+    { src: "/images/rovera/lagos-landscape7.webp", label: "Calm Courtyard Reflections" },
   ];
-
-  // 03. Gallery (Clubhouse & Landscape views from lagos.co.in)
-  const clubhouseGallery = [1, 2, 3, 6, 7, 9].map((e) => ({
-    src: `/images/rovera/lagos-clubhouse${e}.webp`,
-    alt: `ROVERA clubhouse view ${e}`,
-  }));
-
-  const landscapeGallery = [1, 6, 3, 9, 4, 7].map((e) => ({
-    src: `/images/rovera/lagos-landscape${e}.webp`,
-    alt: `ROVERA landscape view ${e}`,
-  }));
 
   const connectivityList = [
     {
@@ -654,13 +654,13 @@ export default function RoveraView() {
                 <span className="font-componentry text-3xl sm:text-5xl font-medium tracking-tight text-zinc-950 block">
                   Welcome to
                 </span>
-                <div className="relative h-11 sm:h-14 md:h-16 w-48 sm:w-64 md:w-80 -ml-1">
+                <div className="relative h-12 sm:h-16 md:h-20 w-52 sm:w-72 md:w-88 -ml-1">
                   <Image
                     src="/images/rovera/rovera-logo-color.png"
                     alt="ROVERA"
                     fill
                     priority
-                    sizes="(max-width: 768px) 250px, 320px"
+                    sizes="(max-width: 768px) 288px, 352px"
                     className="object-contain object-left"
                   />
                 </div>
@@ -902,10 +902,10 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 08. SECTION: AMENITIES (#amenities) — DIRECT FROM LAGOS.CO.IN */}
+      {/* 08. SECTION: AMENITIES (#amenities) WITH CLUBHOUSE & LANDSCAPE TABS */}
       <section id="amenities" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-14">
+          <div className="max-w-3xl mb-8 sm:mb-10">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
               Amenities
             </p>
@@ -917,108 +917,66 @@ export default function RoveraView() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {lagosAmenities.map((item, idx) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.45, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl group border border-zinc-200/90 shadow-xs bg-zinc-200 cursor-pointer transition-[border-color,box-shadow] duration-300"
-                onClick={() => setSelectedLightboxImage(item.src)}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.label}
-                  fill
-                  loading="eager"
-                  quality={85}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-                <p className="absolute bottom-3 left-3 right-3 text-white text-xs sm:text-sm md:text-base font-medium drop-shadow-sm leading-tight">
-                  {item.label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
-          <p className="text-center text-xs text-zinc-500 mt-8 font-mono">
-            Artist&apos;s impression. Amenities are indicative and subject to change.
-          </p>
-        </div>
-      </section>
-
-      {/* 09. SECTION: GALLERY (#gallery) — DIRECT FROM LAGOS.CO.IN */}
-      <section id="gallery" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-10 text-center mx-auto">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
-              Gallery
-            </p>
-            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
-              A closer look at ROVERA.
-            </h2>
-          </div>
-
-          {/* Category Pill Buttons */}
-          <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10">
+          {/* Clubhouse & Landscape Pill Filter Buttons inside Amenities */}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
             {(["Clubhouse", "Landscape"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
-                onClick={() => setGalleryCategory(tab)}
-                className={`px-6 h-11 rounded-full text-sm font-medium border transition-colors cursor-pointer ${galleryCategory === tab
-                  ? "bg-zinc-950 text-white border-zinc-950 shadow-sm"
-                  : "border-zinc-300 text-zinc-600 bg-white hover:border-zinc-950 hover:text-zinc-950"
-                  }`}
+                onClick={() => setAmenitiesCategory(tab)}
+                className={`px-6 h-11 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
+                  amenitiesCategory === tab
+                    ? "bg-zinc-950 text-white border-zinc-950 shadow-sm"
+                    : "border-zinc-300 text-zinc-600 bg-white hover:border-zinc-950 hover:text-zinc-950"
+                }`}
               >
                 {tab}
               </button>
             ))}
           </div>
 
-          {/* Gallery Image Grids — both categories kept mounted & eager for instant 0ms tab switching */}
+          {/* Both Clubhouse & Landscape Grids kept mounted for instant switching */}
           {(["Clubhouse", "Landscape"] as const).map((cat) => {
-            const list = cat === "Clubhouse" ? clubhouseGallery : landscapeGallery;
-            const isActive = galleryCategory === cat;
+            const list = cat === "Clubhouse" ? clubhouseAmenities : landscapeAmenities;
+            const isActive = amenitiesCategory === cat;
             return (
               <div
                 key={cat}
-                className={isActive ? "grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" : "hidden"}
+                className={isActive ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" : "hidden"}
               >
                 {list.map((item, idx) => (
                   <motion.div
-                    key={item.src}
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    key={item.label}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-20px" }}
-                    transition={{ duration: 0.45, delay: (idx % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.45, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     whileHover={{ y: -4 }}
+                    className="relative aspect-[4/3] overflow-hidden rounded-2xl group border border-zinc-200/90 shadow-xs bg-zinc-200 cursor-pointer transition-[border-color,box-shadow] duration-300"
                     onClick={() => setSelectedLightboxImage(item.src)}
-                    className="relative aspect-[4/3] overflow-hidden rounded-2xl group cursor-pointer border border-zinc-200/90 shadow-xs bg-zinc-200 transition-[border-color,box-shadow] duration-300"
                   >
                     <Image
                       src={item.src}
-                      alt={item.alt}
+                      alt={item.label}
                       fill
                       loading="eager"
                       quality={85}
-                      sizes="(max-width: 768px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors pointer-events-none" />
-                    <span className="absolute bottom-2.5 right-2.5 text-[9px] text-white/90 tracking-wide font-light pointer-events-none bg-black/40 px-2 py-0.5 rounded-sm backdrop-blur-sm">
-                      Artist&apos;s impression
-                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                    <p className="absolute bottom-3 left-3 right-3 text-white text-xs sm:text-sm md:text-base font-medium drop-shadow-sm leading-tight">
+                      {item.label}
+                    </p>
                   </motion.div>
                 ))}
               </div>
             );
           })}
+
+          <p className="text-center text-xs text-zinc-500 mt-8 font-mono">
+            Artist&apos;s impression. Amenities are indicative and subject to change.
+          </p>
         </div>
       </section>
 
@@ -1465,12 +1423,12 @@ export default function RoveraView() {
       <section id="about-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
           <div className="flex justify-center">
-            <div className="relative h-9 sm:h-11 w-36 sm:w-44 select-none">
+            <div className="relative h-12 sm:h-14 w-44 sm:w-56 select-none">
               <Image
                 src="/images/rovera/rovera-logo-color.png"
                 alt="ROVERA"
                 fill
-                sizes="176px"
+                sizes="(max-width: 640px) 176px, 224px"
                 className="object-contain"
               />
             </div>

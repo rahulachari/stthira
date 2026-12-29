@@ -34,7 +34,7 @@ export default function Footer() {
   const footerLinks = [
     { label: "Projects & Architecture", href: "/projects" },
     { label: "Master Plan", href: "/#master-plan" },
-    { label: "Architectural Gallery", href: "/#gallery" },
+    { label: "Amenities & Clubhouse", href: "/#amenities" },
     { label: "RERA Disclosures", href: "/legal/rera" },
     { label: "Terms of Service", href: "/legal/terms" },
     { label: "Contact Advisory", href: "/#reserve" },
@@ -51,12 +51,12 @@ export default function Footer() {
               href="/"
               className="group flex items-center transition-opacity hover:opacity-80 shrink-0"
             >
-              <div className="relative h-9 sm:h-11 aspect-[3.4/1] shrink-0 select-none">
+              <div className="relative h-11 sm:h-14 aspect-[3.4/1] shrink-0 select-none">
                 <Image
                   src="/images/rovera/rovera-logo-color.png"
                   alt="ROVERA — Official Logo"
                   fill
-                  sizes="(max-width: 640px) 160px, 210px"
+                  sizes="(max-width: 640px) 180px, 240px"
                   className="object-contain object-left"
                 />
               </div>

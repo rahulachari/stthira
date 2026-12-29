@@ -39,7 +39,6 @@ export default function Header() {
     { name: "Why ROVERA", href: "/#why-rovera" },
     { name: "Walkthrough", href: "/#walkthrough" },
     { name: "Master Plan", href: "/#master-plan" },
-    { name: "Gallery", href: "/#gallery" },
     { name: "Amenities", href: "/#amenities" },
     { name: "Land Intelligence", href: "/#land-intelligence" },
     { name: "Location & Connectivity", href: "/#location" },
@@ -63,7 +62,7 @@ export default function Header() {
             className="pointer-events-auto group flex items-center gap-3 shrink-0 transition-opacity hover:opacity-90"
           >
             <div
-              className={`relative h-7 sm:h-9 w-28 sm:w-36 select-none shrink-0 transition-all duration-300 ${
+              className={`relative h-9 sm:h-12 md:h-14 w-32 sm:w-44 md:w-52 select-none shrink-0 transition-all duration-300 ${
                 !scrolled ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""
               }`}
             >
@@ -72,7 +71,7 @@ export default function Header() {
                 alt="ROVERA"
                 fill
                 priority
-                sizes="144px"
+                sizes="(max-width: 640px) 128px, 208px"
                 className="object-contain object-left"
               />
             </div>
@@ -136,12 +135,12 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center transition-opacity hover:opacity-90"
           >
-            <div className="relative h-8 w-28 select-none">
+            <div className="relative h-10 sm:h-11 w-36 select-none">
               <Image
                 src="/images/rovera/rovera-logo-color.png"
                 alt="ROVERA"
                 fill
-                sizes="112px"
+                sizes="144px"
                 className="object-contain object-left"
               />
             </div>
