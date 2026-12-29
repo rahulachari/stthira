@@ -42,7 +42,6 @@ import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
 import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
-import InteractiveChromeWordmark from "@/components/ui/InteractiveChromeWordmark";
 
 function formatIndianNumber(num: number) {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(num));
@@ -1217,49 +1216,7 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 15. SECTION: TESTIMONIALS & LEADERSHIP (#testimonials) */}
-      <section id="testimonials" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12">
-            <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
-              Testimonials
-            </p>
-            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-medium tracking-[-0.05em] text-zinc-950 leading-[1.04]">
-              Patron &amp; Leadership Perspectives
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 bg-white border border-zinc-200 rounded-2xl space-y-4">
-              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed italic font-light">
-                &ldquo;Plotted developments in North Bangalore are usually either sprawling crowded layouts or remote farmland without civil infrastructure. ROVERA hits the exact sweet spot — an intimate 3-acre gated sanctuary with double-height gates, institutional underground piping, and complete freehold ownership.&rdquo;
-              </p>
-              <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
-                <div>
-                  <h5 className="font-componentry text-base font-medium text-zinc-950">Vikramaditya Rao</h5>
-                  <span className="font-mono text-[11px] text-zinc-500">Tech Entrepreneur &amp; Early Patron</span>
-                </div>
-                <span className="font-clash text-sm text-[#d09800] font-semibold">2,400 Sq.Ft Plot</span>
-              </div>
-            </div>
-
-            <div className="p-8 bg-white border border-zinc-200 rounded-2xl space-y-4">
-              <p className="text-zinc-700 text-sm sm:text-base leading-relaxed italic font-light">
-                &ldquo;Our vision at ROVERA is unapologetic: create a generational plotted sanctuary that outlasts market cycles. We limit ROVERA to just 24 families to protect their solitude, their capital, and their architectural sovereignty.&rdquo;
-              </p>
-              <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
-                <div>
-                  <h5 className="font-componentry text-base font-medium text-zinc-950">Lokesh Mudhaliar</h5>
-                  <span className="font-mono text-[11px] text-zinc-500">Founder &amp; Director, ROVERA</span>
-                </div>
-                <span className="font-clash text-sm text-zinc-950 font-semibold">ROVERA Sanctuary</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 16. SECTION: PRICING & PAYMENT STRUCTURE (#pricing) — EXACT LAGOS DESIGN */}
+      {/* 15. SECTION: PRICING & PAYMENT STRUCTURE (#pricing) — EXACT LAGOS DESIGN */}
       <section id="pricing" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-12 sm:mb-14">
@@ -1419,45 +1376,7 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 18. SECTION: ABOUT ROVERA (#about-rovera) */}
-      <section id="about-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
-          <div className="flex justify-center">
-            <div className="relative h-12 sm:h-14 w-44 sm:w-56 select-none">
-              <Image
-                src="/images/rovera/rovera-logo-color.png"
-                alt="ROVERA"
-                fill
-                sizes="(max-width: 640px) 176px, 224px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-          <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
-            About ROVERA Sanctuary
-          </p>
-          <div className="flex justify-center pt-1 pb-1">
-            <h2 className="sr-only">Where Luxury Find Its Address</h2>
-            <InteractiveChromeWordmark
-              src="/images/rovera/where-luxury-chrome.png"
-              alt="Where Luxury Find Its Address"
-              aspectRatio={1024 / 151}
-              hoverRadius={58}
-              className="w-full max-w-[330px] sm:max-w-[520px] md:max-w-[640px] lg:max-w-[680px]"
-            />
-          </div>
-          <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
-            ROVERA is an ultra-low-density luxury plotted sanctuary in North Bengaluru, intentionally limited to just 24 sovereign villa parcels across 3 landscaped acres. Conceived around clear freehold titles, concealed subterranean utilities, and understated monolithic architectural restraint.
-          </p>
-          <div className="pt-4 flex items-center justify-center gap-6 font-mono text-xs text-zinc-500">
-            <span>3.00 Acres • 24 Sovereign Villa Plots</span>
-            <span>•</span>
-            <span>North Bengaluru</span>
-          </div>
-        </div>
-      </section>
-
-      {/* 19. SECTION: ENQUIRY FORM (#reserve) */}
+      {/* 17. SECTION: ENQUIRY FORM (#reserve) */}
       <section id="reserve" className="scroll-mt-28">
         <AnimatedFooter
           headingLines={[]}

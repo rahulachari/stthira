@@ -67,7 +67,7 @@ export const ROVERA_LANDMARKS: LocationLandmark[] = [
     distance: "11 km",
     category: "Business Corridor",
     explanation:
-      "Home to global aviation OEMs, R&D centers, Boeing/Airbus ecosystem campuses, and corporate headquarters.",
+      "Home to global aviation OEMs, R&D centers, and major aerospace & corporate campuses.",
     lat: 13.1965,
     lng: 77.678,
   },
@@ -210,41 +210,48 @@ export default function RoveraLocationMap() {
 
   return (
     <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200/90 shadow-xl bg-white grid grid-cols-1 lg:grid-cols-12">
-      {/* Left Obsidian Sidebar: Theme-Matched Editorial Location Panel */}
-      <div className="lg:col-span-4 bg-zinc-950 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-800">
-        {/* Subtle Warm Gold Radial Glow */}
+      {/* Left Cheetah-Skin Sidebar Matching rovera-beta.vercel.app & ROVERA Theme */}
+      <div
+        className="lg:col-span-4 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-800"
+        style={{
+          backgroundImage: "url(/images/rovera/cheetah-gold.jpg)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        {/* Dark architectural readability vignette preserving visible golden cheetah spots */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#d09800]/15 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85 pointer-events-none"
         />
 
         <div className="relative z-10 space-y-5">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d09800] font-semibold block mb-1.5">
-              North Bengaluru · SH-9
-            </span>
-            <h3 className="font-componentry text-3xl sm:text-4xl font-medium tracking-[-0.04em] text-white">
-              Location Matrix
+            <h3 className="font-componentry text-3xl sm:text-4xl font-medium tracking-[-0.04em] text-white drop-shadow-sm">
+              Location
             </h3>
-            <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed font-light mt-2.5">
-              Directly fronting State Highway 9 (Devanahalli–Doddaballapura Road), ROVERA pairs serene 3-acre solitude with immediate access to Bengaluru&apos;s fastest-growing aviation, tech SEZ, and orbital expressway hubs.
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#f0b822] font-semibold block mt-1">
+              North Bengaluru
+            </span>
+            <p className="text-zinc-100 text-xs sm:text-sm leading-relaxed font-normal mt-3 drop-shadow-xs">
+              Directly on the Devanahalli–Doddaballapura Road (SH-9), combining private 3-acre sanctuary living with instant access to STRR, Kempegowda Airport, and major industrial hubs.
             </p>
           </div>
 
-          {/* Active Selected Landmark Explainer Card */}
-          <div className="rounded-2xl bg-white/[0.04] border border-zinc-800 p-4 space-y-2">
+          {/* Active Selected Landmark Frosted Card */}
+          <div className="rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 p-4 space-y-2 shadow-lg">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#d09800] font-semibold">
                 {selectedLandmark.category}
               </span>
-              <span className="font-mono text-[11px] font-semibold text-white bg-zinc-900 border border-zinc-700 px-2.5 py-0.5 rounded-full">
+              <span className="font-mono text-[11px] font-semibold text-white bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
                 {selectedLandmark.time} · {selectedLandmark.distance}
               </span>
             </div>
             <h4 className="font-componentry text-base sm:text-lg font-medium text-white">
               {selectedLandmark.shortTitle}
             </h4>
-            <p className="text-xs text-zinc-400 font-light leading-relaxed">
+            <p className="text-xs text-zinc-200 font-light leading-relaxed">
               {selectedLandmark.explanation}
             </p>
           </div>
@@ -258,10 +265,10 @@ export default function RoveraLocationMap() {
                   key={lm.id}
                   type="button"
                   onClick={() => setSelectedId(lm.id)}
-                  className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer backdrop-blur-sm ${
                     active
-                      ? "bg-[#d09800] text-black font-semibold"
-                      : "bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600"
+                      ? "bg-white text-black font-semibold shadow-sm"
+                      : "bg-black/65 text-zinc-100 border border-white/20 hover:bg-black/85"
                   }`}
                 >
                   {lm.label}
@@ -271,16 +278,16 @@ export default function RoveraLocationMap() {
           </div>
         </div>
 
-        <div className="relative z-10 pt-6 mt-6 border-t border-zinc-800/90 space-y-3">
-          <div className="flex items-start gap-2.5 text-xs text-zinc-400">
-            <MapPin className="w-4 h-4 text-[#d09800] shrink-0 mt-0.5" />
+        <div className="relative z-10 pt-6 mt-6 border-t border-white/20 space-y-3">
+          <div className="flex items-start gap-2.5 text-xs text-zinc-100 drop-shadow-xs">
+            <MapPin className="w-4 h-4 text-[#f0b822] shrink-0 mt-0.5" />
             <span>Devanahalli, Doddaballapura Main Rd, Kasaba Hobli, Shivapura, Karnataka 562163</span>
           </div>
           <a
             href="https://maps.app.goo.gl/Pnt9SjxeLpJLzs179"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full h-11 rounded-full bg-white hover:bg-[#d09800] text-black font-mono text-xs uppercase tracking-wider font-semibold px-5 flex items-center justify-between transition-colors shadow-md"
+            className="w-full h-11 rounded-full bg-white hover:bg-[#d09800] text-black font-mono text-xs uppercase tracking-wider font-semibold px-5 flex items-center justify-between transition-colors shadow-xl"
           >
             <span>Open in Google Maps</span>
             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -344,14 +351,14 @@ export default function RoveraLocationMap() {
           style={{ left: `${roveraPos.x}px`, top: `${roveraPos.y}px` }}
           className="absolute -translate-x-1/2 -translate-y-full z-20 pointer-events-none"
         >
-          <div className="bg-zinc-950 text-white border-2 border-[#d09800] rounded-xl px-3 py-1.5 shadow-2xl whitespace-nowrap flex items-center gap-2">
+          <div className="bg-black text-white border-2 border-[#d09800] rounded-lg px-3 py-1.5 shadow-2xl whitespace-nowrap flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d09800] opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#d09800]" />
             </span>
             <div>
-              <span className="font-editorial text-xs font-bold tracking-[0.16em] uppercase text-white block leading-none">
-                {ROVERA_SITE.name}
+              <span className="font-sans text-xs font-semibold text-white block leading-none">
+                Rovera
               </span>
               <span className="font-mono text-[9px] text-zinc-300 block mt-0.5">
                 {ROVERA_SITE.subtitle}
@@ -371,10 +378,10 @@ export default function RoveraLocationMap() {
               type="button"
               onClick={() => setSelectedId(lm.id)}
               style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 rounded-lg px-2.5 py-1.5 text-left transition-all duration-200 shadow-lg cursor-pointer whitespace-nowrap border ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 rounded-md px-2.5 py-1.5 text-left transition-all duration-200 shadow-lg cursor-pointer whitespace-nowrap border ${
                 isSelected
-                  ? "bg-zinc-950 text-white border-[#d09800] ring-2 ring-[#d09800]/35 scale-105 z-30"
-                  : "bg-zinc-950/92 hover:bg-zinc-950 text-white border-white/15 hover:border-[#d09800]/70"
+                  ? "bg-black text-white border-[#d09800] ring-2 ring-[#d09800]/40 scale-105 z-30"
+                  : "bg-black/95 hover:bg-black text-white border-white/15 hover:border-[#d09800]/70"
               }`}
             >
               <span className="font-sans text-[11px] font-semibold block leading-tight">

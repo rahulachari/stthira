@@ -43,7 +43,6 @@ export default function Header() {
     { name: "Land Intelligence", href: "/#land-intelligence" },
     { name: "Location & Connectivity", href: "/#location" },
     { name: "Projects & Architecture", href: "/projects" },
-    { name: "About ROVERA", href: "/#about-rovera" },
   ];
 
   return (
