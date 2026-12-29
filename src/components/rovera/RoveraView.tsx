@@ -40,7 +40,7 @@ import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
-import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
+import RoveraLocationMap, { ROVERA_LANDMARKS } from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
 
 function formatIndianNumber(num: number) {
@@ -180,6 +180,7 @@ export default function RoveraView() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
+  const [selectedLandmarkId, setSelectedLandmarkId] = useState<string>("strr");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
@@ -1159,9 +1160,12 @@ export default function RoveraView() {
             </p>
           </div>
 
-          {/* Interactive Location Map & Corridor Explainer */}
+          {/* Interactive Location Map */}
           <div className="mb-10 sm:mb-12">
-            <RoveraLocationMap />
+            <RoveraLocationMap
+              selectedId={selectedLandmarkId}
+              onSelectLandmark={setSelectedLandmarkId}
+            />
           </div>
 
           {/* Mobile & Tablet Compact 2-Column Grid (< lg) */}
@@ -1184,34 +1188,43 @@ export default function RoveraView() {
             })}
           </div>
 
-          {/* Desktop Detailed 3-Column Grid (>= lg) */}
+          {/* Desktop Detailed 3-Column Grid (>= lg) — Synced interactively with Map */}
           <div className="hidden lg:grid lg:grid-cols-3 gap-5">
-            {connectivityList.map((item) => (
-              <div
-                key={item.destination}
-                className="bg-white border border-zinc-200 p-6 rounded-2xl space-y-3 hover:border-[#d09800] transition-colors shadow-2xs"
-              >
-                <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                  <span className="font-mono text-[11px] uppercase tracking-wide text-zinc-400 font-medium">
-                    {item.distance}
-                  </span>
-                  <span className="font-clash text-2xl font-semibold text-zinc-950">
-                    {item.time}
-                  </span>
-                </div>
-                <div>
-                  <h4 className="font-componentry text-lg font-medium tracking-[-0.03em] text-zinc-950">
-                    {item.destination}
-                  </h4>
-                  <span className="font-mono text-[10px] uppercase tracking-wide text-[#d09800] block mt-0.5">
-                    {item.category}
-                  </span>
-                </div>
-                <p className="text-zinc-600 text-xs font-normal leading-relaxed">
-                  {item.note}
-                </p>
-              </div>
-            ))}
+            {ROVERA_LANDMARKS.map((lm) => {
+              const isSelected = lm.id === selectedLandmarkId;
+              return (
+                <button
+                  key={lm.id}
+                  type="button"
+                  onClick={() => setSelectedLandmarkId(lm.id)}
+                  className={`text-left bg-white border p-6 rounded-2xl space-y-3 transition-all shadow-2xs cursor-pointer ${
+                    isSelected
+                      ? "border-[#d09800] ring-1 ring-[#d09800]/30 shadow-md"
+                      : "border-zinc-200 hover:border-[#d09800]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+                    <span className="font-mono text-[11px] uppercase tracking-wide text-zinc-400 font-medium">
+                      {lm.distance}
+                    </span>
+                    <span className="font-clash text-2xl font-semibold text-zinc-950">
+                      {lm.time}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 className="font-componentry text-lg font-medium tracking-[-0.03em] text-zinc-950">
+                      {lm.shortTitle}
+                    </h4>
+                    <span className="font-mono text-[10px] uppercase tracking-wide text-[#d09800] block mt-0.5">
+                      {lm.category}
+                    </span>
+                  </div>
+                  <p className="text-zinc-600 text-xs font-normal leading-relaxed">
+                    {lm.explanation}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
