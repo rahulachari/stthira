@@ -8,7 +8,7 @@ export default function CookieBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("stthira_cookie_consent");
+    const consent = localStorage.getItem("rovera_cookie_consent");
     if (!consent) {
       const timer = setTimeout(() => setShow(true), 1200);
       return () => clearTimeout(timer);
@@ -16,12 +16,12 @@ export default function CookieBanner() {
   }, []);
 
   const acceptAll = () => {
-    localStorage.setItem("stthira_cookie_consent", "all");
+    localStorage.setItem("rovera_cookie_consent", "all");
     setShow(false);
   };
 
   const acceptEssential = () => {
-    localStorage.setItem("stthira_cookie_consent", "essential");
+    localStorage.setItem("rovera_cookie_consent", "essential");
     setShow(false);
   };
 
@@ -36,7 +36,7 @@ export default function CookieBanner() {
             Privacy & Architectural Cookies
           </h4>
           <p className="text-xs text-neutral-400 font-sans leading-relaxed mt-1">
-            STTHIRA uses essential cookies and anonymized telemetry to ensure optimal performance, security, and responsive editorial presentation under the Digital Personal Data Protection Act.
+            ROVERA uses essential cookies and anonymized telemetry to ensure optimal performance, security, and responsive editorial presentation under the Digital Personal Data Protection Act.
           </p>
         </div>
       </div>

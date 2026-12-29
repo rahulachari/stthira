@@ -6,18 +6,14 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { COMPANY_INFO } from "@/lib/data";
-import { useLanguage } from "@/context/LanguageContext";
-import StthiraEmblem from "@/components/stthira/StthiraEmblem";
 import HalftoneWordmarkFooter from "@/components/ui/halftone-wordmark-footer";
 
 export default function Footer() {
   const currentYear = 2026;
-  const { t } = useLanguage();
   const pathname = usePathname();
-  const isRovera = pathname?.includes("/developments/rovera");
 
-  // Suppress footer on ROVERA projects/immersive view — uses dedicated Yodezeen back button & controls
-  if (pathname === "/developments/rovera/projects" || pathname?.startsWith("/developments/rovera/projects/")) {
+  // Suppress footer on /projects immersive view — uses dedicated back button & controls
+  if (pathname === "/projects" || pathname?.startsWith("/projects/")) {
     return null;
   }
 
@@ -35,111 +31,49 @@ export default function Footer() {
     }
   };
 
-  // Curated vertical link stack matching Image 1's clean right-side layout with circular arrow badges
-  const footerLinks = isRovera
-    ? [
-        { label: t("footer.projects", "Projects & Architecture"), href: "/developments/rovera/projects" },
-        { label: t("footer.aboutStthira", "About STTHIRA"), href: "/about" },
-        { label: t("footer.gallery", "Architectural Gallery"), href: "/gallery" },
-        { label: t("footer.rera", "RERA Disclosures"), href: "/legal/rera" },
-        { label: t("footer.terms", "Terms of Service"), href: "/legal/terms" },
-        { label: t("footer.contactAdvisory", "Contact Advisory"), href: "/contact" },
-      ]
-    : [
-        { label: "ROVERA Sanctuary", href: "/developments/rovera" },
-        { label: t("footer.aboutStthira", "About STTHIRA"), href: "/about" },
-        { label: t("footer.leadership", "Leadership & Governance"), href: "/leadership" },
-        { label: t("footer.gallery", "Architectural Gallery"), href: "/gallery" },
-        { label: t("footer.rera", "RERA Disclosures"), href: "/legal/rera" },
-        { label: t("footer.terms", "Terms of Service"), href: "/legal/terms" },
-      ];
+  const footerLinks = [
+    { label: "Projects & Architecture", href: "/projects" },
+    { label: "Master Plan", href: "/#master-plan" },
+    { label: "Architectural Gallery", href: "/#gallery" },
+    { label: "RERA Disclosures", href: "/legal/rera" },
+    { label: "Terms of Service", href: "/legal/terms" },
+    { label: "Contact Advisory", href: "/#reserve" },
+  ];
 
   return (
     <footer className="bg-white text-neutral-900 border-t border-neutral-200 font-sans">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-8 sm:pb-10">
-        {/* Upper Footer Band — Aligned cleanly to Reference Image 1 (Left Brand, Center Tagline, Right Arrow Links) */}
+        {/* Upper Footer Band — Clean Spacing & Brand Alignment */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-12 sm:pb-16">
-          {/* Left Zone: Brand Icon + Wordmark */}
+          {/* Left Zone: ROVERA Official Logo */}
           <div className="lg:col-span-5 flex flex-wrap items-center gap-4 sm:gap-5">
-            {isRovera ? (
-              <>
-                <Link
-                  href="/developments/rovera"
-                  className="group flex items-center transition-opacity hover:opacity-80 shrink-0"
-                >
-                  <div className="relative h-9 sm:h-11 aspect-[3.4/1] shrink-0 select-none">
-                    <Image
-                      src="/images/rovera/rovera-logo-color.png"
-                      alt="ROVERA — Official Logo"
-                      fill
-                      sizes="(max-width: 640px) 160px, 210px"
-                      className="object-contain object-left"
-                    />
-                  </div>
-                </Link>
-
-                <span className="hidden sm:inline text-neutral-300 font-light text-2xl">|</span>
-
-                <Link
-                  href="/"
-                  className="group flex items-center gap-2 transition-opacity hover:opacity-80 shrink-0"
-                >
-                  <StthiraEmblem className="text-black w-5 h-6 transition-transform group-hover:scale-105 duration-300 shrink-0" />
-                  <div className="flex flex-col">
-                    <span className="font-editorial text-base sm:text-lg font-semibold tracking-[0.16em] uppercase text-black leading-tight">
-                      STTHIRA
-                    </span>
-                    <span className="text-[8px] uppercase tracking-widest text-neutral-500 font-sans">
-                      Master Developer
-                    </span>
-                  </div>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/"
-                  className="group flex items-center gap-2.5 transition-opacity hover:opacity-80 shrink-0"
-                >
-                  <StthiraEmblem className="text-black w-7 h-8 transition-transform group-hover:scale-105 duration-300 shrink-0" />
-                  <span className="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.16em] uppercase text-black">
-                    {t("partnership.stthiraBrand", "STTHIRA")}
-                  </span>
-                </Link>
-
-                <span className="hidden sm:inline text-neutral-300 font-light text-2xl">|</span>
-
-                <Link
-                  href="/developments/rovera"
-                  className="group flex items-center transition-opacity hover:opacity-80 shrink-0"
-                >
-                  <div className="relative h-10 sm:h-12 aspect-[3.4/1] shrink-0 select-none">
-                    <Image
-                      src="/images/rovera/rovera-logo-dark.png"
-                      alt="ROVERA — Official Logo"
-                      fill
-                      sizes="(max-width: 640px) 160px, 210px"
-                      className="object-contain object-left"
-                    />
-                  </div>
-                </Link>
-              </>
-            )}
+            <Link
+              href="/"
+              className="group flex items-center transition-opacity hover:opacity-80 shrink-0"
+            >
+              <div className="relative h-9 sm:h-11 aspect-[3.4/1] shrink-0 select-none">
+                <Image
+                  src="/images/rovera/rovera-logo-color.png"
+                  alt="ROVERA — Official Logo"
+                  fill
+                  sizes="(max-width: 640px) 160px, 210px"
+                  className="object-contain object-left"
+                />
+              </div>
+            </Link>
           </div>
 
-          {/* Center-Right Zone: Minimal Statement Blurb matching Reference Image 1 */}
+          {/* Center-Right Zone: Minimal Statement Blurb */}
           <div className="lg:col-span-3">
             <p className="text-sm text-neutral-600 leading-relaxed font-normal max-w-[240px]">
-              {isRovera
-                ? "Crafted for quiet luxury. 3 acres of sovereign plotted living in North Bengaluru."
-                : "Thoughtfully built. Timelessly envisioned. Master-planned estates across India."}
+              Crafted for quiet luxury. 3 acres of sovereign plotted living in North Bengaluru.
             </p>
             <div className="mt-4 flex items-center gap-3 text-neutral-500">
               <a
                 href={COMPANY_INFO.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="STTHIRA LinkedIn"
+                aria-label="ROVERA LinkedIn"
                 className="hover:text-[#d09800] transition-colors"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -150,7 +84,7 @@ export default function Footer() {
                 href={COMPANY_INFO.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="STTHIRA Instagram"
+                aria-label="ROVERA Instagram"
                 className="hover:text-[#d09800] transition-colors"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -161,7 +95,7 @@ export default function Footer() {
                 href={COMPANY_INFO.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="STTHIRA YouTube"
+                aria-label="ROVERA YouTube"
                 className="hover:text-[#d09800] transition-colors"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -171,7 +105,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right Zone: Clean Vertical Link Stack with Circular Arrow Icons matching Reference Image 1 */}
+          {/* Right Zone: Clean Vertical Link Stack with Circular Arrow Icons */}
           <div className="lg:col-span-4 flex lg:justify-end">
             <ul className="w-full max-w-[300px] space-y-3">
               {footerLinks.map((link) => (
@@ -191,11 +125,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Divider & Copyright / Centered Tagline / Back to Top Row matching Reference Image 1 */}
+        {/* Bottom Divider & Copyright / Centered Tagline / Back to Top Row */}
         <div className="pt-6 sm:pt-8 border-t border-neutral-200 grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-xs text-neutral-500">
-          {/* Left: Copyright + Subtle Legal Links */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>© {currentYear} STTHIRA Developments.</span>
+            <span>© {currentYear} ROVERA Sanctuary.</span>
             <Link href="/legal/privacy-policy" className="hover:text-[#d09800] transition-colors">
               Privacy
             </Link>
@@ -204,14 +137,10 @@ export default function Footer() {
             </Link>
           </div>
 
-          {/* Center: Minimal Statement matching Image 1 */}
           <div className="md:text-center text-neutral-600">
-            {isRovera
-              ? "ROVERA by STTHIRA • RERA & DPDP Compliant"
-              : "Thoughtfully built. Timelessly envisioned."}
+            ROVERA • RERA &amp; DPDP Compliant
           </div>
 
-          {/* Right: Language Switcher + Back to top button matching Reference Image 1 */}
           <div className="flex items-center md:justify-end gap-4 flex-wrap">
             <LanguageSwitcher dropUp={true} theme="light" />
 
@@ -230,50 +159,27 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Below-Footer Interactive Halftone Wordmark Band — Preserved Unchanged */}
-      {isRovera ? (
-        <div className="w-full border-t border-neutral-200 bg-white overflow-hidden">
-          <HalftoneWordmarkFooter
-            wordmark="rovera"
-            label=""
-            meta=""
-            columns={[]}
-            backToTop={false}
-            preset="paper"
-            palette={{
-              background: "#ffffff",
-              ink: "#121212",
-              warm: "#d09800",
-            }}
-            height="clamp(72px, 20vw, 300px)"
-            dotGap={6}
-            radius={85}
-            crop={0.12}
-            interactive={true}
-          />
-        </div>
-      ) : (
-        <div className="w-full border-t border-neutral-200 bg-white overflow-hidden">
-          <HalftoneWordmarkFooter
-            wordmark="stthira"
-            label=""
-            meta=""
-            columns={[]}
-            backToTop={false}
-            preset="paper"
-            palette={{
-              background: "#ffffff",
-              ink: "#121212",
-              warm: "#d09800",
-            }}
-            height="clamp(72px, 20vw, 300px)"
-            dotGap={6}
-            radius={85}
-            crop={0.12}
-            interactive={true}
-          />
-        </div>
-      )}
+      {/* Below-Footer Interactive Halftone Wordmark Band */}
+      <div className="w-full border-t border-neutral-200 bg-white overflow-hidden">
+        <HalftoneWordmarkFooter
+          wordmark="rovera"
+          label=""
+          meta=""
+          columns={[]}
+          backToTop={false}
+          preset="paper"
+          palette={{
+            background: "#ffffff",
+            ink: "#121212",
+            warm: "#d09800",
+          }}
+          height="clamp(72px, 20vw, 300px)"
+          dotGap={6}
+          radius={85}
+          crop={0.12}
+          interactive={true}
+        />
+      </div>
     </footer>
   );
 }

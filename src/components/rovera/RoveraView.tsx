@@ -38,7 +38,6 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
-import StthiraEmblem from "@/components/stthira/StthiraEmblem";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import AnimatedFooter from "@/components/ui/animated-footer";
 import InteractiveChromeWordmark from "@/components/ui/InteractiveChromeWordmark";
@@ -316,7 +315,7 @@ export default function RoveraView() {
     const clientEmail = formEmail.trim();
     const clientConfig = formConfig;
 
-    const whatsappMsg = `Hello STTHIRA, I am interested in ROVERA (North Bengaluru).\nName: ${clientName}\nPhone: ${clientPhone}${clientEmail ? `\nEmail: ${clientEmail}` : ""}\nConfiguration: ${clientConfig}`;
+    const whatsappMsg = `Hello ROVERA, I am interested in ROVERA (North Bengaluru).\nName: ${clientName}\nPhone: ${clientPhone}${clientEmail ? `\nEmail: ${clientEmail}` : ""}\nConfiguration: ${clientConfig}`;
     const whatsappUrl = `https://wa.me/917013485016?text=${encodeURIComponent(whatsappMsg)}`;
 
     try {
@@ -545,7 +544,7 @@ export default function RoveraView() {
     {
       question: "Can I design and construct my own custom villa?",
       answer:
-        "Absolutely. Buyers receive freehold title deeds and complete architectural sovereignty to build their bespoke dream residence within standard municipal zoning guidelines (Ground + 2 Floors). STTHIRA also offers an optional panel of accredited architects and project managers.",
+        "Absolutely. Buyers receive freehold title deeds and complete architectural sovereignty to build their bespoke dream residence within standard municipal zoning guidelines (Ground + 2 Floors). ROVERA also offers an optional panel of accredited architects and project managers.",
     },
     {
       question: "What amenities are included within the 3-acre gated community?",
@@ -1299,14 +1298,14 @@ export default function RoveraView() {
 
             <div className="p-8 bg-white border border-zinc-200 rounded-2xl space-y-4">
               <p className="text-zinc-700 text-sm sm:text-base leading-relaxed italic font-light">
-                &ldquo;Our vision at STTHIRA is unapologetic: create generational plotted estates that outlast market cycles. We limit ROVERA to just 24 families to protect their solitude, their capital, and their architectural sovereignty.&rdquo;
+                &ldquo;Our vision at ROVERA is unapologetic: create a generational plotted sanctuary that outlasts market cycles. We limit ROVERA to just 24 families to protect their solitude, their capital, and their architectural sovereignty.&rdquo;
               </p>
               <div className="pt-2 border-t border-zinc-200 flex items-center justify-between">
                 <div>
                   <h5 className="font-componentry text-base font-medium text-zinc-950">Lokesh Mudhaliar</h5>
-                  <span className="font-mono text-[11px] text-zinc-500">Founder &amp; Director, STTHIRA</span>
+                  <span className="font-mono text-[11px] text-zinc-500">Founder &amp; Director, ROVERA</span>
                 </div>
-                <span className="font-clash text-sm text-zinc-950 font-semibold">Master Developer</span>
+                <span className="font-clash text-sm text-zinc-950 font-semibold">ROVERA Sanctuary</span>
               </div>
             </div>
           </div>
@@ -1473,14 +1472,22 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 18. SECTION: ABOUT THE DEVELOPER (#about-stthira) */}
-      <section id="about-stthira" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
+      {/* 18. SECTION: ABOUT ROVERA (#about-rovera) */}
+      <section id="about-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
           <div className="flex justify-center">
-            <StthiraEmblem className="text-zinc-950 w-10 h-12" />
+            <div className="relative h-9 sm:h-11 w-36 sm:w-44 select-none">
+              <Image
+                src="/images/rovera/rovera-logo-color.png"
+                alt="ROVERA"
+                fill
+                sizes="176px"
+                className="object-contain"
+              />
+            </div>
           </div>
           <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800]">
-            About the Master Developer
+            About ROVERA Sanctuary
           </p>
           <div className="flex justify-center pt-1 pb-1">
             <h2 className="sr-only">Where Luxury Find Its Address</h2>
@@ -1493,12 +1500,12 @@ export default function RoveraView() {
             />
           </div>
           <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
-            STTHIRA Developments Private Limited is an elite luxury plotted real estate developer in India. Founded on the bedrock principle of institutional permanence, forensic legal clarity, and understated brutalist architectural restraint. ROVERA represents our premier plotted sanctuary in North Bangalore.
+            ROVERA is an ultra-low-density luxury plotted sanctuary in North Bengaluru, intentionally limited to just 24 sovereign villa parcels across 3 landscaped acres. Conceived around clear freehold titles, concealed subterranean utilities, and understated monolithic architectural restraint.
           </p>
           <div className="pt-4 flex items-center justify-center gap-6 font-mono text-xs text-zinc-500">
-            <span>Corporate CIN: U68100KA2026PTC189000</span>
+            <span>3.00 Acres • 24 Sovereign Villa Plots</span>
             <span>•</span>
-            <span>Est. 2026 Bengaluru</span>
+            <span>North Bengaluru</span>
           </div>
         </div>
       </section>

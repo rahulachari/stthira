@@ -9,7 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api/"],
       },
     ],
-    sitemap: "https://stthira.com/sitemap.xml",
+    sitemap: "https://stthira.vercel.app/sitemap.xml",
   };
 }
-

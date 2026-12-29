@@ -15,7 +15,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
-import KarnatakaMapOutline from "@/components/stthira/KarnatakaMapOutline";
 import YodezeenCursor from "@/components/ui/YodezeenCursor";
 
 export interface ProjectDetail {
@@ -152,7 +151,7 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       "Grand Estate Parcel: 3,500 Sq.Ft (Private pool, home theatre & garden suites)",
       "Bespoke Corner Estate: 4,200 – 4,800 Sq.Ft (Dual-road frontage with private driveway)",
     ],
-    primaryImage: "/images/stthira/modern-architecture.jpg",
+    primaryImage: "/images/rovera/rovera-boutique-clubhouse.jpg",
     aspect: "aspect-[3/4]",
     galleryImages: [
       { url: "/images/rovera/rovera-master-plan-3acres.jpg", caption: "Master Parcel Zoning & Cadastral Matrix" },
@@ -450,10 +449,10 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       "Pristine air quality with zero industrial manufacturing zones upwind",
       "Full cadastral DGPS markers fixed at all parcel vertices",
     ],
-    primaryImage: "/images/stthira/aerial-view.jpg",
+    primaryImage: "/images/rovera/rovera-aerial-3acres.jpg",
     aspect: "aspect-[3/4]",
     galleryImages: [
-      { url: "/images/stthira/aerial-view.jpg", caption: "3.00 Acres Aerial Sanctuary" },
+      { url: "/images/rovera/rovera-aerial-3acres.jpg", caption: "3.00 Acres Aerial Sanctuary" },
       { url: "/images/rovera/rovera-master-plan-3acres.jpg", caption: "Master Parcel Zoning & Cadastral Matrix" },
     ],
   },
@@ -487,10 +486,10 @@ export const PROJECTS_DATA: ProjectDetail[] = [
       "Subsurface rainwater recharge wells capturing 100% of monsoonal precipitation",
       "Aromatic night-blooming gardens positioned to scent evening breezes",
     ],
-    primaryImage: "/images/stthira/landscape-nature.jpg",
+    primaryImage: "/images/rovera/rovera-zen-garden.jpg",
     aspect: "aspect-[16/11]",
     galleryImages: [
-      { url: "/images/stthira/landscape-nature.jpg", caption: "40% Ecological Green Canopy" },
+      { url: "/images/rovera/rovera-pergola-walkway.jpg", caption: "40% Ecological Green Canopy" },
       { url: "/images/rovera/rovera-zen-garden.jpg", caption: "Japanese Zen Meditation Court" },
     ],
   },
@@ -505,7 +504,7 @@ const IMMERSIVE_COLUMNS = [
     { url: "/images/rovera/rovera-clubhouse-lounge.jpg", title: "Double-Height Resident Salon", project: PROJECTS_DATA[6], height: 350 },
     { url: "/images/rovera/rovera-grand-double-height-gate.jpg", title: "8m Cantilever Basalt Portal", project: PROJECTS_DATA[1], height: 450 },
     { url: "/images/rovera/rovera-courtyard-lounge.jpg", title: "Sunken Fireplace Lounge", project: PROJECTS_DATA[7], height: 250 },
-    { url: "/images/stthira/modern-architecture.jpg", title: "Contemporary Villa Architecture", project: PROJECTS_DATA[2], height: 350 },
+    { url: "/images/rovera/rovera-boutique-clubhouse.jpg", title: "Contemporary Villa Architecture", project: PROJECTS_DATA[2], height: 350 },
     { url: "/images/rovera/rovera-master-plan-3acres.jpg", title: "3-Acre Master Demarcation", project: PROJECTS_DATA[0], height: 350 },
   ],
   // Column 2 (450 + 250 + 350 + 450 + 250 = 1750px)
@@ -513,24 +512,24 @@ const IMMERSIVE_COLUMNS = [
     { url: "/images/rovera/rovera-wellness-pavilion.jpg", title: "Aura Vitality Pavilion & Spa", project: PROJECTS_DATA[3], height: 450 },
     { url: "/images/rovera/rovera-pergola-walkway.jpg", title: "Cedar Pergola Canopy Walkway", project: PROJECTS_DATA[8], height: 250 },
     { url: "/images/rovera/rovera-zen-garden.jpg", title: "Japanese Zen Meditation Court", project: PROJECTS_DATA[4], height: 350 },
-    { url: "/images/stthira/aerial-view.jpg", title: "3.00-Acre Master Sanctuary", project: PROJECTS_DATA[10], height: 450 },
+    { url: "/images/rovera/rovera-aerial-3acres.jpg", title: "3.00-Acre Master Sanctuary", project: PROJECTS_DATA[10], height: 450 },
     { url: "/images/rovera/rovera-pool-deck.jpg", title: "Azure Lap Pool & Cabanas", project: PROJECTS_DATA[5], height: 250 },
   ],
   // Column 3 (250 + 350 + 450 + 250 + 450 = 1750px)
   [
-    { url: "/images/stthira/lifestyle-amenities.jpg", title: "Hydrotherapy Vitality Pool", project: PROJECTS_DATA[5], height: 250 },
+    { url: "/images/rovera/lagos-renders/lagos-amenities-swimming-pool.webp", title: "Hydrotherapy Vitality Pool", project: PROJECTS_DATA[5], height: 250 },
     { url: "/images/rovera/rovera-internal-boulevard.jpg", title: "12m Monolithic Internal Boulevard", project: PROJECTS_DATA[9], height: 350 },
     { url: "/images/rovera/rovera-clubhouse-exterior.jpg", title: "Resident Clubhouse Superstructure", project: PROJECTS_DATA[3], height: 450 },
-    { url: "/images/stthira/masterplan-visual.jpg", title: "Sovereign Cadastral Zoning", project: PROJECTS_DATA[0], height: 250 },
-    { url: "/images/stthira/hero-cinematic.jpg", title: "Where Legacy Finds Its Land", project: PROJECTS_DATA[2], height: 450 },
+    { url: "/images/rovera/rovera-master-plan-3acres.jpg", title: "Sovereign Cadastral Zoning", project: PROJECTS_DATA[0], height: 250 },
+    { url: "/images/rovera/rovera-clubhouse.jpg", title: "Where Legacy Finds Its Land", project: PROJECTS_DATA[2], height: 450 },
   ],
   // Column 4 (350 + 350 + 350 + 350 + 350 = 1750px)
   [
-    { url: "/images/stthira/landscape-nature.jpg", title: "40% Ecological Green Canopy", project: PROJECTS_DATA[11], height: 350 },
+    { url: "/images/rovera/lagos-renders/lagos-landscape1.webp", title: "40% Ecological Green Canopy", project: PROJECTS_DATA[11], height: 350 },
     { url: "/images/rovera/rovera-boutique-clubhouse.jpg", title: "Resident Library & Social Lounge", project: PROJECTS_DATA[6], height: 350 },
     { url: "/images/rovera/rovera-avenues.jpg", title: "Tree-Lined Granite Boulevard", project: PROJECTS_DATA[9], height: 350 },
-    { url: "/images/stthira/entrance-structure.jpg", title: "Basalt Ribbed Gateway Facade", project: PROJECTS_DATA[1], height: 350 },
-    { url: "/images/stthira/brand-story.jpg", title: "Generational Architectural Heritage", project: PROJECTS_DATA[2], height: 350 },
+    { url: "/images/rovera/rovera-grand-double-height-gate.jpg", title: "Basalt Ribbed Gateway Facade", project: PROJECTS_DATA[1], height: 350 },
+    { url: "/images/rovera/lagos-renders/lagos-clubhouse1.webp", title: "Generational Architectural Heritage", project: PROJECTS_DATA[2], height: 350 },
   ],
   // Column 5 (450 + 250 + 450 + 250 + 350 = 1750px)
   [
@@ -545,7 +544,7 @@ const IMMERSIVE_COLUMNS = [
     { url: "/images/rovera/rovera-courtyard-lounge.jpg", title: "Sunken Fireplace Hearth", project: PROJECTS_DATA[7], height: 250 },
     { url: "/images/rovera/rovera-clubhouse.jpg", title: "Evening Twilight Illumination", project: PROJECTS_DATA[3], height: 450 },
     { url: "/images/rovera/rovera-aerial-3acres.jpg", title: "Devanahalli Strategic Corridor", project: PROJECTS_DATA[0], height: 250 },
-    { url: "/images/stthira/modern-architecture.jpg", title: "Modern Tropical Residence", project: PROJECTS_DATA[2], height: 450 },
+    { url: "/images/rovera/rovera-boutique-clubhouse.jpg", title: "Modern Tropical Residence", project: PROJECTS_DATA[2], height: 450 },
     { url: "/images/rovera/rovera-pergola-walkway.jpg", title: "Cedar Pergola Colonnade", project: PROJECTS_DATA[8], height: 350 },
   ],
   // Column 7 (350 + 250 + 450 + 350 + 350 = 1750px)
@@ -558,23 +557,23 @@ const IMMERSIVE_COLUMNS = [
   ],
   // Column 8 (450 + 350 + 250 + 350 + 350 = 1750px)
   [
-    { url: "/images/stthira/aerial-view.jpg", title: "Devanahalli Plotted Sanctuary", project: PROJECTS_DATA[10], height: 450 },
-    { url: "/images/stthira/landscape-nature.jpg", title: "Native Biodiversity Groves", project: PROJECTS_DATA[11], height: 350 },
+    { url: "/images/rovera/rovera-aerial-3acres.jpg", title: "Devanahalli Plotted Sanctuary", project: PROJECTS_DATA[10], height: 450 },
+    { url: "/images/rovera/lagos-renders/lagos-landscape2.webp", title: "Native Biodiversity Groves", project: PROJECTS_DATA[11], height: 350 },
     { url: "/images/rovera/lagos-renders/lagos-amenities-picnic-lawn.webp", title: "Shaded Picnic Lawn & Arboretum", project: PROJECTS_DATA[4], height: 250 },
     { url: "/images/rovera/rovera-wellness-pavilion.jpg", title: "Floor-to-Ceiling Glass Pavilion", project: PROJECTS_DATA[3], height: 350 },
-    { url: "/images/stthira/masterplan-visual.jpg", title: "Cadastral Plot Demarcation", project: PROJECTS_DATA[0], height: 350 },
+    { url: "/images/rovera/rovera-master-plan-3acres.jpg", title: "Cadastral Plot Demarcation", project: PROJECTS_DATA[0], height: 350 },
   ],
   // Column 9 (250 + 350 + 350 + 450 + 350 = 1750px)
   [
     { url: "/images/rovera/rovera-master-plan-3acres.jpg", title: "Institutional Infrastructure Plan", project: PROJECTS_DATA[0], height: 250 },
-    { url: "/images/stthira/hero-cinematic.jpg", title: "Sovereign North Bangalore Horizon", project: PROJECTS_DATA[2], height: 350 },
+    { url: "/images/rovera/rovera-clubhouse-exterior.jpg", title: "Sovereign North Bangalore Horizon", project: PROJECTS_DATA[2], height: 350 },
     { url: "/images/rovera/lagos-renders/lagos-amenities-clubhouse-exterior.webp", title: "Contemporary Pavilion Terrace", project: PROJECTS_DATA[3], height: 350 },
     { url: "/images/rovera/rovera-boutique-clubhouse.jpg", title: "Double-Height Library Atelier", project: PROJECTS_DATA[6], height: 450 },
     { url: "/images/rovera/rovera-avenues.jpg", title: "Internal Curvilinear Boulevard", project: PROJECTS_DATA[9], height: 350 },
   ],
   // Column 10 (350 + 450 + 350 + 250 + 350 = 1750px)
   [
-    { url: "/images/stthira/entrance-structure.jpg", title: "Chiseled Basalt Cantilever", project: PROJECTS_DATA[1], height: 350 },
+    { url: "/images/rovera/rovera-grand-double-height-gate.jpg", title: "Chiseled Basalt Cantilever", project: PROJECTS_DATA[1], height: 350 },
     { url: "/images/rovera/lagos-renders/lagos-landscape2.webp", title: "Ecological Bioswale Network", project: PROJECTS_DATA[11], height: 450 },
     { url: "/images/rovera/rovera-pool-deck.jpg", title: "Submerged Lounge Terraces", project: PROJECTS_DATA[5], height: 350 },
     { url: "/images/rovera/rovera-courtyard-lounge.jpg", title: "Ambient Fire Feature Terrace", project: PROJECTS_DATA[7], height: 250 },
@@ -957,17 +956,22 @@ export default function RoveraProjectsView() {
                 </div>
               </div>
 
-              {/* Column 2: KARNATAKA VECTOR MAP & DEVANAHALLI COORDINATES */}
-              <div className="py-6 md:py-8 px-0 md:px-6 lg:px-8 flex flex-col items-center justify-center">
+              {/* Column 2: DEVANAHALLI COORDINATES */}
+              <div className="py-6 md:py-8 px-0 md:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
                 <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#d09800] font-semibold block mb-2 w-full text-left">
                   LOCATION • KARNATAKA
                 </span>
-                <KarnatakaMapOutline
-                  locationName="ROVERA SANCTUARY • DEVANAHALLI"
-                  coords="13° 14' 56.4&quot; N • 77° 42' 39.2&quot; E"
-                  subLabel="STRR EXPRESSWAY CORRIDOR"
-                  className="w-full max-w-[260px]"
-                />
+                <div className="w-full rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-left space-y-1.5">
+                  <p className="font-componentry text-sm font-semibold text-zinc-950 tracking-tight">
+                    ROVERA SANCTUARY • DEVANAHALLI
+                  </p>
+                  <p className="font-mono text-[11px] text-[#d09800]">
+                    13° 14&apos; 56.4&quot; N • 77° 42&apos; 39.2&quot; E
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    STRR EXPRESSWAY CORRIDOR
+                  </p>
+                </div>
               </div>
 
               {/* Column 3: STATUS & TYPOLOGY */}
@@ -1187,7 +1191,7 @@ export default function RoveraProjectsView() {
                 type="button"
                 onClick={() => {
                   if (typeof window !== "undefined" && window.location.search.includes("immersive=true")) {
-                    window.location.href = "/developments/rovera#we-do";
+                    window.location.href = "/#we-do";
                   } else {
                     setIsImmersive(false);
                   }
@@ -1202,7 +1206,7 @@ export default function RoveraProjectsView() {
 
               {/* Center Logo */}
               <Link
-                href="/developments/rovera#we-do"
+                href="/#we-do"
                 className="font-editorial text-lg sm:text-2xl md:text-3xl tracking-[0.25em] uppercase text-zinc-950 font-bold select-none hover:opacity-75 transition-opacity"
               >
                 ROVERA
@@ -1375,7 +1379,7 @@ export default function RoveraProjectsView() {
           {/* Top Architectural Navigation Bar */}
           <header className="w-full bg-white border-b border-zinc-200/80 py-3.5 sm:py-4 px-4 sm:px-12 flex items-center justify-between">
             <Link
-              href="/developments/rovera#we-do"
+              href="/#we-do"
               className="group inline-flex items-center gap-2 sm:gap-3 text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-zinc-600 hover:text-black transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:-translate-x-1" />
@@ -1383,7 +1387,7 @@ export default function RoveraProjectsView() {
             </Link>
 
             <span className="hidden md:inline-block font-editorial text-sm tracking-[0.25em] uppercase text-zinc-700 font-medium">
-              STTHIRA ARCHITECTURAL PORTFOLIO
+              ROVERA ARCHITECTURAL PORTFOLIO
             </span>
 
             <button

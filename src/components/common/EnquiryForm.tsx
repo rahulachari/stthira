@@ -65,7 +65,7 @@ export default function EnquiryForm({
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
-        const msg = `Hello STTHIRA, I would like to enquire about ${defaultDevelopment || "STTHIRA Developments"}.\nName: ${name || "Prospective Buyer"}\nPhone: ${phone.trim()}${email.trim() ? `\nEmail: ${email.trim()}` : ""}`;
+        const msg = `Hello ROVERA, I would like to enquire about ${defaultDevelopment || "ROVERA Sanctuary"}.\nName: ${name || "Prospective Buyer"}\nPhone: ${phone.trim()}${email.trim() ? `\nEmail: ${email.trim()}` : ""}`;
         const waLink = `https://wa.me/917013485016?text=${encodeURIComponent(msg)}`;
         window.open(waLink, "_blank");
         if (onSuccess) onSuccess();
@@ -93,7 +93,7 @@ export default function EnquiryForm({
         <p className="text-sm text-neutral-600 leading-relaxed max-w-sm mx-auto">
           {t(
             "form.successSub",
-            "Thank you for your interest in STTHIRA. Our senior relationship manager will connect with you shortly."
+            "Thank you for your interest in ROVERA. Our senior relationship manager will connect with you shortly."
           )}
         </p>
         <button

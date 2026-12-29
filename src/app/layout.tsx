@@ -5,7 +5,6 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import CookieBanner from "@/components/common/CookieBanner";
 import SmoothScroll from "@/components/common/SmoothScroll";
-import CinematicOpeningReveal from "@/components/stthira/CinematicOpeningReveal";
 import FloatingEnquiryTab from "@/components/common/FloatingEnquiryTab";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data";
@@ -25,56 +24,54 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stthira.com"),
+  metadataBase: new URL("https://stthira.vercel.app"),
   title: {
-    default: "STTHIRA — Elite Luxury Real Estate & Plotted Developments | Building a Legacy",
-    template: "%s | STTHIRA Luxury Real Estate",
+    default: "ROVERA — 3-Acre Luxury Plotted Sanctuary | Devanahalli–Doddaballapura Road",
+    template: "%s | ROVERA Sanctuary",
   },
   description:
-    "STTHIRA is an international-standard luxury real-estate development enterprise in India (Est. 2026). Curating generational plotted living communities including ROVERA. Thoughtfully built. Timelessly envisioned.",
+    "ROVERA is an exclusive 3-acre boutique luxury plotted sanctuary on Devanahalli–Doddaballapura Road, North Bengaluru. Limited to 24 sovereign villa plots with double-height entrance gates and 100% underground utilities.",
   keywords: [
-    "STTHIRA",
-    "STTHIRA Developments",
     "ROVERA",
-    "Luxury Plotted Development India",
-    "Bengaluru Luxury Plots",
-    "Lokesh Mudhaliar",
-    "Architectural Real Estate",
-    "High-Net-Worth Residential Land",
-    "Master-Planned Communities",
-    "Gated Plotted Enclave",
+    "ROVERA Sanctuary",
+    "Luxury Plotted Development Bengaluru",
+    "Devanahalli Villa Plots",
+    "North Bengaluru Luxury Plots",
+    "STRR Corridor Residential Land",
+    "Boutique Plotted Enclave",
   ],
-  authors: [{ name: "STTHIRA Developments Private Limited" }],
-  creator: "STTHIRA",
-  publisher: "STTHIRA",
+  authors: [{ name: "ROVERA" }],
+  creator: "ROVERA",
+  publisher: "ROVERA",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: "/images/stthira/stthira-logo-white.png",
+    apple: "/images/rovera/rovera-logo-color.png",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://stthira.com",
-    title: "STTHIRA — Building a Legacy. Shaping Tomorrow.",
-    description: "International-standard luxury plotted developments in India. Thoughtfully built. Timelessly envisioned.",
-    siteName: "STTHIRA",
+    url: "/",
+    title: "ROVERA — 3-Acre Luxury Plotted Sanctuary",
+    description:
+      "24 sovereign luxury villa plots across 3 landscaped acres in North Bengaluru. Where luxury finds its address.",
+    siteName: "ROVERA",
     images: [
       {
-        url: "/images/stthira/hero-cinematic.jpg",
+        url: "/images/rovera/rovera-grand-double-height-gate.jpg",
         width: 1600,
         height: 900,
-        alt: "STTHIRA Monumental Entrance Architecture",
+        alt: "ROVERA Monumental Gatehouse Architecture",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "STTHIRA — Luxury Real Estate Development",
-    description: "Thoughtfully built. Timelessly envisioned. Discover ROVERA and the STTHIRA portfolio.",
-    images: ["/images/stthira/hero-cinematic.jpg"],
+    title: "ROVERA — 3-Acre Luxury Plotted Sanctuary",
+    description: "24 sovereign luxury villa plots across 3 landscaped acres on Devanahalli–Doddaballapura Road.",
+    images: ["/images/rovera/rovera-grand-double-height-gate.jpg"],
   },
   robots: {
     index: true,
@@ -97,24 +94,19 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
-    name: "STTHIRA Developments",
-    alternateName: "STTHIRA",
-    url: "https://stthira.com",
-    logo: "https://stthira.com/images/stthira/hero-cinematic.jpg",
+    name: "ROVERA Sanctuary",
+    alternateName: "ROVERA",
+    url: "https://stthira.vercel.app",
+    logo: "https://stthira.vercel.app/images/rovera/rovera-logo-color.png",
     description:
-      "Elite luxury real-estate development company in India specializing in institutional-grade plotted residential communities.",
+      "Exclusive 3-acre boutique luxury plotted sanctuary on Devanahalli–Doddaballapura Road, North Bengaluru.",
     foundingDate: "2026",
-    founder: {
-      "@type": "Person",
-      name: COMPANY_INFO.director,
-      jobTitle: COMPANY_INFO.directorTitle,
-    },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Level 14, Prestige Trade Tower, Palace Road, High Grounds",
-      addressLocality: "Bengaluru",
+      streetAddress: "Devanahalli, Doddaballapura Main Rd, Kasaba Hobli, Shivapura",
+      addressLocality: "Doddaballapur",
       addressRegion: "Karnataka",
-      postalCode: "560001",
+      postalCode: "562163",
       addressCountry: "IN",
     },
     telephone: COMPANY_INFO.phone,
@@ -134,15 +126,13 @@ export default function RootLayout({
       </head>
       <body className="min-h-full w-full max-w-full flex flex-col bg-white text-neutral-900 font-sans-clean overflow-x-hidden">
         <LanguageProvider>
-          <CinematicOpeningReveal>
-            <SmoothScroll>
-              <Header />
-              <FloatingEnquiryTab />
-              <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
-              <Footer />
-              <CookieBanner />
-            </SmoothScroll>
-          </CinematicOpeningReveal>
+          <SmoothScroll>
+            <Header />
+            <FloatingEnquiryTab />
+            <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+            <Footer />
+            <CookieBanner />
+          </SmoothScroll>
         </LanguageProvider>
       </body>
     </html>

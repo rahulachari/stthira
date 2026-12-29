@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, FileText, CheckCircle2 } from "lucide-react";
-import { COMPANY_INFO, DEVELOPMENTS } from "@/lib/data";
+import { ArrowLeft, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { DEVELOPMENTS } from "@/lib/data";
 
 export const metadata = {
-  title: "RERA Disclosures & Regulatory Transparency — STTHIRA Developments",
+  title: "RERA Disclosures — Regulatory Transparency",
   description:
-    "Official Real Estate (Regulation and Development) Act, 2016 disclosures, project registration statuses, and legal transparency by STTHIRA Developments.",
+    "Official Real Estate (Regulation and Development) Act, 2016 disclosures and regulatory verification details for ROVERA.",
 };
 
 export default function ReraDisclosuresPage() {
@@ -13,7 +13,6 @@ export default function ReraDisclosuresPage() {
 
   return (
     <div className="bg-white text-neutral-900">
-      {/* Header */}
       <section className="bg-black text-white pt-32 pb-20 sm:pt-36 sm:pb-28 border-b border-neutral-900">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <Link
@@ -21,7 +20,7 @@ export default function ReraDisclosuresPage() {
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-neutral-400 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Main Platform</span>
+            <span>Return to ROVERA</span>
           </Link>
           <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-sans block mb-2">
             Regulatory Compliance &amp; Disclosure
@@ -35,63 +34,41 @@ export default function ReraDisclosuresPage() {
         </div>
       </section>
 
-      {/* RERA Policy Body */}
       <section className="py-20 max-w-4xl mx-auto px-6 sm:px-8 font-sans text-neutral-800 text-sm sm:text-base leading-relaxed font-light space-y-10">
         <div className="bg-white border-l-4 border-black p-6 sm:p-8 space-y-3">
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-black font-semibold">
             <ShieldCheck className="w-4 h-4" />
-            <span>Corporate Compliance Statement</span>
+            <span>Statutory Compliance Statement</span>
           </div>
           <p className="text-neutral-700 text-sm leading-relaxed">
-            STTHIRA Developments Private Limited operates in strict and unyielding accordance with the provisions of the <strong>Real Estate (Regulation and Development) Act, 2016 (RERA)</strong>, the Karnataka Real Estate (Regulation and Development) Rules, 2017, and all applicable municipal planning regulations.
+            ROVERA operates in strict adherence to the provisions of the <strong>Real Estate (Regulation and Development) Act, 2016 (RERA)</strong>, the Karnataka Real Estate Rules, 2017, and applicable municipal planning regulations.
           </p>
         </div>
 
-        {/* Corporate Pre-Launch Regulatory Framework */}
         <div className="space-y-6">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            NEW INITIATIVES &amp; STATUTORY TRANSPARENCY
+            ROVERA STATUTORY OVERVIEW
           </h2>
           <div className="border border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4 bg-white font-medium text-black">
-              <span>Regulatory Parameter</span>
-              <span className="sm:col-span-2">Official Corporate Standard</span>
-            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Master Brand</span>
-              <span className="sm:col-span-2 text-black font-medium">{rovera.brand} ({COMPANY_INFO.legalEntity})</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Upcoming Flagship</span>
+              <span className="text-neutral-500 font-medium">Development</span>
               <span className="sm:col-span-2 text-black font-medium">{rovera.name} — {rovera.statusBadge}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
+              <span className="text-neutral-500 font-medium">Location</span>
+              <span className="sm:col-span-2 text-black font-medium">{rovera.location}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
               <span className="text-neutral-500 font-medium">RERA Registration Status</span>
               <span className="sm:col-span-2 text-black font-semibold">{rovera.reraStatus}</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Regulatory Publication</span>
-              <span className="sm:col-span-2 text-neutral-600">
-                Official project registration numbers and sanctioned plan dossiers are published prominently upon formal issuance by the competent regulatory authority, in compliance with Section 3 &amp; 11 of the Act.
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 p-4">
-              <span className="text-neutral-500 font-medium">Statutory Solicitations</span>
-              <span className="sm:col-span-2 text-neutral-600">
-                No bookings, financial advances, or binding allotments are accepted prior to RERA registration. This portal serves strictly for conceptual architectural review and early interest registration.
-              </span>
-            </div>
           </div>
         </div>
 
-        {/* Due Diligence Review Instructions */}
         <div className="space-y-4 border-t border-neutral-200 pt-8">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            HOW BUYERS CAN VERIFY DOCUMENTATION
+            TITLE &amp; DOCUMENTATION VERIFICATION
           </h2>
-          <p>
-            STTHIRA encourages every prospective landowner to conduct comprehensive due diligence. We maintain a transparent physical and digital legal repository at our Bengaluru corporate headquarters. Prospective patrons are invited to review:
-          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div className="p-4 border border-neutral-200 flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-black shrink-0 mt-0.5" />
@@ -101,24 +78,13 @@ export default function ReraDisclosuresPage() {
               <CheckCircle2 className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <span>Revenue Land Conversion Sanctions &amp; Survey Mutation Extracts</span>
             </div>
-            <div className="p-4 border border-neutral-200 flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-black shrink-0 mt-0.5" />
-              <span>Competent Planning Authority Master Layout Sanction Files</span>
-            </div>
-            <div className="p-4 border border-neutral-200 flex items-start gap-3">
-              <CheckCircle2 className="w-4 h-4 text-black shrink-0 mt-0.5" />
-              <span>Civil Engineering Approvals for Underground Utilities</span>
-            </div>
           </div>
         </div>
 
-        {/* RERA Official Portal Link Notice */}
         <div className="p-6 bg-white border border-neutral-300 text-xs text-neutral-700 space-y-2">
-          <p className="font-medium text-black uppercase tracking-wider">
-            Official Regulatory Verification:
-          </p>
+          <p className="font-medium text-black uppercase tracking-wider">Official Regulatory Verification:</p>
           <p>
-            Prospective buyers can access official statutory filings on the Karnataka Real Estate Regulatory Authority portal at{" "}
+            Official statutory filings can be verified on the Karnataka Real Estate Regulatory Authority portal at{" "}
             <a
               href="https://rera.karnataka.gov.in"
               target="_blank"
@@ -134,4 +100,3 @@ export default function ReraDisclosuresPage() {
     </div>
   );
 }
-

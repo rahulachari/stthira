@@ -31,7 +31,7 @@ export async function POST(request: Request) {
 
     const saved = saveEnquiry({
       fullName: trimmedName,
-      email: trimmedEmail || `${trimmedPhone}@contact.stthira.com`,
+      email: trimmedEmail || `${trimmedPhone}@contact.rovera.in`,
       phone: trimmedPhone,
       interestedDevelopment: interestedDevelopment || "ROVERA (North Bengaluru)",
       enquiryType: enquiryType || "Direct Consultation",
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Thank you for reaching out to STTHIRA. Our senior relationship manager will connect with you shortly.",
+      message: "Thank you for reaching out to ROVERA. Our senior relationship manager will connect with you shortly.",
       enquiryId: saved.id,
     });
   } catch (error) {

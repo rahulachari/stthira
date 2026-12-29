@@ -85,7 +85,7 @@ export default function EnquiryModal({
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
-        const msg = `Hello STTHIRA, I would like to enquire about ${activeProject}.\nName: ${name || "Prospective Buyer"}\nPhone: ${cleanPhone}${email ? `\nEmail: ${email}` : ""}`;
+        const msg = `Hello ROVERA, I would like to enquire about ${activeProject}.\nName: ${name || "Prospective Buyer"}\nPhone: ${cleanPhone}${email ? `\nEmail: ${email}` : ""}`;
         const waLink = `https://wa.me/917013485016?text=${encodeURIComponent(msg)}`;
         setWhatsappUrl(waLink);
         window.open(waLink, "_blank");

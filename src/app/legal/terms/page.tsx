@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { COMPANY_INFO } from "@/lib/data";
 
 export const metadata = {
-  title: "Terms & Conditions — Platform Usage & Covenants | STTHIRA",
-  description:
-    "Official terms and conditions governing the access and use of the STTHIRA luxury real-estate corporate website and digital dossiers.",
+  title: "Terms & Conditions — Usage & Covenants",
+  description: "Official terms and conditions governing the ROVERA sanctuary digital showcase.",
 };
 
 export default function TermsPage() {
@@ -18,7 +16,7 @@ export default function TermsPage() {
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-neutral-400 hover:text-white transition-colors mb-6"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Main Platform</span>
+            <span>Return to ROVERA</span>
           </Link>
           <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-sans block mb-2">
             Legal Terms &amp; Conditions
@@ -35,50 +33,31 @@ export default function TermsPage() {
       <section className="py-20 max-w-4xl mx-auto px-6 sm:px-8 font-sans text-neutral-800 text-sm sm:text-base leading-relaxed font-light space-y-10">
         <div className="space-y-4">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            01. ACCEPTANCE OF COVENANTS
+            01. ACCEPTANCE OF TERMS
           </h2>
           <p>
-            By accessing, browsing, or utilizing the digital platform operated by <strong>STTHIRA Developments Private Limited</strong> (&ldquo;STTHIRA&rdquo;), you acknowledge and agree to be bound by these Terms and Conditions. If you do not consent to these provisions, you are advised to refrain from accessing this portal.
+            By accessing or browsing the ROVERA digital portal, you agree to be bound by these Terms and Conditions. All architectural visualisations, renderings, master-plan layouts, and brand assets are the exclusive intellectual property of ROVERA.
           </p>
         </div>
 
         <div className="space-y-4">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            02. INTELLECTUAL PROPERTY &amp; ARCHITECTURAL ASSETS
+            02. CONCEPTUAL VISUALISATIONS
           </h2>
           <p>
-            All architectural visualisations, renderings, master-plan zoning graphics, photographic plates, typographic compositions, editorial essays, and brand assets displayed on this portal are the exclusive intellectual property of STTHIRA. Unauthorized reproduction, modification, distribution, or commercial exploitation of any asset without prior written authorization from the Board of Directors is strictly prohibited and subject to civil and criminal remedies under the Copyright Act, 1957.
+            Renderings, walkthrough visuals, and landscaping plans depicted on this portal are artistic impressions intended for orientation only. Final specifications are governed exclusively by executed Sale and Development Agreements and sanctioned engineering drawings.
           </p>
         </div>
 
         <div className="space-y-4">
           <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            03. NATURE OF DIGITAL CONTENT
+            03. GOVERNING LAW &amp; JURISDICTION
           </h2>
           <p>
-            Content presented across this digital portal is designed exclusively for general conceptual orientation. Nothing herein shall constitute a binding offer, contractual warranty, formal allotment, or legal commitment by STTHIRA. Definitive terms and obligations shall be governed exclusively by executed formal Sale and Development Agreements executed under statutory laws.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            04. USER CONDUCT &amp; COMMUNICATION INTEGRITY
-          </h2>
-          <p>
-            Users warrant that all information submitted through enquiry forms, callback requests, and site visit portals is genuine, lawful, and accurate. The submission of false information or automated scraping of content is strictly barred.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          <h2 className="font-editorial text-2xl uppercase tracking-wider text-black font-medium">
-            05. GOVERNING LAW &amp; EXCLUSIVE JURISDICTION
-          </h2>
-          <p>
-            These terms are governed by the laws of the Republic of India. Any disputes arising out of the access or use of this website shall be subject to the exclusive jurisdiction of the competent courts of law situated in <strong>Bengaluru, Karnataka, India</strong>.
+            These terms are governed by the laws of the Republic of India, with exclusive jurisdiction vested in the competent courts of <strong>Bengaluru, Karnataka</strong>.
           </p>
         </div>
       </section>
     </div>
   );
 }
-

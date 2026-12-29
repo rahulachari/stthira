@@ -8,10 +8,9 @@ import EnquiryModal from "@/components/common/EnquiryModal";
 export default function FloatingEnquiryTab() {
   const [modalOpen, setModalOpen] = useState(false);
   const pathname = usePathname();
-  const isRovera = pathname?.includes("/developments/rovera");
 
-  // Suppress fixed side tab on ROVERA projects/immersive view for full uncluttered viewport
-  if (pathname === "/developments/rovera/projects" || pathname?.startsWith("/developments/rovera/projects/")) {
+  // Suppress fixed side tab on /projects immersive view for full uncluttered viewport
+  if (pathname === "/projects" || pathname?.startsWith("/projects/")) {
     return null;
   }
 
@@ -39,7 +38,7 @@ export default function FloatingEnquiryTab() {
       <EnquiryModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        projectName={isRovera ? "ROVERA (Devanahalli–Doddaballapura Road)" : "STTHIRA Portfolio Enquiry"}
+        projectName="ROVERA (Devanahalli–Doddaballapura Road)"
       />
     </>
   );

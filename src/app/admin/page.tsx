@@ -65,11 +65,11 @@ export default function AdminPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (passcode.trim() === "STTHIRA2026" || passcode.trim() === "admin") {
+    if (passcode.trim() === "ROVERA2026" || passcode.trim() === "admin") {
       setIsAuthenticated(true);
       setAuthError("");
     } else {
-      setAuthError("Invalid administrative security key. Enter 'STTHIRA2026' or 'admin'.");
+      setAuthError("Invalid administrative security key. Enter 'ROVERA2026' or 'admin'.");
     }
   };
 
@@ -120,7 +120,7 @@ export default function AdminPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `STTHIRA_Enquiries_${new Date().toISOString().split("T")[0]}.csv`);
+    link.setAttribute("download", `ROVERA_Enquiries_${new Date().toISOString().split("T")[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -134,7 +134,7 @@ export default function AdminPage() {
       id: newProjectName.toLowerCase().replace(/\s+/g, "-"),
       slug: newProjectName.toLowerCase().replace(/\s+/g, "-"),
       name: newProjectName.toUpperCase(),
-      brand: "STTHIRA",
+      brand: "ROVERA",
       tagline: "A new landmark of planned luxury living.",
       category: newProjectCategory,
       statusBadge: `${newProjectCategory} — Pre-Launch`,
@@ -142,21 +142,12 @@ export default function AdminPage() {
       acres: newProjectAcres || "50+ Acres",
       plotsCount: "Exclusive Parcels",
       priceGuide: "Register Early Interest",
-      shortIntro: `An exceptional luxury plotted development curated under the parent corporate stewardship of STTHIRA.`,
-      description: `Conceived with architectural rigor and forensic legal due diligence, ${newProjectName} expands STTHIRA's luxury portfolio in India.`,
-      heroImage: "/images/stthira/hero-cinematic.jpg",
-      coverImage: "/images/stthira/aerial-view.jpg",
-      galleryImages: [
-        { url: "/images/stthira/hero-cinematic.jpg", title: "Entrance Structure", category: "Architecture" },
-        { url: "/images/stthira/aerial-view.jpg", title: "Aerial Master Plan", category: "Planning" },
-      ],
-      highlights: ["100% Underground Infrastructure", "45% Conserved Green Spaces", "Clear Title Audit"],
-      connectivity: [{ destination: "International Airport", time: "25 Mins", distance: "20 km" }],
-      plotSizes: [{ name: "Master Plot", dimension: "40'x60'", areaSqFt: "2,400 Sq.Ft", idealFor: "Luxury Villa" }],
-      amenities: [{ name: "Resident Club", category: "Clubhouse", description: "Minimalist community pavilion." }],
+      shortIntro: `An architectural plotted enclave by ROVERA.`,
+      description: `Conceived with architectural rigor and forensic legal due diligence for ${newProjectName}.`,
+      heroImage: "/images/rovera/rovera-grand-double-height-gate.jpg",
+      coverImage: "/images/rovera/rovera-aerial-3acres.jpg",
+      highlights: ["100% Underground Infrastructure", "40% Conserved Green Spaces", "Clear Title Audit"],
       reraStatus: "Regulatory Submission in Progress",
-      reraDisclaimer: "Pre-planning stage. No financial solicitations.",
-      masterPlanNote: "Conceptual zoning layout.",
     };
 
     setDevelopmentsList((prev) => [...prev, newDev]);
@@ -164,7 +155,7 @@ export default function AdminPage() {
     setNewProjectName("");
     setNewProjectLocation("");
     setNewProjectAcres("");
-    alert(`Project ${newDev.name} has been successfully registered under the STTHIRA portfolio!`);
+    alert(`Project ${newDev.name} has been successfully registered!`);
   };
 
   const filteredEnquiries = enquiries.filter((e) => {
@@ -187,7 +178,7 @@ export default function AdminPage() {
               Internal Corporate Access
             </span>
             <h1 className="font-editorial text-3xl sm:text-4xl uppercase tracking-wider text-white">
-              STTHIRA CMS
+              ROVERA CMS
             </h1>
             <p className="text-xs text-neutral-400 font-sans mt-2">
               Corporate Content &amp; Leads Management Console
@@ -211,12 +202,12 @@ export default function AdminPage() {
                   type="password"
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter STTHIRA2026 or admin"
+                  placeholder="Enter ROVERA2026 or admin"
                   className="w-full bg-neutral-900 border border-neutral-800 pl-10 pr-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-colors"
                 />
               </div>
               <p className="text-[10px] text-neutral-500 font-sans mt-1">
-                Default authorization passkey: <code className="text-neutral-300">STTHIRA2026</code>
+                Default authorization passkey: <code className="text-neutral-300">ROVERA2026</code>
               </p>
             </div>
 
@@ -245,7 +236,7 @@ export default function AdminPage() {
               </span>
             </div>
             <h1 className="font-editorial text-3xl sm:text-4xl uppercase tracking-wider text-white mt-1">
-              STTHIRA ADMINISTRATIVE CMS
+              ROVERA ADMINISTRATIVE CMS
             </h1>
           </div>
 
@@ -472,10 +463,10 @@ export default function AdminPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-editorial text-2xl uppercase tracking-wider text-white">
-                  STTHIRA Development Portfolio
+                  ROVERA Development Overview
                 </h3>
                 <p className="text-xs text-neutral-400 font-sans mt-0.5">
-                  Manage active projects and seamlessly introduce new plotted communities under the STTHIRA parent brand.
+                  Manage ROVERA project configuration and enquiries.
                 </p>
               </div>
 
@@ -522,7 +513,7 @@ export default function AdminPage() {
                     </span>
                     {dev.slug === "rovera" && (
                       <a
-                        href="/developments/rovera"
+                        href="/"
                         target="_blank"
                         className="text-xs uppercase tracking-wider text-white underline hover:text-neutral-400"
                       >
@@ -543,7 +534,7 @@ export default function AdminPage() {
                       Architecture Scalability
                     </span>
                     <h3 className="font-editorial text-2xl uppercase tracking-wider text-white">
-                      Register New STTHIRA Development
+                      Register New Phase / Parcel
                     </h3>
                   </div>
 
