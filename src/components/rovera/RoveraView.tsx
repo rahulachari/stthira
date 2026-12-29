@@ -41,7 +41,7 @@ import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
-import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
+import RoveraLocationMap, { type CategoryKey } from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
 
 function formatIndianNumber(num: number) {
@@ -182,6 +182,7 @@ export default function RoveraView() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeMapCategory, setActiveMapCategory] = useState<CategoryKey | null>("connectivity");
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
   const [formName, setFormName] = useState("");
@@ -214,28 +215,20 @@ export default function RoveraView() {
   }, []);
 
   useEffect(() => {
-    // Strictly prevent browser from restoring scroll position to middle of the page
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
-      window.scrollTo(0, 0);
-
-      // If URL contains an accidental section hash (like #we-do), clean it to guarantee top hero start
-      if (window.location.hash) {
-        window.history.replaceState(null, "", window.location.pathname);
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
       }
     }
 
     let doneTimer: ReturnType<typeof setTimeout> | null = null;
-    // Play loading page GIF cleanly (1.1s) before GPU-only opacity/scale cross-dissolve
     const fadeTimer = setTimeout(() => {
       setLoadingFading(true);
       doneTimer = setTimeout(() => {
         setPageLoading(false);
-        if (typeof window !== "undefined") {
-          window.scrollTo(0, 0);
-        }
-      }, 500);
-    }, 1100);
+      }, 450);
+    }, 1050);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -243,10 +236,10 @@ export default function RoveraView() {
     };
   }, []);
 
-  // Lock Lenis + scroll cleanly while loading screen is visible, then release immediately
+  // Lock Lenis + scroll cleanly while loading screen is visible, then release & honor any hash
   useEffect(() => {
     type LenisHandle = {
-      scrollTo: (target: number, opts?: { immediate?: boolean }) => void;
+      scrollTo: (target: number | HTMLElement, opts?: { immediate?: boolean; offset?: number; duration?: number }) => void;
       resize: () => void;
       stop: () => void;
       start: () => void;
@@ -257,14 +250,23 @@ export default function RoveraView() {
       if (pageLoading) {
         document.body.style.overflow = "hidden";
         globalLenis?.stop();
-        window.scrollTo(0, 0);
       } else {
         document.body.style.overflow = "";
-        window.scrollTo(0, 0);
-        if (globalLenis) {
-          globalLenis.scrollTo(0, { immediate: true });
-          globalLenis.start();
-          globalLenis.resize();
+        globalLenis?.start();
+        globalLenis?.resize();
+
+        const hash = window.location.hash;
+        if (hash) {
+          requestAnimationFrame(() => {
+            const targetEl = document.querySelector(hash);
+            if (targetEl instanceof HTMLElement) {
+              if (globalLenis) {
+                globalLenis.scrollTo(targetEl, { offset: -80, duration: 0.9 });
+              } else {
+                targetEl.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          });
         }
       }
     }
@@ -276,30 +278,53 @@ export default function RoveraView() {
     };
   }, [pageLoading]);
 
-  // Fast, eager scroll reveal observer so sections appear fluidly with zero delay
+  // Eagerly reveal sections already above/near viewport as well as on scroll
   useEffect(() => {
-    if (pageLoading || typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    if (pageLoading || typeof window === "undefined") return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
+    const elements = Array.from(document.querySelectorAll(".reveal-on-scroll"));
+
+    const revealVisibleOrPassed = () => {
+      const limit = window.innerHeight + 160;
+      elements.forEach((el) => {
+        if (!el.classList.contains("is-revealed")) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= limit) {
+            el.classList.add("is-revealed");
           }
-        });
-      },
-      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
-    );
+        }
+      });
+    };
+
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-revealed");
+                  observer?.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
+          )
+        : null;
 
     const raf = requestAnimationFrame(() => {
-      const elements = document.querySelectorAll(".reveal-on-scroll");
-      elements.forEach((el) => observer.observe(el));
+      revealVisibleOrPassed();
+      elements.forEach((el) => {
+        if (!el.classList.contains("is-revealed")) {
+          observer?.observe(el);
+        }
+      });
     });
 
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      observer.disconnect();
+      window.removeEventListener("scroll", revealVisibleOrPassed);
+      observer?.disconnect();
     };
   }, [pageLoading]);
 
@@ -1234,15 +1259,19 @@ export default function RoveraView() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
-            {/* Left Google Map (2-finger mobile touch enabled) */}
+            {/* Left Dark Black & Orange Map (2-finger mobile touch enabled) */}
             <div className="lg:col-span-6">
-              <RoveraLocationMap />
+              <RoveraLocationMap
+                activeCategory={activeMapCategory}
+                onSelectCategory={setActiveMapCategory}
+              />
             </div>
 
-            {/* Right 6 Clean Category Cards matching Lagos Layout */}
+            {/* Right 6 Clean Category Cards matching Lagos Layout — synced interactively with Dark Map */}
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
               {[
                 {
+                  key: "connectivity" as CategoryKey,
                   title: "Connectivity",
                   icon: Plane,
                   items: [
@@ -1252,6 +1281,7 @@ export default function RoveraView() {
                   ],
                 },
                 {
+                  key: "schools" as CategoryKey,
                   title: "Schools & Universities",
                   icon: GraduationCap,
                   items: [
@@ -1261,6 +1291,7 @@ export default function RoveraView() {
                   ],
                 },
                 {
+                  key: "healthcare" as CategoryKey,
                   title: "Healthcare & Daily",
                   icon: HeartPulse,
                   items: [
@@ -1270,6 +1301,7 @@ export default function RoveraView() {
                   ],
                 },
                 {
+                  key: "workplaces" as CategoryKey,
                   title: "Workplaces",
                   icon: Building2,
                   items: [
@@ -1279,6 +1311,7 @@ export default function RoveraView() {
                   ],
                 },
                 {
+                  key: "sports" as CategoryKey,
                   title: "Sports & Leisure",
                   icon: Trophy,
                   items: [
@@ -1287,6 +1320,7 @@ export default function RoveraView() {
                   ],
                 },
                 {
+                  key: "nature" as CategoryKey,
                   title: "Nature & Tourism",
                   icon: Trees,
                   items: [
@@ -1296,12 +1330,24 @@ export default function RoveraView() {
                 },
               ].map((group) => {
                 const Icon = group.icon;
+                const isSelected = activeMapCategory === group.key;
                 return (
-                  <div
+                  <button
                     key={group.title}
-                    className="bg-white border border-zinc-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3"
+                    type="button"
+                    onClick={() => setActiveMapCategory(group.key)}
+                    onMouseEnter={() => setActiveMapCategory(group.key)}
+                    className={`text-left bg-white border rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3 transition-colors cursor-pointer ${
+                      isSelected
+                        ? "border-orange-500 ring-1 ring-orange-500/20"
+                        : "border-zinc-200/90 hover:border-orange-400"
+                    }`}
                   >
-                    <Icon className="w-5 h-5 text-zinc-700 stroke-[1.6]" />
+                    <Icon
+                      className={`w-5 h-5 stroke-[1.6] transition-colors ${
+                        isSelected ? "text-orange-500" : "text-zinc-700"
+                      }`}
+                    />
                     <h3 className="font-sans text-base font-semibold text-zinc-950 tracking-tight">
                       {group.title}
                     </h3>
@@ -1310,7 +1356,7 @@ export default function RoveraView() {
                         <li key={line}>{line}</li>
                       ))}
                     </ul>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -1365,53 +1411,60 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 17. SECTION: ABOUT (#about) — WHITE BACKGROUND WITH STTHIRA CREST */}
-      <section id="about" className="reveal-on-scroll py-16 sm:py-24 lg:py-28 bg-white text-zinc-950 border-b border-zinc-200 scroll-mt-28">
+      {/* 17. SECTION: ABOUT (#about) — WHITE BACKGROUND WITH SMOOTH ANIMATION */}
+      <section id="about" className="py-16 sm:py-24 lg:py-28 bg-white text-zinc-950 border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center md:text-left">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d09800] mb-5">
-            About
-          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d09800] mb-5">
+              About
+            </p>
 
-          {/* STTHIRA Emblem + Wordmark Lockup */}
-          <div className="inline-flex items-center justify-center md:justify-start gap-3 mb-7">
-            <svg
-              viewBox="0 0 348 420"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              className="w-7 h-8 sm:w-8 sm:h-9 text-zinc-950 shrink-0"
-            >
-              <path
-                id="stthira-about-tier"
-                d="M 0,0 L 100,0 L 100,140 L 85,140 L 85,106 C 85,68 38,32 0,32 Z"
-              />
-              <use href="#stthira-about-tier" x="0" y="0" />
-              <use href="#stthira-about-tier" x="0" y="140" />
-              <use href="#stthira-about-tier" x="124" y="0" />
-              <use href="#stthira-about-tier" x="124" y="140" />
-              <use href="#stthira-about-tier" x="124" y="280" />
-              <use href="#stthira-about-tier" x="248" y="140" />
-              <use href="#stthira-about-tier" x="248" y="280" />
-            </svg>
-            <div className="flex flex-col text-left leading-none">
-              <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-zinc-950">
-                STTHIRA
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-zinc-500 mt-1">
-                DEVELOPMENTS
-              </span>
+            {/* STTHIRA Emblem + Wordmark Lockup */}
+            <div className="inline-flex items-center justify-center md:justify-start gap-3 mb-7">
+              <svg
+                viewBox="0 0 348 420"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="w-7 h-8 sm:w-8 sm:h-9 text-zinc-950 shrink-0"
+              >
+                <path
+                  id="stthira-about-tier"
+                  d="M 0,0 L 100,0 L 100,140 L 85,140 L 85,106 C 85,68 38,32 0,32 Z"
+                />
+                <use href="#stthira-about-tier" x="0" y="0" />
+                <use href="#stthira-about-tier" x="0" y="140" />
+                <use href="#stthira-about-tier" x="124" y="0" />
+                <use href="#stthira-about-tier" x="124" y="140" />
+                <use href="#stthira-about-tier" x="124" y="280" />
+                <use href="#stthira-about-tier" x="248" y="140" />
+                <use href="#stthira-about-tier" x="248" y="280" />
+              </svg>
+              <div className="flex flex-col text-left leading-none">
+                <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-zinc-950">
+                  STTHIRA
+                </span>
+                <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-zinc-500 mt-1">
+                  DEVELOPMENTS
+                </span>
+              </div>
             </div>
-          </div>
 
-          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl mx-auto md:mx-0 mb-6">
-            Where Luxury
-            <br />
-            Finds Its Address.
-          </h2>
+            <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl mx-auto md:mx-0 mb-6">
+              Where Luxury
+              <br />
+              Finds Its Address.
+            </h2>
 
-          <p className="text-zinc-600 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl mx-auto md:mx-0">
-            Founded in 2026 by Lokesh Mudhaliar, STTHIRA builds plotted developments around long-term land value rather than short-term volume. ROVERA is our first project—3 acres on Devanahalli–Doddaballapura Road divided thoughtfully into just 24 freehold villa plots, with underground utilities, clear legal paperwork, and 40% open space planned from day one so every square foot holds lasting equity.
-          </p>
+            <p className="text-zinc-600 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl mx-auto md:mx-0">
+              Founded in 2026 by Lokesh Mudhaliar, STTHIRA builds plotted developments around long-term land value rather than short-term volume. ROVERA is our first project—3 acres on Devanahalli–Doddaballapura Road divided thoughtfully into just 24 freehold villa plots, with underground utilities, clear legal paperwork, and 40% open space planned from day one so every square foot holds lasting equity.
+            </p>
+          </motion.div>
 
           {/* 4 Grounded First-Project Business Metric Cards (2x2 on mobile, 4x1 on desktop) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-10 sm:mt-14">
@@ -1420,9 +1473,13 @@ export default function RoveraView() {
               { value: "100%", label: "Clear Freehold Title & Statutory RERA Compliance" },
               { value: "24", label: "Capped Villa Plots Preserving Low-Density Value" },
               { value: "40%+", label: "Dedicated Open Green Canopy & Wide Boulevards" },
-            ].map((stat) => (
-              <div
+            ].map((stat, idx) => (
+              <motion.div
                 key={stat.label}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-2xl bg-white border border-zinc-200/90 p-5 sm:p-7 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] shadow-2xs"
               >
                 <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#d09800]">
@@ -1431,7 +1488,7 @@ export default function RoveraView() {
                 <p className="text-xs sm:text-sm text-zinc-600 font-normal leading-snug mt-3">
                   {stat.label}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

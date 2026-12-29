@@ -13,29 +13,23 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Strictly disable automatic browser scroll restoration
-    if (typeof window !== "undefined") {
-      if ("scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "manual";
-      }
-      window.scrollTo(0, 0);
+    if (typeof window === "undefined") return;
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
 
-    // Check for user prefers-reduced-motion
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) return;
 
-    // Detect primary coarse-pointer touchscreens (phones/tablets) so hybrid Windows/Mac laptops still get fluid wheel smoothing
-    const isCoarsePointer =
-      typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.1,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: !isCoarsePointer,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1.0,
       syncTouch: false,
       touchMultiplier: 1,
     });
@@ -43,7 +37,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
-    // Synchronize Lenis with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
     const tickerCb = (time: number) => {
@@ -53,38 +46,49 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(tickerCb);
     gsap.ticker.lagSmoothing(0);
 
-    // Initial top reset and sync
-    lenis.scrollTo(0, { immediate: true });
-    ScrollTrigger.refresh();
-
-    // Debounced resize observer: prevents layout thrashing on accordion/image updates
+    // Only call ScrollTrigger.refresh when viewport width changes or initial load settles,
+    // preventing sudden scroll-jumps when accordions or dynamic sections resize vertically.
+    let lastWidth = window.innerWidth;
     let resizeRaf: number | null = null;
     let triggerTimer: ReturnType<typeof setTimeout> | null = null;
-    let resizeObserver: ResizeObserver | null = null;
 
-    const scheduleResize = () => {
+    const handleBodyResize = () => {
       if (resizeRaf === null) {
         resizeRaf = requestAnimationFrame(() => {
           resizeRaf = null;
           lenis.resize();
         });
       }
-      if (triggerTimer) clearTimeout(triggerTimer);
-      triggerTimer = setTimeout(() => {
-        if (ScrollTrigger.getAll().length > 0) {
-          ScrollTrigger.refresh();
-        }
-      }, 180);
     };
 
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(scheduleResize);
-      resizeObserver.observe(document.body);
-    }
+    const handleWindowResize = () => {
+      handleBodyResize();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        if (triggerTimer) clearTimeout(triggerTimer);
+        triggerTimer = setTimeout(() => {
+          if (ScrollTrigger.getAll().length > 0) {
+            ScrollTrigger.refresh();
+          }
+        }, 200);
+      }
+    };
 
-    window.addEventListener("resize", scheduleResize, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(handleBodyResize) : null;
+    resizeObserver?.observe(document.body);
 
-    // Smoothly handle in-page hash anchor links via Lenis
+    window.addEventListener("resize", handleWindowResize, { passive: true });
+
+    const onLoadRefresh = () => {
+      lenis.resize();
+      if (ScrollTrigger.getAll().length > 0) {
+        ScrollTrigger.refresh();
+      }
+    };
+    window.addEventListener("load", onLoadRefresh, { once: true });
+
+    // Capture in-page hash links before Next.js triggers a competing native jump
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest("a");
       if (!target) return;
@@ -100,6 +104,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
       if (hashPart === "#") {
         e.preventDefault();
+        window.history.pushState(null, "", window.location.pathname);
         lenis.scrollTo(0, { duration: 1.0 });
         return;
       }
@@ -107,18 +112,21 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       const el = document.querySelector(hashPart);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -80, duration: 1.0 });
+        window.history.pushState(null, "", hashPart);
+        lenis.resize();
+        lenis.scrollTo(el, { offset: -80, duration: 1.05 });
       }
     };
 
-    document.addEventListener("click", handleAnchorClick);
+    document.addEventListener("click", handleAnchorClick, true);
 
     return () => {
-      document.removeEventListener("click", handleAnchorClick);
-      window.removeEventListener("resize", scheduleResize);
+      document.removeEventListener("click", handleAnchorClick, true);
+      window.removeEventListener("resize", handleWindowResize);
+      window.removeEventListener("load", onLoadRefresh);
       if (resizeRaf !== null) cancelAnimationFrame(resizeRaf);
       if (triggerTimer) clearTimeout(triggerTimer);
-      if (resizeObserver) resizeObserver.disconnect();
+      resizeObserver?.disconnect();
       gsap.ticker.remove(tickerCb);
       lenis.destroy();
       lenisRef.current = null;
@@ -126,17 +134,15 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // On route change, immediately scroll to top without delay
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window === "undefined") return;
+    if (!window.location.hash) {
       window.scrollTo(0, 0);
+      lenisRef.current?.scrollTo(0, { immediate: true });
     }
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-      lenisRef.current.resize();
-      if (ScrollTrigger.getAll().length > 0) {
-        ScrollTrigger.refresh();
-      }
+    lenisRef.current?.resize();
+    if (ScrollTrigger.getAll().length > 0) {
+      ScrollTrigger.refresh();
     }
   }, [pathname]);
 

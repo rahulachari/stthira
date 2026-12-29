@@ -116,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} h-full antialiased selection:bg-black selection:text-white overflow-x-hidden`}
+      className={`${cormorant.variable} ${manrope.variable} h-full antialiased selection:bg-black selection:text-white overflow-x-clip`}
     >
       <head>
         <script
@@ -124,12 +124,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full w-full max-w-full flex flex-col bg-white text-neutral-900 font-sans-clean overflow-x-hidden">
+      <body className="min-h-full w-full max-w-full flex flex-col bg-white text-neutral-900 font-sans-clean overflow-x-clip">
         <LanguageProvider>
           <SmoothScroll>
             <Header />
             <FloatingEnquiryTab />
-            <main className="flex-1 w-full max-w-full overflow-x-hidden">{children}</main>
+            <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
             <Footer />
             <CookieBanner />
           </SmoothScroll>
