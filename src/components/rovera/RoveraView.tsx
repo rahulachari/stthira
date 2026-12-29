@@ -39,7 +39,6 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
-import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
 import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
@@ -99,6 +98,23 @@ export default function RoveraView() {
   const walkthroughVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const wasPlayingAudioRef = useRef(false);
+  const masterPlanRef = useRef<HTMLDivElement | null>(null);
+  const [magnifierPos, setMagnifierPos] = useState<{
+    x: number;
+    y: number;
+    width: number;
+  } | null>(null);
+
+  const handleMasterPlanMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const container = masterPlanRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    setMagnifierPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      width: rect.width,
+    });
+  };
 
   const toggleHeroMute = () => {
     if (heroVideoRef.current) {
@@ -1117,10 +1133,10 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 10. SECTION: MASTER PLAN (#master-plan) — CLEAN LAGOS MOBILE & DESKTOP LAYOUT */}
-      <section id="master-plan" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
+      {/* 10. SECTION: MASTER PLAN (#master-plan) — LAGOS.CO.IN LAYOUT & HOVER MAGNIFIER IN ROVERA THEME */}
+      <section id="master-plan" className="reveal-on-scroll py-20 md:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
+        <div className="max-w-6xl mx-auto px-5 md:px-10">
+          <div className="max-w-2xl mx-auto text-center mb-10 md:mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
               Master Plan
             </p>
@@ -1132,35 +1148,52 @@ export default function RoveraView() {
             </p>
           </div>
 
-          {/* Clean Borderless-Feel Blueprint Card matching Lagos Reference Images 3 & 4 */}
-          <div
-            onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
-            className="relative aspect-[3/4] sm:aspect-[16/10] w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200/80 shadow-sm bg-white group cursor-pointer"
-          >
-            <Image
-              src="/images/rovera/rovera-master-plan-3acres.jpg"
-              alt="ROVERA 3-Acre Master Plan Layout"
-              fill
-              loading="eager"
-              quality={90}
-              sizes="(max-width: 768px) 94vw, 896px"
-              className="object-cover object-center group-hover:scale-[1.015] transition-transform duration-500 ease-out"
-            />
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg");
-              }}
-              aria-label="Open Master Plan fullscreen"
-              className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-zinc-900 border border-zinc-200/80 shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+          <div className="rounded-3xl overflow-hidden border border-zinc-200/80 shadow-sm bg-white">
+            <div
+              ref={masterPlanRef}
+              onMouseMove={handleMasterPlanMouseMove}
+              onMouseLeave={() => setMagnifierPos(null)}
+              onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
+              className="relative w-full overflow-hidden bg-zinc-50 cursor-zoom-in select-none"
             >
-              <Maximize2 className="w-4 h-4" />
-            </button>
+              <Image
+                src="/images/rovera/rovera-master-plan-3acres.jpg"
+                alt="ROVERA 3-Acre Master Plan Layout"
+                width={1376}
+                height={768}
+                quality={92}
+                sizes="(max-width: 768px) 95vw, 1152px"
+                className="w-full h-auto block"
+              />
+              {magnifierPos && (
+                <div
+                  aria-hidden="true"
+                  className="hidden md:block pointer-events-none absolute w-48 h-48 rounded-full border-2 border-[#d09800] shadow-2xl z-10"
+                  style={{
+                    left: magnifierPos.x - 96,
+                    top: magnifierPos.y - 96,
+                    backgroundImage: 'url("/images/rovera/rovera-master-plan-3acres.jpg")',
+                    backgroundRepeat: "no-repeat",
+                    backgroundSize: `${magnifierPos.width * 2.2}px auto`,
+                    backgroundPosition: `-${magnifierPos.x * 2.2 - 96}px -${magnifierPos.y * 2.2 - 96}px`,
+                  }}
+                />
+              )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg");
+                }}
+                aria-label="Fullscreen"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 hover:bg-white text-zinc-950 p-2 rounded-lg shadow-sm border border-zinc-200/80 transition-colors cursor-pointer z-20"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
-          {/* Centered CTA Pill below Master Plan */}
-          <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="text-center mt-10">
             <button
               type="button"
               onClick={() => openEnquiry("Request Detailed Master Plan")}

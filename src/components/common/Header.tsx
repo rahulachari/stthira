@@ -30,10 +30,10 @@ export default function Header() {
         return;
       }
 
-      // Check whether the top-docked header vertical center sits over a dark band (#walkthrough etc.)
+      // Check whether the top-docked header vertical center sits over a dark band (#walkthrough, #about, etc.)
       const triggerY = 34;
       const darkSections = document.querySelectorAll(
-        "section.bg-black, [data-theme='dark']"
+        "section.bg-black, section.bg-zinc-950, [data-theme='dark'], section#about"
       );
       let overDark = false;
       for (let i = 0; i < darkSections.length; i++) {
@@ -100,11 +100,11 @@ export default function Header() {
           {/* Left Side: ROVERA Brand */}
           <Link
             href="/"
-            className="group flex items-center shrink-0 transition-opacity hover:opacity-90"
+            className="pointer-events-auto group flex items-center shrink-0 transition-opacity hover:opacity-90"
           >
             <div
               className={`relative h-7 sm:h-10 md:h-11 w-24 sm:w-36 md:w-40 select-none shrink-0 transition-all duration-300 ${
-                !scrolled ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""
+                onDark || !scrolled ? "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]" : ""
               }`}
             >
               <Image
@@ -119,7 +119,7 @@ export default function Header() {
           </Link>
 
           {/* Right Side Only: Enquiry Pill + Menu Button + STTHIRA Logo */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3.5 shrink-0">
             {/* 1. Signature Expanding Circle Enquiry Pill Button */}
             <button
               type="button"
@@ -140,7 +140,7 @@ export default function Header() {
               aria-expanded={mobileMenuOpen}
               className={`px-3 sm:px-3.5 py-2 rounded-full border transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 ${
                 onDark || !scrolled
-                  ? "bg-white/12 hover:bg-white/20 text-white border-white/25 backdrop-blur-md"
+                  ? "bg-black/45 hover:bg-black/65 text-white border-white/25 backdrop-blur-md shadow-sm"
                   : "bg-zinc-950/90 hover:bg-zinc-950 text-white border-zinc-800/80 shadow-xs"
               }`}
             >

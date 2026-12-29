@@ -5,7 +5,6 @@ import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import CookieBanner from "@/components/common/CookieBanner";
 import SmoothScroll from "@/components/common/SmoothScroll";
-import FloatingEnquiryTab from "@/components/common/FloatingEnquiryTab";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { COMPANY_INFO } from "@/lib/data";
 
@@ -128,7 +127,6 @@ export default function RootLayout({
         <LanguageProvider>
           <SmoothScroll>
             <Header />
-            <FloatingEnquiryTab />
             <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
             <Footer />
             <CookieBanner />

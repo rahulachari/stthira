@@ -241,7 +241,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Akshara-style Dynamic Top-Docked Liquid Glass Navigation Meniscus */
+/* Transparent Edge-to-Edge Navigation Bar (Left Brand, Right Controls) */
 .rovera-header {
   position: fixed;
   top: 0;
@@ -249,34 +249,25 @@
   width: 100%;
   z-index: 40;
   pointer-events: none;
-  padding: 18px 28px 0 28px;
-  transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 16px 28px 0 28px;
+  background: transparent;
+  transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .rovera-header-inner {
-  pointer-events: auto;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  height: 64px;
+  gap: 16px;
+  height: 60px;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
+  margin: 0;
+  padding: 0;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  border: none;
+  box-shadow: none;
   position: relative;
-  transition:
-    max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    min-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Signature Expanding Gold Circle Enquiry Pill Button */
@@ -338,80 +329,14 @@
   transform: translateX(2px) rotate(-45deg);
 }
 
-@media (min-width: 768px) {
-  .rovera-header.scrolled {
-    padding: 0 !important;
-  }
-
-  .rovera-header.scrolled .rovera-header-inner {
-    width: fit-content;
-    min-width: 720px;
-    max-width: calc(100vw - 32px);
-    height: 68px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0.56) 100%);
-    backdrop-filter: blur(20px) saturate(200%) brightness(1.02);
-    -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.02);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-top: none;
-    border-radius: 0 0 32px 32px;
-    padding: 8px 24px 8px 22px;
-    gap: 28px;
-    box-shadow:
-      0 16px 36px -4px rgba(0, 0, 0, 0.08),
-      0 2px 8px rgba(0, 0, 0, 0.03),
-      inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9),
-      inset 0 -1px 1px 0 rgba(255, 255, 255, 0.4);
-  }
-
-  .rovera-header.scrolled .rovera-header-inner::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 6%;
-    right: 6%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
-    pointer-events: none;
-  }
-
-  .rovera-header.theme-on-dark.scrolled .rovera-header-inner {
-    background: linear-gradient(135deg, rgba(16, 16, 20, 0.78) 0%, rgba(10, 10, 14, 0.68) 100%) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    box-shadow:
-      0 16px 40px -4px rgba(0, 0, 0, 0.55),
-      0 2px 8px rgba(0, 0, 0, 0.3),
-      inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.2),
-      inset 0 -1px 1px 0 rgba(255, 255, 255, 0.08) !important;
-  }
-}
-
 @media (max-width: 767px) {
   .rovera-header {
-    padding: 0 !important;
+    padding: 10px 14px 0 14px;
   }
 
   .rovera-header-inner {
-    max-width: 100% !important;
-    width: 100% !important;
-    height: 60px !important;
-    border-radius: 0 !important;
-    padding: 0 14px !important;
-    gap: 8px !important;
-    border: none !important;
-    border-bottom: 1px solid transparent !important;
-    box-shadow: none !important;
-  }
-
-  .rovera-header.scrolled .rovera-header-inner {
-    background: rgba(255, 255, 255, 0.9) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
-  }
-
-  .rovera-header.theme-on-dark.scrolled .rovera-header-inner {
-    background: rgba(12, 12, 14, 0.88) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    height: 52px;
+    gap: 8px;
   }
 
   .rovera-enquiry-btn {
