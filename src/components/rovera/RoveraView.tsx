@@ -200,6 +200,20 @@ export default function RoveraView() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
+  const [masterPlanUnlocked, setMasterPlanUnlocked] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("rovera_master_plan_unlocked") === "true") {
+        setMasterPlanUnlocked(true);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    const handleUnlock = () => setMasterPlanUnlocked(true);
+    window.addEventListener("rovera:master-plan-unlocked", handleUnlock);
+    return () => window.removeEventListener("rovera:master-plan-unlocked", handleUnlock);
+  }, []);
   const [formName, setFormName] = useState("");
   const [formPhone, setFormPhone] = useState("");
   const [formEmail, setFormEmail] = useState("");
@@ -362,7 +376,7 @@ export default function RoveraView() {
     const whatsappUrl = `https://wa.me/917013485016?text=${encodeURIComponent(whatsappMsg)}`;
 
     try {
-      await fetch("/api/enquiries", {
+      const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -373,6 +387,15 @@ export default function RoveraView() {
           privacyConsent: true,
         }),
       });
+      if (res.ok) {
+        try {
+          localStorage.setItem("rovera_master_plan_unlocked", "true");
+          window.dispatchEvent(new CustomEvent("rovera:master-plan-unlocked"));
+        } catch {
+          // Ignore storage errors
+        }
+        setMasterPlanUnlocked(true);
+      }
       setFormSubmitted(true);
       window.open(whatsappUrl, "_blank");
       setFormName("");
@@ -1134,7 +1157,7 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 10. SECTION: MASTER PLAN (#master-plan) — LAGOS.CO.IN LAYOUT & HOVER MAGNIFIER IN ROVERA THEME */}
+      {/* 10. SECTION: MASTER PLAN (#master-plan) — LAGOS.CO.IN LAYOUT + GATED BLUR UNLOCK */}
       <section id="master-plan" className="reveal-on-scroll py-20 md:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 md:px-10">
           <div className="max-w-2xl mx-auto text-center mb-10 md:mb-12">
@@ -1145,17 +1168,27 @@ export default function RoveraView() {
               A layout that breathes.
             </h2>
             <p className="text-zinc-600 text-sm sm:text-base mt-3 font-normal leading-relaxed">
-              Hover to explore. Tap fullscreen for the complete view.
+              {masterPlanUnlocked
+                ? "Hover to explore. Tap fullscreen for the complete view."
+                : "Submit your details to unlock and explore the complete master plan."}
             </p>
           </div>
 
           <div className="rounded-3xl overflow-hidden border border-zinc-200/80 shadow-sm bg-white">
             <div
               ref={masterPlanRef}
-              onMouseMove={handleMasterPlanMouseMove}
+              onMouseMove={masterPlanUnlocked ? handleMasterPlanMouseMove : undefined}
               onMouseLeave={() => setMagnifierPos(null)}
-              onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg")}
-              className="relative w-full overflow-hidden bg-zinc-50 cursor-zoom-in select-none"
+              onClick={() => {
+                if (masterPlanUnlocked) {
+                  setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg");
+                } else {
+                  openEnquiry("Unlock Master Plan");
+                }
+              }}
+              className={`relative w-full overflow-hidden bg-zinc-50 select-none ${
+                masterPlanUnlocked ? "cursor-zoom-in" : "cursor-pointer"
+              }`}
             >
               <Image
                 src="/images/rovera/rovera-master-plan.jpg"
@@ -1164,9 +1197,34 @@ export default function RoveraView() {
                 height={1536}
                 quality={92}
                 sizes="(max-width: 768px) 95vw, 1152px"
-                className="w-full h-auto block"
+                className={`w-full h-auto block transition-all duration-700 ease-out ${
+                  masterPlanUnlocked
+                    ? "blur-0 scale-100"
+                    : "blur-[14px] scale-[1.03] pointer-events-none select-none"
+                }`}
               />
-              {magnifierPos && (
+
+              {/* Assetz-Inspired Centered Lock CTA Overlay until user submits details */}
+              {!masterPlanUnlocked && (
+                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/15 backdrop-blur-[2px] p-4 text-center">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openEnquiry("Unlock Master Plan");
+                    }}
+                    className="group inline-flex items-center gap-2.5 bg-zinc-950 hover:bg-[#d09800] text-white hover:text-black px-6 sm:px-10 py-3.5 sm:py-4 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] shadow-2xl border border-white/15 transition-colors duration-300 cursor-pointer"
+                  >
+                    <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#d09800] group-hover:text-black transition-colors" />
+                    <span>KNOW MORE</span>
+                  </button>
+                  <p className="mt-3 px-3.5 py-1 bg-black/65 text-white/95 text-[11px] sm:text-xs font-mono tracking-wide backdrop-blur-sm">
+                    Submit your details to unlock the Master Plan
+                  </p>
+                </div>
+              )}
+
+              {masterPlanUnlocked && magnifierPos && (
                 <div
                   aria-hidden="true"
                   className="hidden md:block pointer-events-none absolute w-48 h-48 rounded-full border-2 border-[#d09800] shadow-2xl z-10"
@@ -1180,27 +1238,32 @@ export default function RoveraView() {
                   }}
                 />
               )}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg");
-                }}
-                aria-label="Fullscreen"
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 hover:bg-white text-zinc-950 p-2 rounded-lg shadow-sm border border-zinc-200/80 transition-colors cursor-pointer z-20"
-              >
-                <Maximize2 className="w-4 h-4" />
-              </button>
+
+              {masterPlanUnlocked && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg");
+                  }}
+                  aria-label="Fullscreen"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 hover:bg-white text-zinc-950 p-2 rounded-lg shadow-sm border border-zinc-200/80 transition-colors cursor-pointer z-20"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
 
           <div className="text-center mt-10">
             <button
               type="button"
-              onClick={() => openEnquiry("Request Detailed Master Plan")}
+              onClick={() =>
+                openEnquiry(masterPlanUnlocked ? "Request Detailed Master Plan" : "Unlock Master Plan")
+              }
               className="px-7 sm:px-9 h-12 rounded-full bg-zinc-950 hover:bg-[#d09800] text-white hover:text-black text-xs sm:text-sm font-medium tracking-wide transition-colors shadow-md cursor-pointer active:scale-95"
             >
-              Request Detailed Master Plan
+              {masterPlanUnlocked ? "Request Detailed Master Plan" : "Unlock Detailed Master Plan"}
             </button>
           </div>
         </div>
@@ -1688,6 +1751,7 @@ export default function RoveraView() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         projectName={selectedPlot}
+        onSuccess={() => setMasterPlanUnlocked(true)}
       />
     </div>
   );

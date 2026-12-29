@@ -8,6 +8,7 @@ interface EnquiryModalProps {
   onClose: () => void;
   projectName?: string;
   initialDevelopment?: string;
+  onSuccess?: () => void;
 }
 
 export default function EnquiryModal({
@@ -15,6 +16,7 @@ export default function EnquiryModal({
   onClose,
   projectName,
   initialDevelopment,
+  onSuccess,
 }: EnquiryModalProps) {
   const activeProject = projectName || initialDevelopment || "ROVERA (North Bengaluru)";
   const [name, setName] = useState("");
@@ -85,6 +87,13 @@ export default function EnquiryModal({
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
+        try {
+          localStorage.setItem("rovera_master_plan_unlocked", "true");
+          window.dispatchEvent(new CustomEvent("rovera:master-plan-unlocked"));
+        } catch {
+          // Ignore storage errors in private browsing
+        }
+        onSuccess?.();
         const msg = `Hello ROVERA, I would like to enquire about ${activeProject}.\nName: ${name || "Prospective Buyer"}\nPhone: ${cleanPhone}${email ? `\nEmail: ${email}` : ""}`;
         const waLink = `https://wa.me/917013485016?text=${encodeURIComponent(msg)}`;
         setWhatsappUrl(waLink);
