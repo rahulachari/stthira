@@ -62,7 +62,7 @@ export default function Header() {
             className="pointer-events-auto group flex items-center gap-3 shrink-0 transition-opacity hover:opacity-90"
           >
             <div
-              className={`relative h-9 sm:h-12 md:h-14 w-32 sm:w-44 md:w-52 select-none shrink-0 transition-all duration-300 ${
+              className={`relative h-8 sm:h-12 md:h-14 w-24 sm:w-44 md:w-52 select-none shrink-0 transition-all duration-300 ${
                 !scrolled ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""
               }`}
             >
@@ -71,39 +71,73 @@ export default function Header() {
                 alt="ROVERA"
                 fill
                 priority
-                sizes="(max-width: 640px) 128px, 208px"
+                sizes="(max-width: 640px) 112px, 208px"
                 className="object-contain object-left"
               />
             </div>
           </Link>
 
-          {/* Right Action Pill: Sleek dark MENU button */}
-          <div className="flex items-center gap-2.5 sm:gap-3 pointer-events-auto shrink-0">
+          {/* Right Side Cluster: STTHIRA Logo Pill + MENU Button Beside It */}
+          <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto shrink-0">
+            <Link
+              href="/#about"
+              className="flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full bg-white/95 hover:bg-white backdrop-blur-md border border-zinc-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.08)] px-2.5 py-1.5 sm:px-4 sm:py-1.5 transition-all hover:shadow-md text-zinc-950"
+              title="About STTHIRA Developments"
+            >
+              <svg
+                viewBox="0 0 348 420"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="w-3.5 h-4 sm:w-4 sm:h-5 text-[#d09800] shrink-0"
+              >
+                <path
+                  id="stthira-hdr-tier"
+                  d="M 0,0 L 100,0 L 100,140 L 85,140 L 85,106 C 85,68 38,32 0,32 Z"
+                />
+                <use href="#stthira-hdr-tier" x="0" y="0" />
+                <use href="#stthira-hdr-tier" x="0" y="140" />
+                <use href="#stthira-hdr-tier" x="124" y="0" />
+                <use href="#stthira-hdr-tier" x="124" y="140" />
+                <use href="#stthira-hdr-tier" x="124" y="280" />
+                <use href="#stthira-hdr-tier" x="248" y="140" />
+                <use href="#stthira-hdr-tier" x="248" y="280" />
+              </svg>
+              <div className="flex flex-col text-left leading-none">
+                <span className="font-editorial text-[10px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] font-semibold uppercase text-zinc-950">
+                  STTHIRA
+                </span>
+                <span className="text-[6.5px] sm:text-[7px] tracking-[0.2em] sm:tracking-[0.22em] uppercase mt-0.5 text-zinc-500 font-sans">
+                  DEVELOPMENTS
+                </span>
+              </div>
+            </Link>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
-              className="py-2 px-3.5 sm:px-4 transition-colors duration-300 cursor-pointer shrink-0 flex items-center gap-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.14)]"
+              className="py-2 px-3 sm:px-4 transition-colors duration-300 cursor-pointer shrink-0 flex items-center gap-2 sm:gap-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.14)]"
             >
-              <div className="relative w-5 h-3.5 flex flex-col justify-between items-center overflow-visible">
+              <div className="relative w-4 sm:w-5 h-3.5 flex flex-col justify-between items-center overflow-visible">
                 <span
-                  className={`h-[1.5px] w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
+                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
                     mobileMenuOpen ? "translate-y-[6px] rotate-45" : "translate-y-0 rotate-0"
                   }`}
                 />
                 <span
-                  className={`h-[1.5px] w-5 rounded-full bg-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     mobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
                   }`}
                 />
                 <span
-                  className={`h-[1.5px] w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
+                  className={`h-[1.5px] w-4 sm:w-5 rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] transform origin-center ${
                     mobileMenuOpen ? "-translate-y-[6px] -rotate-45" : "translate-y-0 rotate-0"
                   }`}
                 />
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-widest font-semibold min-w-[34px] text-left transition-opacity duration-200 text-white">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold min-w-[30px] sm:min-w-[34px] text-left transition-opacity duration-200 text-white">
                 {mobileMenuOpen ? "Close" : "Menu"}
               </span>
             </button>
