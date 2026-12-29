@@ -1404,10 +1404,10 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 17. SECTION: ABOUT (#about) — LAGOS TERRACOTTA STYLE WITH STTHIRA CREST */}
-      <section id="about" className="reveal-on-scroll py-16 sm:py-24 lg:py-28 bg-[#9E5137] text-white scroll-mt-28">
+      {/* 17. SECTION: ABOUT (#about) — WHITE BACKGROUND WITH STTHIRA CREST */}
+      <section id="about" className="reveal-on-scroll py-16 sm:py-24 lg:py-28 bg-white text-zinc-950 border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-white/75 mb-5">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d09800] mb-5">
             About
           </p>
 
@@ -1418,7 +1418,7 @@ export default function RoveraView() {
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-              className="w-7 h-8 sm:w-8 sm:h-9 text-white shrink-0"
+              className="w-7 h-8 sm:w-8 sm:h-9 text-zinc-950 shrink-0"
             >
               <path
                 id="stthira-about-tier"
@@ -1433,22 +1433,22 @@ export default function RoveraView() {
               <use href="#stthira-about-tier" x="248" y="280" />
             </svg>
             <div className="flex flex-col leading-none">
-              <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-white">
+              <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-zinc-950">
                 STTHIRA
               </span>
-              <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-white/75 mt-1">
+              <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-zinc-500 mt-1">
                 DEVELOPMENTS
               </span>
             </div>
           </div>
 
-          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-white leading-[1.08] max-w-3xl mb-6">
+          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl mb-6">
             Where Luxury
             <br />
             Finds Its Address.
           </h2>
 
-          <p className="text-white/90 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl">
+          <p className="text-zinc-600 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl">
             Founded in 2026 by Lokesh Mudhaliar, STTHIRA builds plotted developments around long-term land value rather than short-term volume. ROVERA is our first project—3 acres on Devanahalli–Doddaballapura Road divided thoughtfully into just 24 freehold villa plots, with underground utilities, clear legal paperwork, and 40% open space planned from day one so every square foot holds lasting equity.
           </p>
 
@@ -1462,12 +1462,12 @@ export default function RoveraView() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl bg-black/15 border border-white/10 p-5 sm:p-7 flex flex-col justify-between min-h-[125px] sm:min-h-[155px]"
+                className="rounded-2xl bg-white border border-zinc-200/90 p-5 sm:p-7 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] shadow-2xs"
               >
-                <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#d09800]">
                   {stat.value}
                 </span>
-                <p className="text-xs sm:text-sm text-white/85 font-normal leading-snug mt-3">
+                <p className="text-xs sm:text-sm text-zinc-600 font-normal leading-snug mt-3">
                   {stat.label}
                 </p>
               </div>
