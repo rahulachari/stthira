@@ -99,7 +99,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
       className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Centered Header matching Reference Layout & Site Typography */}
+        {/* Centered Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
             Land Intelligence
@@ -113,24 +113,26 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
           </p>
         </div>
 
-        {/* Two-Column Intelligence Layout */}
+        {/* Two-Column Equal-Height Intelligence Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 max-w-6xl mx-auto items-stretch">
-          {/* Left White Card: Cheetah-Textured 5-Year Bar Trajectory */}
-          <div className="lg:col-span-7 bg-white border border-zinc-200/90 rounded-2xl sm:rounded-3xl p-6 sm:p-9 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-zinc-100">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-600">
-                  <TrendingUp className="w-4 h-4 text-[#d09800] shrink-0" />
-                  <span>Avg. Market Price ₹/sq.ft · Devanahalli–Doddaballapura Plots</span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#b58400]">
-                  {selectedPoint.year} · {selectedPoint.yoy}
-                </span>
+          {/* Left White Card: Full-Height Balanced Cheetah-Textured Rectangular Chart */}
+          <div className="lg:col-span-7 bg-white border border-zinc-200/90 rounded-2xl sm:rounded-3xl p-6 sm:p-9 shadow-sm flex flex-col">
+            {/* Top Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-zinc-100">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-600">
+                <TrendingUp className="w-4 h-4 text-[#d09800] shrink-0" />
+                <span>Avg. Market Price ₹/sq.ft · Devanahalli–Doddaballapura Plots</span>
               </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-800">
+                {selectedPoint.year} · {selectedPoint.yoy}
+              </span>
+            </div>
 
-              {/* 5-Year Cheetah-Skin Vertical Bar Chart */}
-              <div className="pt-8 pb-4">
-                <div className="grid grid-cols-6 gap-2.5 sm:gap-4 items-end h-52 sm:h-64">
+            {/* Flexible Full-Height Bar Chart (Eliminates vertical whitespace gap) */}
+            <div className="flex-1 flex flex-col justify-between pt-8">
+              <div className="flex-1 flex flex-col justify-end min-h-[260px] sm:min-h-[300px] lg:min-h-[340px]">
+                {/* Sharp 90-degree Rectangular Box Bars — Zero Rounded Corners & Zero Orange Border */}
+                <div className="grid grid-cols-6 gap-2.5 sm:gap-4 items-end flex-1 border-b border-zinc-200">
                   {PRICE_TIMELINE.map((item, idx) => {
                     const isSelected = activeYear === item.year;
                     const textureUrl = item.featured
@@ -144,13 +146,11 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
                         onClick={() => setActiveYear(item.year)}
                         onMouseEnter={() => setActiveYear(item.year)}
                         aria-label={`${item.year} benchmark ${item.label} per sq ft`}
-                        className="group h-full flex flex-col items-center justify-end gap-2 cursor-pointer focus:outline-hidden"
+                        className="group h-full flex flex-col items-center justify-end gap-2.5 cursor-pointer focus:outline-hidden"
                       >
                         <span
                           className={`font-mono text-[10px] sm:text-xs font-semibold tabular-nums transition-colors ${
-                            item.featured
-                              ? "text-[#b58400]"
-                              : isSelected
+                            isSelected || item.featured
                               ? "text-zinc-950"
                               : "text-zinc-600 group-hover:text-zinc-950"
                           }`}
@@ -171,44 +171,51 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
                               backgroundSize: "cover",
                               backgroundPosition: "center",
                             }}
-                            className={`w-full rounded-t-md sm:rounded-t-lg relative overflow-hidden transition-all duration-300 ${
-                              item.featured
-                                ? "ring-2 ring-[#d09800] shadow-[0_10px_28px_rgba(208,152,0,0.32)]"
-                                : isSelected
-                                ? "ring-2 ring-zinc-900 shadow-md brightness-105"
-                                : "ring-1 ring-black/15 opacity-95 group-hover:opacity-100"
+                            className={`w-full rounded-none relative overflow-hidden transition-opacity duration-200 ${
+                              isSelected || item.featured
+                                ? "opacity-100"
+                                : "opacity-90 group-hover:opacity-100"
                             }`}
                           />
                         </div>
-
-                        <span
-                          className={`font-mono text-[11px] sm:text-xs font-medium transition-colors ${
-                            item.featured
-                              ? "text-[#b58400] font-semibold"
-                              : isSelected
-                              ? "text-zinc-950 font-semibold"
-                              : "text-zinc-500"
-                          }`}
-                        >
-                          {item.year}
-                        </span>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Selected Year Context Note */}
-                <div className="mt-5 px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 text-xs text-zinc-700 leading-relaxed flex items-start gap-2.5">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-950 text-white shrink-0 mt-0.5">
-                    {selectedPoint.year}
-                  </span>
-                  <span>{selectedPoint.note}</span>
+                {/* Year Labels Aligned Under Baseline */}
+                <div className="grid grid-cols-6 gap-2.5 sm:gap-4 pt-2.5 text-center">
+                  {PRICE_TIMELINE.map((item) => {
+                    const isSelected = activeYear === item.year;
+                    return (
+                      <button
+                        key={`yr-${item.year}`}
+                        type="button"
+                        onClick={() => setActiveYear(item.year)}
+                        className={`font-mono text-[11px] sm:text-xs transition-colors cursor-pointer ${
+                          isSelected || item.featured
+                            ? "text-zinc-950 font-semibold"
+                            : "text-zinc-500 hover:text-zinc-900"
+                        }`}
+                      >
+                        {item.year}
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
+
+              {/* Selected Year Context Note */}
+              <div className="mt-5 px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 text-xs text-zinc-700 leading-relaxed flex items-start gap-2.5">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-950 text-white shrink-0 mt-0.5">
+                  {selectedPoint.year}
+                </span>
+                <span>{selectedPoint.note}</span>
               </div>
             </div>
 
-            {/* KPI Summary Row + Disclosure */}
-            <div className="pt-5 mt-2 border-t border-zinc-200">
+            {/* Bottom KPI Summary Row + Disclosure */}
+            <div className="pt-5 mt-5 border-t border-zinc-200">
               <div className="grid grid-cols-3 gap-4 mb-4">
                 <div>
                   <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block">
@@ -230,7 +237,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
                   <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block">
                     Current ₹/sq.ft
                   </span>
-                  <span className="font-display text-2xl sm:text-3xl font-semibold text-[#b58400] tracking-tight">
+                  <span className="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
                     ₹ 7,000
                   </span>
                 </div>
@@ -241,7 +248,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
             </div>
           </div>
 
-          {/* Right Obsidian Card: Drivers & Honest Risks matching Reference Image 1 */}
+          {/* Right Obsidian Card: Drivers & Honest Risks */}
           <div className="lg:col-span-5 bg-[#09090b] text-white border border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-9 shadow-2xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#d09800] font-semibold pb-5 border-b border-zinc-800/80">
