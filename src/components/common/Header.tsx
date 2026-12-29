@@ -42,6 +42,7 @@ export default function Header() {
     { name: "Amenities", href: "/#amenities" },
     { name: "Land Intelligence", href: "/#land-intelligence" },
     { name: "Location & Connectivity", href: "/#location" },
+    { name: "About STTHIRA", href: "/#about" },
     { name: "Projects & Architecture", href: "/projects" },
   ];
 

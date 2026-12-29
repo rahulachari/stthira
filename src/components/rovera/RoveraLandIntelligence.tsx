@@ -109,7 +109,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
             <span className="text-[#d09800]">5-year climb.</span>
           </h2>
           <p className="text-zinc-600 text-sm sm:text-base mt-3.5 font-normal leading-relaxed max-w-2xl mx-auto">
-            A data-led look at how villa-plot market prices along the corridor have moved — highlighting real growth catalysts alongside transparent execution risks.
+            A data-led look at how villa-plot prices along this corridor have moved — pairing historical per-sq.ft benchmarks with growth drivers and practical risks.
           </p>
         </div>
 
@@ -128,9 +128,9 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
               </span>
             </div>
 
-            {/* Flexible Full-Height Bar Chart (Eliminates vertical whitespace gap) */}
-            <div className="flex-1 flex flex-col justify-between pt-8">
-              <div className="flex-1 flex flex-col justify-end min-h-[260px] sm:min-h-[300px] lg:min-h-[340px]">
+            {/* Flexible Bar Chart */}
+            <div className="flex-1 flex flex-col justify-between pt-6 sm:pt-8">
+              <div className="flex-1 flex flex-col justify-end min-h-[220px] sm:min-h-[280px] lg:min-h-[340px]">
                 {/* Sharp 90-degree Rectangular Box Bars — Zero Rounded Corners & Zero Orange Border */}
                 <div className="grid grid-cols-6 gap-2.5 sm:gap-4 items-end flex-1 border-b border-zinc-200">
                   {PRICE_TIMELINE.map((item, idx) => {
@@ -300,7 +300,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
             <button
               type="button"
               onClick={onOpenReport}
-              className="mt-7 w-full h-12 rounded-full bg-white hover:bg-[#d09800] text-black font-mono text-xs uppercase tracking-wider font-semibold px-6 flex items-center justify-between transition-colors shadow-lg cursor-pointer active:scale-[0.99]"
+              className="mt-7 w-full min-h-[48px] rounded-full bg-white hover:bg-[#d09800] text-black font-mono text-xs uppercase tracking-wider font-semibold px-6 flex items-center justify-between transition-colors shadow-lg cursor-pointer active:scale-[0.99]"
             >
               <span>Get the Detailed Land Report</span>
               <ArrowRight className="w-4 h-4 shrink-0" />

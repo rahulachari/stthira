@@ -34,13 +34,14 @@ import {
   Plane,
   GraduationCap,
   HeartPulse,
+  Trophy,
   X,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
 import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
-import RoveraLocationMap, { ROVERA_LANDMARKS } from "@/components/rovera/RoveraLocationMap";
+import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
 
 function formatIndianNumber(num: number) {
@@ -180,7 +181,6 @@ export default function RoveraView() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
-  const [selectedLandmarkId, setSelectedLandmarkId] = useState<string>("strr");
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
@@ -1049,22 +1049,22 @@ export default function RoveraView() {
             </div>
 
             {/* Action Bar */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-xs font-mono text-zinc-500">
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs font-mono text-zinc-500 text-center sm:text-left">
                 Karnataka RERA Approved: PRM/KA/RERA/1250/301/PR/200224/006646
               </span>
-              <div className="flex items-center gap-3 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => openEnquiry("Master Plan CAD & Plot Selection")}
-                  className="flex-1 sm:flex-initial px-6 py-3 bg-[#d09800] text-black font-semibold hover:bg-[#b58400] rounded-full font-mono text-xs uppercase tracking-wider transition-colors shadow-sm"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#d09800] text-black font-semibold hover:bg-[#b58400] rounded-full font-mono text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                 >
                   Reserve Your Plot
                 </button>
                 <a
                   href="/images/rovera/rovera-master-plan-3acres.jpg"
                   download="ROVERA-Master-Plan-3Acres.jpg"
-                  className="flex-1 sm:flex-initial px-5 py-3 bg-white border border-zinc-300 hover:border-zinc-500 text-zinc-800 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-colors text-center"
+                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center px-5 py-3 bg-white border border-zinc-300 hover:border-zinc-500 text-zinc-800 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-colors text-center"
                 >
                   Download Master Plan
                 </a>
@@ -1144,87 +1144,102 @@ export default function RoveraView() {
         onOpenReport={() => openEnquiry("ROVERA Detailed Land Intelligence Report")}
       />
 
-      {/* 14. SECTION: LOCATION & INTERACTIVE MAP (#location / #connected) */}
+      {/* 14. SECTION: LOCATION & CONNECTIVITY (#location) — LAGOS STYLE */}
       <section id="location" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
-              Location &amp; Connectivity
+              Location
             </p>
             <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.06]">
-              Positioned at the center of{" "}
-              <span className="text-[#d09800]">North Bengaluru growth.</span>
+              Connected to <span className="text-[#d09800]">what matters.</span>
             </h2>
-            <p className="text-zinc-600 text-sm sm:text-base mt-3.5 font-normal leading-relaxed">
-              On the Devanahalli–Doddaballapura Road (SH-9) with rapid 5-minute access to the STRR Expressway — explore nearby hospitals, Foxconn &amp; ITIR employment hubs, international schools, and Kempegowda Airport Terminal 2 on the interactive map below.
+            <p className="text-zinc-600 text-sm sm:text-base mt-3 font-normal leading-relaxed">
+              On Devanahalli–Doddaballapura Road (SH-9) with fast STRR access — minutes from schools, hospitals, tech campuses, and Kempegowda International Airport.
             </p>
           </div>
 
-          {/* Interactive Location Map */}
-          <div className="mb-10 sm:mb-12">
-            <RoveraLocationMap
-              selectedId={selectedLandmarkId}
-              onSelectLandmark={setSelectedLandmarkId}
-            />
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            {/* Left Google Map (2-finger mobile touch enabled) */}
+            <div className="lg:col-span-6">
+              <RoveraLocationMap />
+            </div>
 
-          {/* Mobile & Tablet Compact 2-Column Grid (< lg) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 lg:hidden">
-            {connectivityHighlights.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="bg-white border border-zinc-200/90 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-xs hover:border-[#d09800]/50 transition-colors min-h-[130px] sm:min-h-[145px]"
-                >
-                  <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-3 text-[#d09800] shadow-2xs shrink-0">
-                    <Icon className="w-5 h-5 stroke-[1.8]" />
+            {/* Right 6 Clean Category Cards matching Lagos Layout */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
+              {[
+                {
+                  title: "Connectivity",
+                  icon: Plane,
+                  items: [
+                    "5 mins to STRR Expressway",
+                    "Kempegowda Intl Airport – 20 mins",
+                    "Yelahanka – 25 mins via 4-lane highway",
+                  ],
+                },
+                {
+                  title: "Schools & Universities",
+                  icon: GraduationCap,
+                  items: [
+                    "Stonehill International – 18 mins",
+                    "Harrow International School – 15 mins",
+                    "Amity & Gitam University – 15 mins",
+                  ],
+                },
+                {
+                  title: "Healthcare & Daily",
+                  icon: HeartPulse,
+                  items: [
+                    "Manipal Hospital – 10 mins",
+                    "D-Mart Doddaballapur – 10 mins",
+                    "APMC Fruit Yard – 15 mins",
+                  ],
+                },
+                {
+                  title: "Workplaces",
+                  icon: Building2,
+                  items: [
+                    "Foxconn (Bangalore ITIR) – 12 mins",
+                    "L&T & Hitachi Energy – 15 mins",
+                    "KIADB Business & Aerospace Park – 14 mins",
+                  ],
+                },
+                {
+                  title: "Sports & Leisure",
+                  icon: Trophy,
+                  items: [
+                    "Padukone–Dravid Centre – 30 mins",
+                    "To The Tee Golf Academy – 30 mins",
+                  ],
+                },
+                {
+                  title: "Nature & Tourism",
+                  icon: Trees,
+                  items: [
+                    "Nandi Hills – 30 mins",
+                    "Ghati Subramanya Temple – 20 mins",
+                  ],
+                },
+              ].map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div
+                    key={group.title}
+                    className="bg-white border border-zinc-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3"
+                  >
+                    <Icon className="w-5 h-5 text-zinc-700 stroke-[1.6]" />
+                    <h3 className="font-sans text-base font-semibold text-zinc-950 tracking-tight">
+                      {group.title}
+                    </h3>
+                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-zinc-600 font-normal leading-relaxed">
+                      {group.items.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <span className="font-sans text-xs sm:text-sm font-semibold text-zinc-900 tracking-tight leading-snug">
-                    {item.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Desktop Detailed 3-Column Grid (>= lg) — Synced interactively with Map */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-5">
-            {ROVERA_LANDMARKS.map((lm) => {
-              const isSelected = lm.id === selectedLandmarkId;
-              return (
-                <button
-                  key={lm.id}
-                  type="button"
-                  onClick={() => setSelectedLandmarkId(lm.id)}
-                  className={`text-left bg-white border p-6 rounded-2xl space-y-3 transition-all shadow-2xs cursor-pointer ${
-                    isSelected
-                      ? "border-[#d09800] ring-1 ring-[#d09800]/30 shadow-md"
-                      : "border-zinc-200 hover:border-[#d09800]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                    <span className="font-mono text-[11px] uppercase tracking-wide text-zinc-400 font-medium">
-                      {lm.distance}
-                    </span>
-                    <span className="font-clash text-2xl font-semibold text-zinc-950">
-                      {lm.time}
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-componentry text-lg font-medium tracking-[-0.03em] text-zinc-950">
-                      {lm.shortTitle}
-                    </h4>
-                    <span className="font-mono text-[10px] uppercase tracking-wide text-[#d09800] block mt-0.5">
-                      {lm.category}
-                    </span>
-                  </div>
-                  <p className="text-zinc-600 text-xs font-normal leading-relaxed">
-                    {lm.explanation}
-                  </p>
-                </button>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -1389,7 +1404,79 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 17. SECTION: ENQUIRY FORM (#reserve) */}
+      {/* 17. SECTION: ABOUT (#about) — LAGOS TERRACOTTA STYLE WITH STTHIRA CREST */}
+      <section id="about" className="reveal-on-scroll py-16 sm:py-24 lg:py-28 bg-[#9E5137] text-white scroll-mt-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-white/75 mb-5">
+            About
+          </p>
+
+          {/* STTHIRA Emblem + Wordmark Lockup */}
+          <div className="inline-flex items-center gap-3 mb-7">
+            <svg
+              viewBox="0 0 348 420"
+              fill="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="w-7 h-8 sm:w-8 sm:h-9 text-white shrink-0"
+            >
+              <path
+                id="stthira-about-tier"
+                d="M 0,0 L 100,0 L 100,140 L 85,140 L 85,106 C 85,68 38,32 0,32 Z"
+              />
+              <use href="#stthira-about-tier" x="0" y="0" />
+              <use href="#stthira-about-tier" x="0" y="140" />
+              <use href="#stthira-about-tier" x="124" y="0" />
+              <use href="#stthira-about-tier" x="124" y="140" />
+              <use href="#stthira-about-tier" x="124" y="280" />
+              <use href="#stthira-about-tier" x="248" y="140" />
+              <use href="#stthira-about-tier" x="248" y="280" />
+            </svg>
+            <div className="flex flex-col leading-none">
+              <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-white">
+                STTHIRA
+              </span>
+              <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-white/75 mt-1">
+                DEVELOPMENTS
+              </span>
+            </div>
+          </div>
+
+          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-white leading-[1.08] max-w-3xl mb-6">
+            Where Luxury
+            <br />
+            Finds Its Address.
+          </h2>
+
+          <p className="text-white/90 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl">
+            Founded in 2026 by Lokesh Mudhaliar, STTHIRA builds plotted developments around long-term land value rather than short-term volume. ROVERA is our first project—3 acres on Devanahalli–Doddaballapura Road divided thoughtfully into just 24 freehold villa plots, with underground utilities, clear legal paperwork, and 40% open space planned from day one so every square foot holds lasting equity.
+          </p>
+
+          {/* 4 Grounded First-Project Business Metric Cards (2x2 on mobile, 4x1 on desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-10 sm:mt-14">
+            {[
+              { value: "01", label: "Flagship Plotted Community • Built With Zero Shortcuts" },
+              { value: "100%", label: "Clear Freehold Title & Statutory RERA Compliance" },
+              { value: "24", label: "Capped Villa Plots Preserving Low-Density Value" },
+              { value: "40%+", label: "Dedicated Open Green Canopy & Wide Boulevards" },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl bg-black/15 border border-white/10 p-5 sm:p-7 flex flex-col justify-between min-h-[125px] sm:min-h-[155px]"
+              >
+                <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                  {stat.value}
+                </span>
+                <p className="text-xs sm:text-sm text-white/85 font-normal leading-snug mt-3">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 18. SECTION: ENQUIRY FORM (#reserve) */}
       <section id="reserve" className="scroll-mt-28">
         <AnimatedFooter
           headingLines={[]}
