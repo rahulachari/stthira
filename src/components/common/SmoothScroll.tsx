@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let initialDocumentLoadHandled = false;
+
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
@@ -18,6 +20,23 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+
+    const navEntries =
+      typeof performance !== "undefined"
+        ? (performance.getEntriesByType?.("navigation") as
+            | PerformanceNavigationTiming[]
+            | undefined)
+        : undefined;
+    const isReload = navEntries?.[0]?.type === "reload";
+    if ((!initialDocumentLoadHandled || isReload) && window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+    initialDocumentLoadHandled = true;
+    window.scrollTo(0, 0);
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) return;
@@ -36,6 +55,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true });
+    }
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -104,7 +126,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
       if (hashPart === "#") {
         e.preventDefault();
-        window.history.pushState(null, "", window.location.pathname);
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
         lenis.scrollTo(0, { duration: 1.0 });
         return;
       }
@@ -112,7 +134,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       const el = document.querySelector(hashPart);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        window.history.pushState(null, "", hashPart);
+        if (window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
         lenis.resize();
         lenis.scrollTo(el, { offset: -80, duration: 1.05 });
       }

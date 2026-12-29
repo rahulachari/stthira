@@ -232,9 +232,7 @@ export default function RoveraView() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
-      if (!window.location.hash) {
-        window.scrollTo(0, 0);
-      }
+      window.scrollTo(0, 0);
     }
 
     let doneTimer: ReturnType<typeof setTimeout> | null = null;
@@ -271,7 +269,7 @@ export default function RoveraView() {
         globalLenis?.resize();
 
         const hash = window.location.hash;
-        if (hash) {
+        if (hash && hash !== "#about") {
           requestAnimationFrame(() => {
             const targetEl = document.querySelector(hash);
             if (targetEl instanceof HTMLElement) {
@@ -282,6 +280,9 @@ export default function RoveraView() {
               }
             }
           });
+        } else {
+          window.scrollTo(0, 0);
+          globalLenis?.scrollTo(0, { immediate: true });
         }
       }
     }
@@ -1153,14 +1154,14 @@ export default function RoveraView() {
               ref={masterPlanRef}
               onMouseMove={handleMasterPlanMouseMove}
               onMouseLeave={() => setMagnifierPos(null)}
-              onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
+              onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg")}
               className="relative w-full overflow-hidden bg-zinc-50 cursor-zoom-in select-none"
             >
               <Image
-                src="/images/rovera/rovera-master-plan-3acres.jpg"
-                alt="ROVERA 3-Acre Master Plan Layout"
-                width={1376}
-                height={768}
+                src="/images/rovera/rovera-master-plan.jpg"
+                alt="ROVERA Master Plan Layout"
+                width={1024}
+                height={1536}
                 quality={92}
                 sizes="(max-width: 768px) 95vw, 1152px"
                 className="w-full h-auto block"
@@ -1172,7 +1173,7 @@ export default function RoveraView() {
                   style={{
                     left: magnifierPos.x - 96,
                     top: magnifierPos.y - 96,
-                    backgroundImage: 'url("/images/rovera/rovera-master-plan-3acres.jpg")',
+                    backgroundImage: 'url("/images/rovera/rovera-master-plan.jpg")',
                     backgroundRepeat: "no-repeat",
                     backgroundSize: `${magnifierPos.width * 2.2}px auto`,
                     backgroundPosition: `-${magnifierPos.x * 2.2 - 96}px -${magnifierPos.y * 2.2 - 96}px`,
@@ -1183,7 +1184,7 @@ export default function RoveraView() {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg");
+                  setSelectedLightboxImage("/images/rovera/rovera-master-plan.jpg");
                 }}
                 aria-label="Fullscreen"
                 className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/90 hover:bg-white text-zinc-950 p-2 rounded-lg shadow-sm border border-zinc-200/80 transition-colors cursor-pointer z-20"
