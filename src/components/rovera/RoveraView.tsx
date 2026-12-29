@@ -181,7 +181,7 @@ export default function RoveraView() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState<string>("ROVERA — Phase 1 Villa Plot");
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [amenitiesCategory, setAmenitiesCategory] = useState<"Clubhouse" | "Landscape">("Clubhouse");
   const [selectedLightboxImage, setSelectedLightboxImage] = useState<string | null>(null);
   const [formName, setFormName] = useState("");
@@ -645,8 +645,8 @@ export default function RoveraView() {
       {/* 03. SECTION: PROJECT SNAPSHOT (#snapshot) — EXACT IMAGE 2 DESIGN */}
       <section id="snapshot" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <div className="max-w-2xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 text-center md:text-left">
+            <div className="max-w-2xl mx-auto md:mx-0">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-4">
                 Project Snapshot
               </p>
@@ -654,23 +654,23 @@ export default function RoveraView() {
                 <span className="font-componentry text-3xl sm:text-5xl font-medium tracking-tight text-zinc-950 block">
                   Welcome to
                 </span>
-                <div className="relative h-12 sm:h-16 md:h-20 w-52 sm:w-72 md:w-88 -ml-1">
+                <div className="relative h-12 sm:h-16 md:h-20 w-52 sm:w-72 md:w-88 mx-auto md:mx-0 md:-ml-1">
                   <Image
                     src="/images/rovera/rovera-logo-color.png"
                     alt="ROVERA"
                     fill
                     priority
                     sizes="(max-width: 768px) 288px, 352px"
-                    className="object-contain object-left"
+                    className="object-contain object-center md:object-left"
                   />
                 </div>
               </div>
-              <p className="mt-6 text-sm sm:text-base text-zinc-600 max-w-xl leading-relaxed font-normal">
+              <p className="mt-6 text-sm sm:text-base text-zinc-600 max-w-xl mx-auto md:mx-0 leading-relaxed font-normal">
                 Luxury Villa Plots for Sale in North Bangalore. 3 acres of gated community living near Devanahalli and Yelahanka. Just 30 minutes from Kempegowda International Airport and 5 minutes from Doddaballapur. Easy STRR access. Ready-to-build villa plots near everything that matters.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-wrap justify-center md:justify-start gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => openEnquiry("Download ROVERA Brochure")}
@@ -738,7 +738,7 @@ export default function RoveraView() {
       {/* 05. SECTION: ARCHITECTURAL STATEMENT & DOUBLE-HEIGHT GATES (#gates) */}
       <section id="gates" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-14">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-14">
             <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
               Architectural Statement
             </p>
@@ -841,7 +841,7 @@ export default function RoveraView() {
       {/* 07. SECTION: WHY ROVERA (#why-rovera) */}
       <section id="why-rovera" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-16">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-12 sm:mb-16">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
               Why ROVERA
             </p>
@@ -884,7 +884,7 @@ export default function RoveraView() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-20px" }}
                   transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-col justify-center p-6 sm:p-10 lg:p-12"
+                  className="flex flex-col justify-center p-6 sm:p-10 lg:p-12 text-center md:text-left"
                 >
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#d09800] mb-3 font-semibold">
                     {item.label}
@@ -905,7 +905,7 @@ export default function RoveraView() {
       {/* 08. SECTION: AMENITIES (#amenities) WITH CLUBHOUSE & LANDSCAPE TABS */}
       <section id="amenities" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-8 sm:mb-10">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-8 sm:mb-10">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
               Amenities
             </p>
@@ -918,7 +918,7 @@ export default function RoveraView() {
           </div>
 
           {/* Clubhouse & Landscape Pill Filter Buttons inside Amenities */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
+          <div className="flex flex-wrap justify-center md:justify-start items-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
             {(["Clubhouse", "Landscape"] as const).map((tab) => (
               <button
                 key={tab}
@@ -980,96 +980,170 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 11. SECTION: MASTER PLAN (#master-plan) */}
-      <section id="master-plan" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#d09800] mb-2">
-              Master Plan &amp; Cadastral Blueprint
+      {/* 09. SECTION: PRICING & PAYMENT STRUCTURE (#pricing) — PLACED BELOW AMENITIES */}
+      <section id="pricing" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-12 sm:mb-14">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
+              Pricing
             </p>
-            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-medium tracking-[-0.05em] text-zinc-950 leading-[1.04]">
-              3 Pristine Acres. 24 Sovereign Parcels.
+            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
+              Plot sizes &amp; <span className="text-[#d09800]">starting prices.</span>
             </h2>
-            <p className="text-zinc-600 text-sm sm:text-base mt-2 font-normal leading-relaxed">
-              Demarcated across 3 intimate acres on Devanahalli–Doddaballapura Road. Designed with 40-ft central cobblestone avenues, 100% underground high-voltage and storm utilities, a central sensory park, and an exclusive resident clubhouse.
+            <p className="text-zinc-600 text-sm sm:text-base mt-3.5 font-normal leading-relaxed">
+              Indicative starting prices for our villa plots. Get the complete cost sheet for plot-wise availability and full details.
             </p>
           </div>
 
-          {/* Master Plan Showcase Card */}
-          <div className="bg-white border border-zinc-200/90 rounded-3xl p-3 sm:p-6 shadow-xl overflow-hidden group relative">
-            <div
-              className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-200 cursor-pointer"
-              onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
+            {/* Card 1: Curated Plot */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between text-center md:text-left"
             >
-              <Image
-                src="/images/rovera/rovera-master-plan-3acres.jpg"
-                alt="ROVERA 3-Acre Master Plan Cadastral Layout"
-                fill
-                loading="eager"
-                quality={85}
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1104px"
-                className="object-contain sm:object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-              />
-              <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 pointer-events-none">
-                <span className="bg-[#d09800] text-black font-semibold text-[10px] sm:text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
-                  3.00 Acres Enclave
-                </span>
-                <span className="bg-black/70 backdrop-blur-xs text-white text-[10px] sm:text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
-                  24 Villa Plots
-                </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
+                  Curated Plot
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-zinc-950">
+                  ₹ 85 Lakhs*
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-500 mb-6 sm:mb-8">
+                  Starting · 1,500 sq ft (30&apos; × 50&apos;)
+                </p>
               </div>
-              <div className="absolute bottom-4 right-4 bg-black/75 hover:bg-black text-white text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-full shadow-lg flex items-center gap-2 pointer-events-auto transition-colors">
-                <Maximize2 className="w-3.5 h-3.5" />
-                <span>View Fullscreen</span>
-              </div>
-            </div>
+              <button
+                type="button"
+                onClick={() => openEnquiry("1,500 Sq.Ft Curated Plot Cost Sheet")}
+                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-colors duration-300 shadow-xs cursor-pointer"
+              >
+                Get Cost Sheet
+              </button>
+            </motion.div>
 
-            {/* Plot Configuration Highlights Bar */}
-            <div className="mt-6 pt-6 border-t border-zinc-100 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
-                <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Courtyard Plot</span>
-                <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">1,500 Sq.Ft</span>
-                <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">30&apos; × 50&apos; • 6 Plots</span>
+            {/* Card 2: Signature Plot (Featured) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-zinc-950 text-white shadow-2xl md:scale-[1.02] border border-zinc-800 transition-shadow duration-300 flex flex-col justify-between relative overflow-hidden text-center md:text-left"
+            >
+              <div className="absolute top-0 right-0 bg-[#d09800] text-black text-[10px] font-mono font-bold uppercase tracking-widest px-3.5 sm:px-4 py-1 rounded-bl-xl">
+                Most Popular
               </div>
-              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
-                <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Signature Plot</span>
-                <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">2,400 Sq.Ft</span>
-                <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">40&apos; × 60&apos; • 12 Plots</span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
+                  Signature Plot
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-white">
+                  ₹ 1.35 Cr*
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-300 mb-6 sm:mb-8">
+                  Starting · 2,400 sq ft (40&apos; × 60&apos;)
+                </p>
               </div>
-              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
-                <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Grand Estate</span>
-                <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">3,500 Sq.Ft</span>
-                <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">50&apos; × 70&apos; • 4 Plots</span>
-              </div>
-              <div className="p-4 bg-white rounded-xl border border-zinc-200/80">
-                <span className="text-[10px] font-mono text-[#d09800] font-semibold uppercase tracking-wider block">Bespoke Corner</span>
-                <span className="font-componentry text-base sm:text-lg font-medium text-zinc-950">4,800 Sq.Ft</span>
-                <span className="text-[11px] font-mono text-zinc-500 block mt-0.5">Dual-Road • 2 Plots</span>
-              </div>
-            </div>
+              <button
+                type="button"
+                onClick={() => openEnquiry("2,400 Sq.Ft Signature Plot Cost Sheet")}
+                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-[#d09800] text-black hover:bg-white hover:text-black transition-colors duration-300 shadow-md cursor-pointer"
+              >
+                Get Cost Sheet
+              </button>
+            </motion.div>
 
-            {/* Action Bar */}
-            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-mono text-zinc-500 text-center sm:text-left">
-                Karnataka RERA Approved: PRM/KA/RERA/1250/301/PR/200224/006646
-              </span>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => openEnquiry("Master Plan CAD & Plot Selection")}
-                  className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#d09800] text-black font-semibold hover:bg-[#b58400] rounded-full font-mono text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
-                >
-                  Reserve Your Plot
-                </button>
-                <a
-                  href="/images/rovera/rovera-master-plan-3acres.jpg"
-                  download="ROVERA-Master-Plan-3Acres.jpg"
-                  className="w-full sm:w-auto min-h-[44px] flex items-center justify-center px-5 py-3 bg-white border border-zinc-300 hover:border-zinc-500 text-zinc-800 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-colors text-center"
-                >
-                  Download Master Plan
-                </a>
+            {/* Card 3: Grand Estate */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-20px" }}
+              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -6 }}
+              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between text-center md:text-left"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
+                  Grand Estate
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-zinc-950">
+                  On Request*
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-500 mb-6 sm:mb-8">
+                  Starting · 3,500+ sq ft (50&apos; × 70&apos;)
+                </p>
               </div>
-            </div>
+              <button
+                type="button"
+                onClick={() => openEnquiry("3,500+ Sq.Ft Grand Estate Cost Sheet")}
+                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-all duration-300 shadow-xs cursor-pointer"
+              >
+                Get Cost Sheet
+              </button>
+            </motion.div>
+          </div>
+
+          <p className="text-center text-xs text-zinc-500 mt-8 font-mono">
+            *Prices indicative, subject to revision. Excludes statutory charges and registration.
+          </p>
+        </div>
+      </section>
+
+      {/* 10. SECTION: MASTER PLAN (#master-plan) — CLEAN LAGOS MOBILE & DESKTOP LAYOUT */}
+      <section id="master-plan" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-12">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-2">
+              Master Plan
+            </p>
+            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.06]">
+              A layout that breathes.
+            </h2>
+            <p className="text-zinc-600 text-sm sm:text-base mt-3 font-normal leading-relaxed">
+              Hover to explore. Tap fullscreen for the complete view.
+            </p>
+          </div>
+
+          {/* Clean Borderless-Feel Blueprint Card matching Lagos Reference Images 3 & 4 */}
+          <div
+            onClick={() => setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg")}
+            className="relative aspect-[3/4] sm:aspect-[16/10] w-full max-w-4xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200/80 shadow-sm bg-white group cursor-pointer"
+          >
+            <Image
+              src="/images/rovera/rovera-master-plan-3acres.jpg"
+              alt="ROVERA 3-Acre Master Plan Layout"
+              fill
+              loading="eager"
+              quality={90}
+              sizes="(max-width: 768px) 94vw, 896px"
+              className="object-cover object-center group-hover:scale-[1.015] transition-transform duration-500 ease-out"
+            />
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedLightboxImage("/images/rovera/rovera-master-plan-3acres.jpg");
+              }}
+              aria-label="Open Master Plan fullscreen"
+              className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 hover:bg-white text-zinc-900 border border-zinc-200/80 shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Centered CTA Pill below Master Plan */}
+          <div className="mt-8 sm:mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => openEnquiry("Request Detailed Master Plan")}
+              className="px-7 sm:px-9 h-12 rounded-full bg-zinc-950 hover:bg-[#d09800] text-white hover:text-black text-xs sm:text-sm font-medium tracking-wide transition-colors shadow-md cursor-pointer active:scale-95"
+            >
+              Request Detailed Master Plan
+            </button>
           </div>
         </div>
       </section>
@@ -1077,7 +1151,7 @@ export default function RoveraView() {
       {/* 12. SECTION: PROJECT WALKTHROUGH VIDEO (#walkthrough) */}
       <section ref={walkthroughSectionRef} id="walkthrough" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#d09800] mb-2">
               Project Walkthrough
             </p>
@@ -1147,7 +1221,7 @@ export default function RoveraView() {
       {/* 14. SECTION: LOCATION & CONNECTIVITY (#location) — LAGOS STYLE */}
       <section id="location" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-10 sm:mb-12">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-10 sm:mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
               Location
             </p>
@@ -1244,123 +1318,10 @@ export default function RoveraView() {
         </div>
       </section>
 
-      {/* 15. SECTION: PRICING & PAYMENT STRUCTURE (#pricing) — EXACT LAGOS DESIGN */}
-      <section id="pricing" className="py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28 reveal-on-scroll">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-14">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
-              Pricing
-            </p>
-            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.08]">
-              Plot sizes &amp; <span className="text-[#d09800]">starting prices.</span>
-            </h2>
-            <p className="text-zinc-600 text-sm sm:text-base mt-3.5 font-normal leading-relaxed">
-              Indicative starting prices for our villa plots. Get the complete cost sheet for plot-wise availability and full details.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
-            {/* Card 1: Curated Plot */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20px" }}
-              transition={{ duration: 0.45, delay: 0, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
-                  Curated Plot
-                </p>
-                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-zinc-950">
-                  ₹ 85 Lakhs*
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-500 mb-6 sm:mb-8">
-                  Starting · 1,500 sq ft (30&apos; × 50&apos;)
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openEnquiry("1,500 Sq.Ft Curated Plot Cost Sheet")}
-                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-colors duration-300 shadow-xs cursor-pointer"
-              >
-                Get Cost Sheet
-              </button>
-            </motion.div>
-
-            {/* Card 2: Signature Plot (Featured) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20px" }}
-              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-zinc-950 text-white shadow-2xl md:scale-[1.02] border border-zinc-800 transition-shadow duration-300 flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 bg-[#d09800] text-black text-[10px] font-mono font-bold uppercase tracking-widest px-3.5 sm:px-4 py-1 rounded-bl-xl">
-                Most Popular
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
-                  Signature Plot
-                </p>
-                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-white">
-                  ₹ 1.35 Cr*
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-300 mb-6 sm:mb-8">
-                  Starting · 2,400 sq ft (40&apos; × 60&apos;)
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openEnquiry("2,400 Sq.Ft Signature Plot Cost Sheet")}
-                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-[#d09800] text-black hover:bg-white hover:text-black transition-colors duration-300 shadow-md cursor-pointer"
-              >
-                Get Cost Sheet
-              </button>
-            </motion.div>
-
-            {/* Card 3: Grand Estate */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20px" }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
-              className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-white text-zinc-950 border border-zinc-200/90 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3 sm:mb-4">
-                  Grand Estate
-                </p>
-                <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-2 text-zinc-950">
-                  On Request*
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-500 mb-6 sm:mb-8">
-                  Starting · 3,500+ sq ft (50&apos; × 70&apos;)
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openEnquiry("3,500+ Sq.Ft Grand Estate Cost Sheet")}
-                className="w-full h-12 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider font-mono bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-all duration-300 shadow-xs cursor-pointer"
-              >
-                Get Cost Sheet
-              </button>
-            </motion.div>
-          </div>
-
-          <p className="text-center text-xs text-zinc-500 mt-8 font-mono">
-            *Prices indicative, subject to revision. Excludes statutory charges and registration.
-          </p>
-        </div>
-      </section>
-
-      {/* 17. SECTION: FAQ ACCORDION (#faq) */}
+      {/* 14. SECTION: FAQ ACCORDION (#faq) */}
       <section id="faq" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mx-auto md:mx-0 text-center md:text-left mb-12">
             <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
               FAQ
             </p>
@@ -1406,13 +1367,13 @@ export default function RoveraView() {
 
       {/* 17. SECTION: ABOUT (#about) — WHITE BACKGROUND WITH STTHIRA CREST */}
       <section id="about" className="reveal-on-scroll py-16 sm:py-24 lg:py-28 bg-white text-zinc-950 border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center md:text-left">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#d09800] mb-5">
             About
           </p>
 
           {/* STTHIRA Emblem + Wordmark Lockup */}
-          <div className="inline-flex items-center gap-3 mb-7">
+          <div className="inline-flex items-center justify-center md:justify-start gap-3 mb-7">
             <svg
               viewBox="0 0 348 420"
               fill="currentColor"
@@ -1432,7 +1393,7 @@ export default function RoveraView() {
               <use href="#stthira-about-tier" x="248" y="140" />
               <use href="#stthira-about-tier" x="248" y="280" />
             </svg>
-            <div className="flex flex-col leading-none">
+            <div className="flex flex-col text-left leading-none">
               <span className="font-editorial text-lg sm:text-xl font-semibold tracking-[0.18em] uppercase text-zinc-950">
                 STTHIRA
               </span>
@@ -1442,13 +1403,13 @@ export default function RoveraView() {
             </div>
           </div>
 
-          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl mb-6">
+          <h2 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl mx-auto md:mx-0 mb-6">
             Where Luxury
             <br />
             Finds Its Address.
           </h2>
 
-          <p className="text-zinc-600 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl">
+          <p className="text-zinc-600 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-4xl mx-auto md:mx-0">
             Founded in 2026 by Lokesh Mudhaliar, STTHIRA builds plotted developments around long-term land value rather than short-term volume. ROVERA is our first project—3 acres on Devanahalli–Doddaballapura Road divided thoughtfully into just 24 freehold villa plots, with underground utilities, clear legal paperwork, and 40% open space planned from day one so every square foot holds lasting equity.
           </p>
 

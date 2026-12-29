@@ -55,7 +55,7 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
           {/* Left White Card: Compact Cheetah-Textured Box Chart */}
           <div className="lg:col-span-7 bg-white border border-zinc-200/90 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-600 pb-4">
+              <div className="flex items-center justify-center sm:justify-start text-center sm:text-left gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-zinc-600 pb-4">
                 <TrendingUp className="w-4 h-4 text-[#d09800] shrink-0" />
                 <span>Avg. Market Price ₹/sq.ft · Devanahalli–Doddaballapura Plots</span>
               </div>
@@ -120,33 +120,33 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
 
             {/* Bottom KPI Summary Row + Disclosure */}
             <div className="pt-5 mt-5 border-t border-zinc-200">
-              <div className="grid grid-cols-3 gap-4 mb-3.5">
-                <div>
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-3.5 items-end">
+                <div className="text-center sm:text-left">
+                  <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block whitespace-nowrap">
                     5-Yr CAGR
                   </span>
-                  <span className="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
+                  <span className="font-display text-xl sm:text-3xl font-semibold text-zinc-950 tracking-tight whitespace-nowrap block mt-0.5">
                     ~19%
                   </span>
                 </div>
-                <div className="border-l border-zinc-200 pl-4">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block">
+                <div className="border-l border-zinc-200 pl-2 sm:pl-4 text-center sm:text-left">
+                  <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block whitespace-nowrap">
                     Appreciation
                   </span>
-                  <span className="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
+                  <span className="font-display text-xl sm:text-3xl font-semibold text-zinc-950 tracking-tight whitespace-nowrap block mt-0.5">
                     ~2.4×
                   </span>
                 </div>
-                <div className="border-l border-zinc-200 pl-4">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block">
+                <div className="border-l border-zinc-200 pl-2 sm:pl-4 text-center sm:text-left">
+                  <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-zinc-500 block whitespace-nowrap">
                     Current ₹/sq.ft
                   </span>
-                  <span className="font-display text-2xl sm:text-3xl font-semibold text-zinc-950 tracking-tight">
+                  <span className="font-display text-xl sm:text-3xl font-semibold text-zinc-950 tracking-tight whitespace-nowrap block mt-0.5">
                     ₹ 7,000
                   </span>
                 </div>
               </div>
-              <p className="text-[11px] text-zinc-500 leading-relaxed">
+              <p className="text-[11px] text-zinc-500 leading-relaxed text-center sm:text-left">
                 Figures are indicative, directional, and compiled from public listing trends for illustration only. They are not a guarantee of future performance.
               </p>
             </div>
