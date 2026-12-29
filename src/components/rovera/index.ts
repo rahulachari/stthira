@@ -10,3 +10,7 @@ export { default as RoveraIntroAnimation } from "./RoveraIntroAnimation";
 export * from "./RoveraIntroAnimation";
 export { default as RoveraWeDoSection } from "./RoveraWeDoSection";
 export * from "./RoveraWeDoSection";
+export { default as RoveraLandIntelligence } from "./RoveraLandIntelligence";
+export * from "./RoveraLandIntelligence";
+export { default as RoveraLocationMap } from "./RoveraLocationMap";
+export * from "./RoveraLocationMap";

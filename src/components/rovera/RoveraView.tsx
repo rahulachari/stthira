@@ -39,6 +39,8 @@ import {
 import { motion } from "framer-motion";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import RoveraMasterPlan from "@/components/rovera/RoveraMasterPlan";
+import RoveraLandIntelligence from "@/components/rovera/RoveraLandIntelligence";
+import RoveraLocationMap from "@/components/rovera/RoveraLocationMap";
 import AnimatedFooter from "@/components/ui/animated-footer";
 import InteractiveChromeWordmark from "@/components/ui/InteractiveChromeWordmark";
 
@@ -1179,19 +1181,30 @@ export default function RoveraView() {
       </section>
 
 
-      {/* 14. SECTION: LOCATION & CONNECTIVITY (#location / #connected) */}
+      {/* 13. SECTION: LAND INTELLIGENCE & APPRECIATION (#land-intelligence) */}
+      <RoveraLandIntelligence
+        onOpenReport={() => openEnquiry("ROVERA Detailed Land Intelligence Report")}
+      />
+
+      {/* 14. SECTION: LOCATION & INTERACTIVE MAP (#location / #connected) */}
       <section id="location" className="reveal-on-scroll py-20 sm:py-28 bg-white border-b border-zinc-200 scroll-mt-28">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12">
-            <p className="font-mono text-xs font-medium uppercase tracking-wide text-[#d09800] mb-2">
-              Location
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-3xl mb-10 sm:mb-12">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#d09800] mb-3">
+              Location &amp; Connectivity
             </p>
-            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-medium tracking-[-0.05em] text-zinc-950 leading-[1.04]">
-              ROVERA location
+            <h2 className="font-componentry text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-zinc-950 leading-[1.06]">
+              Positioned at the center of{" "}
+              <span className="text-[#d09800]">North Bengaluru growth.</span>
             </h2>
-            <p className="text-zinc-600 text-sm sm:text-base mt-2 font-normal">
-              On the Devanahalli-Doddaballapura Road with easy STRR access — minutes from schools, workplaces, healthcare and the international airport.
+            <p className="text-zinc-600 text-sm sm:text-base mt-3.5 font-normal leading-relaxed">
+              On the Devanahalli–Doddaballapura Road (SH-9) with rapid 5-minute access to the STRR Expressway — explore nearby hospitals, Foxconn &amp; ITIR employment hubs, international schools, and Kempegowda Airport Terminal 2 on the interactive map below.
             </p>
+          </div>
+
+          {/* Interactive Location Map & Corridor Explainer */}
+          <div className="mb-10 sm:mb-12">
+            <RoveraLocationMap />
           </div>
 
           {/* Mobile & Tablet Compact 2-Column Grid (< lg) */}
@@ -1215,7 +1228,7 @@ export default function RoveraView() {
           </div>
 
           {/* Desktop Detailed 3-Column Grid (>= lg) */}
-          <div className="hidden lg:grid lg:grid-cols-3 gap-5 mb-10">
+          <div className="hidden lg:grid lg:grid-cols-3 gap-5">
             {connectivityList.map((item) => (
               <div
                 key={item.destination}
@@ -1242,30 +1255,6 @@ export default function RoveraView() {
                 </p>
               </div>
             ))}
-          </div>
-
-          {/* Exact Address & Map Banner with Cheetah Gold Accents */}
-          <div className="p-8 bg-zinc-950 text-white rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl border border-zinc-800">
-            <div className="space-y-1.5">
-              <span className="font-mono text-[11px] uppercase tracking-wide text-[#d09800]">
-                GPS Site Address
-              </span>
-              <h3 className="font-componentry text-xl sm:text-2xl font-medium tracking-[-0.03em] text-white">
-                Devanahalli, Doddaballapura Main Rd, Kasaba Hobli, Shivapura, Doddaballapur, Karnataka 562163
-              </h3>
-              <p className="text-zinc-300 text-xs sm:text-sm font-light">
-                Direct State Highway 9 frontage, adjacent to STRR interchange and KIADB Aerospace corridor.
-              </p>
-            </div>
-            <a
-              href="https://maps.app.goo.gl/Pnt9SjxeLpJLzs179"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#d09800] text-black font-semibold px-6 py-3.5 rounded-full text-xs font-mono uppercase tracking-wide hover:bg-[#b58400] transition-colors shrink-0 self-start sm:self-auto shadow"
-            >
-              <span>Open in Google Maps</span>
-              <ExternalLink className="w-4 h-4 text-black" />
-            </a>
           </div>
         </div>
       </section>

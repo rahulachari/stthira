@@ -41,6 +41,7 @@ export default function Header() {
     { name: "Master Plan", href: "/#master-plan" },
     { name: "Gallery", href: "/#gallery" },
     { name: "Amenities", href: "/#amenities" },
+    { name: "Land Intelligence", href: "/#land-intelligence" },
     { name: "Location & Connectivity", href: "/#location" },
     { name: "Projects & Architecture", href: "/projects" },
     { name: "About ROVERA", href: "/#about-rovera" },
