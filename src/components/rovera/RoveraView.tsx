@@ -62,7 +62,6 @@ function AnimatedCounter({
 
   useEffect(() => {
     if (!active) return;
-    setValue(0);
     const duration = 1800; // ms matching lagos.co.in
     const steps = 60;
     const increment = target / steps;
@@ -205,7 +204,7 @@ export default function RoveraView() {
   useEffect(() => {
     try {
       if (localStorage.getItem("rovera_master_plan_unlocked") === "true") {
-        setMasterPlanUnlocked(true);
+        queueMicrotask(() => setMasterPlanUnlocked(true));
       }
     } catch {
       // Ignore storage errors
@@ -781,19 +780,19 @@ export default function RoveraView() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-3"
+            className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-wrap items-center justify-center gap-x-8 gap-y-3"
           >
-            <div className="bg-white border border-zinc-200/80 rounded-full py-3 px-5 sm:py-3.5 sm:px-6 flex items-center gap-2 shadow-xs">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700">
               <MapPin className="w-4 h-4 text-[#d09800] shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-zinc-800">Devanahalli-Doddaballapura Road</span>
+              <span>Devanahalli-Doddaballapura Road</span>
             </div>
-            <div className="bg-white border border-zinc-200/80 rounded-full py-3 px-5 sm:py-3.5 sm:px-6 flex items-center gap-2 shadow-xs">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700">
               <Layers className="w-4 h-4 text-[#d09800] shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-zinc-800">1,500 – 4,800 sq.ft Plots</span>
+              <span>1,500 – 4,800 sq.ft Plots</span>
             </div>
-            <div className="bg-white border border-zinc-200/80 rounded-full py-3 px-5 sm:py-3.5 sm:px-6 flex items-center gap-2 shadow-xs">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-700">
               <CheckCircle2 className="w-4 h-4 text-[#d09800] shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-zinc-800">RERA Approved &amp; Clear Title</span>
+              <span>RERA Approved &amp; Clear Title</span>
             </div>
           </motion.div>
         </div>
@@ -834,7 +833,7 @@ export default function RoveraView() {
                   Cantilevered Flamed Basalt &amp; Ribbed Concrete Portal
                 </p>
               </div>
-              <span className="self-start sm:self-auto bg-black/60 backdrop-blur-md border border-white/20 text-white px-2.5 py-1 sm:px-4 sm:py-2 text-[10px] sm:text-xs uppercase tracking-wider font-mono font-medium rounded-full shrink-0 shadow">
+              <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-zinc-300 shrink-0">
                 24/7 RFID &amp; Biometric Protocol
               </span>
             </div>
@@ -842,15 +841,18 @@ export default function RoveraView() {
 
           {/* Mobile & Tablet Compact Grid (< lg) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:hidden">
-            {entranceHighlights.map((item) => {
+            {entranceHighlights.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className="bg-white border border-zinc-200/90 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-xs hover:border-[#d09800]/50 transition-colors min-h-[120px] sm:min-h-[145px]"
+                  className="bg-white border border-zinc-200 rounded-xl p-5 flex flex-col items-center justify-center text-center hover:border-zinc-400 transition-colors min-h-[116px]"
                 >
-                  <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-3 text-[#d09800] shadow-2xs shrink-0">
-                    <Icon className="w-5 h-5 stroke-[1.8]" />
+                  <div className="flex items-center gap-2 mb-2.5 text-[#d09800]">
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400">
+                      0{idx + 1}
+                    </span>
+                    <Icon className="w-4 h-4 stroke-[1.75]" />
                   </div>
                   <span className="font-sans text-xs sm:text-sm font-semibold text-zinc-900 tracking-tight leading-snug">
                     {item.label}
@@ -862,9 +864,10 @@ export default function RoveraView() {
 
           {/* Desktop Detailed 3-Column Grid (>= lg) */}
           <div className="hidden lg:grid lg:grid-cols-3 gap-6">
-            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3 shadow-2xs">
-              <div className="w-10 h-10 rounded-full bg-amber-500/10 text-[#d09800] flex items-center justify-center mb-2">
-                <Maximize2 className="w-5 h-5" />
+            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">01</span>
+                <Maximize2 className="w-4 h-4 text-[#d09800]" />
               </div>
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 8-Meter Monumental Height
@@ -874,9 +877,10 @@ export default function RoveraView() {
               </p>
             </div>
 
-            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3 shadow-2xs">
-              <div className="w-10 h-10 rounded-full bg-amber-500/10 text-[#d09800] flex items-center justify-center mb-2">
-                <ShieldCheck className="w-5 h-5" />
+            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">02</span>
+                <ShieldCheck className="w-4 h-4 text-[#d09800]" />
               </div>
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 Dual-Lane Access Control
@@ -886,9 +890,10 @@ export default function RoveraView() {
               </p>
             </div>
 
-            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3 shadow-2xs">
-              <div className="w-10 h-10 rounded-full bg-amber-500/10 text-[#d09800] flex items-center justify-center mb-2">
-                <Sparkles className="w-5 h-5" />
+            <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
+              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">03</span>
+                <Sparkles className="w-4 h-4 text-[#d09800]" />
               </div>
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 Architectural Twilight Uplighting
@@ -1297,12 +1302,6 @@ export default function RoveraView() {
               <source src="/videos/rovera/walkthrough.mp4" type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
-            <div className="absolute top-3 right-3 sm:top-5 sm:right-5">
-              <span className="bg-black/60 backdrop-blur-md border border-white/20 text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] uppercase tracking-wider font-medium">
-                4K Master Video Tour
-              </span>
-            </div>
-            {/* Desktop Overlay Action Bar */}
             <div className="hidden sm:flex absolute bottom-4 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-6 items-center justify-between gap-3 text-white">
               <span className="font-mono uppercase tracking-wide text-xs text-white/90">
                 Drone Aerial &amp; Architectural Video Tour

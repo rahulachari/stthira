@@ -162,15 +162,13 @@ export default function RoveraLandIntelligence({ onOpenReport }: RoveraLandIntel
 
               <div className="divide-y divide-zinc-800/80 mt-1">
                 {GROWTH_DRIVERS.map((driver) => (
-                  <div key={driver.title} className="py-3.5 flex items-center justify-between gap-4">
+                  <div key={driver.title} className="py-3.5 flex items-baseline justify-between gap-4">
                     <h3 className="font-sans text-xs sm:text-sm font-medium text-white leading-snug">
                       {driver.title}
                     </h3>
                     <span
-                      className={`shrink-0 px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-widest font-semibold ${
-                        driver.impact === "high"
-                          ? "bg-white text-black"
-                          : "bg-zinc-900 text-zinc-300 border border-zinc-700"
+                      className={`shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] font-semibold ${
+                        driver.impact === "high" ? "text-[#d09800]" : "text-zinc-500"
                       }`}
                     >
                       {driver.impact}
