@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Phone, MessageSquare, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, MessageSquare } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
@@ -28,11 +28,8 @@ export default function Header() {
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("up");
   const [onDark, setOnDark] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const lastScrollYRef = useRef(0);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const pathname = usePathname();
   const router = useRouter();
   const isLegalOrSub = pathname?.startsWith("/legal") || pathname?.startsWith("/admin");
@@ -91,7 +88,7 @@ export default function Header() {
   }, [isLegalOrSub]);
 
   useEffect(() => {
-    if (mobileMenuOpen || searchOpen) {
+    if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -99,20 +96,12 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen, searchOpen]);
-
-  useEffect(() => {
-    if (searchOpen) {
-      const t = setTimeout(() => searchInputRef.current?.focus(), 180);
-      return () => clearTimeout(t);
-    }
-  }, [searchOpen]);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileMenuOpen(false);
-        setSearchOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -126,7 +115,6 @@ export default function Header() {
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
-    setSearchOpen(false);
 
     if (href.startsWith("/#") && pathname === "/") {
       const hash = href.slice(1);
@@ -150,14 +138,8 @@ export default function Header() {
     router.push(href);
   };
 
-  const filteredLinks = searchQuery.trim()
-    ? DRAWER_LINKS.filter((item) =>
-        item.name.toLowerCase().includes(searchQuery.trim().toLowerCase())
-      )
-    : DRAWER_LINKS;
-
   // Desktop/Tablet visual tone matching Eventive scroll header + ROVERA theme
-  const isOverlayOpen = mobileMenuOpen || searchOpen;
+  const isOverlayOpen = mobileMenuOpen;
   const desktopHeaderTone = isOverlayOpen
     ? "bg-transparent text-white"
     : !scrolled
@@ -191,10 +173,7 @@ export default function Header() {
           <div className="justify-self-start flex items-center">
             <button
               type="button"
-              onClick={() => {
-                setSearchOpen(false);
-                setMobileMenuOpen((v) => !v);
-              }}
+              onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
               className={`group flex items-center gap-3 py-2 px-1 cursor-pointer transition-colors ${
@@ -213,10 +192,7 @@ export default function Header() {
           {/* Center: ROVERA Brand Logo Centered in Middle */}
           <Link
             href="/"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setSearchOpen(false);
-            }}
+            onClick={() => setMobileMenuOpen(false)}
             className="justify-self-center flex items-center transition-opacity hover:opacity-85"
           >
             <div
@@ -235,32 +211,13 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Right: Eventive Search Icon + Enquiry CTA + STTHIRA Logo */}
-          <div className="justify-self-end flex items-center gap-2.5 lg:gap-4 shrink-0">
-            {/* Search Button */}
+          {/* Right: Enquiry CTA + STTHIRA Logo */}
+          <div className="justify-self-end flex items-center gap-3 lg:gap-4 shrink-0">
+            {/* Enquiry Expanding Circle Pill */}
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                setSearchOpen((v) => !v);
-              }}
-              aria-label={searchOpen ? "Close quick search" : "Search sections"}
-              aria-expanded={searchOpen}
-              className={`ev-search-btn w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer shrink-0 ${
-                searchOpen ? "is-active bg-[#d09800] text-black border-[#d09800]" : showLightInkOnDesktop
-                ? "border-white/25 bg-black/30 hover:bg-white/15 text-white"
-                : "border-zinc-300 bg-white/80 hover:bg-zinc-100 text-zinc-950"
-              }`}
-            >
-              {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
-            </button>
-
-            {/* Enquiry Expanding Circle Pill Near Search Bar */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setSearchOpen(false);
                 setEnquiryModalOpen(true);
               }}
               className="rovera-enquiry-btn font-mono text-[10px] lg:text-xs uppercase tracking-wider shrink-0"
@@ -331,10 +288,7 @@ export default function Header() {
           {/* Mobile Left: ROVERA Logo */}
           <Link
             href="/"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setSearchOpen(false);
-            }}
+            onClick={() => setMobileMenuOpen(false)}
             className="flex items-center shrink-0"
           >
             <div
@@ -357,10 +311,7 @@ export default function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => {
-                setSearchOpen(false);
-                setMobileMenuOpen((v) => !v);
-              }}
+              onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
@@ -497,63 +448,6 @@ export default function Header() {
             <div className="flex items-center justify-between sm:justify-end gap-4 text-xs text-zinc-400">
               <span>© 2026 ROVERA SANCTUARY</span>
               <LanguageSwitcher dropUp={true} theme="dark" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* EVENTIVE RADIAL QUICK SEARCH OVERLAY (Desktop & Tablet) */}
-      <div
-        className={`fixed inset-0 z-50 hidden md:block ${
-          searchOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-        aria-hidden={!searchOpen}
-      >
-        <div
-          className={`ev-radial-circle bg-[#09090b]/95 top-9 right-64 ${
-            searchOpen ? "is-open" : ""
-          }`}
-        />
-        <div
-          className={`ev-menu-scale relative z-10 h-full w-full flex flex-col justify-center px-8 lg:px-16 text-white ${
-            searchOpen ? "is-open" : ""
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Quick Search"
-        >
-          <div className="max-w-2xl w-full mx-auto">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#d09800] mb-3">
-              Quick Find • ROVERA Sanctuary
-            </p>
-            <div className="relative border-b border-white/25 pb-3">
-              <Search className="w-5 h-5 text-zinc-400 absolute left-0 top-1.5" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search sections (Master Plan, Pricing, Amenities, Location...)"
-                className="w-full pl-9 pr-4 bg-transparent text-xl sm:text-2xl text-white placeholder-zinc-500 focus:outline-none font-light"
-              />
-            </div>
-            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[50vh] overflow-y-auto pr-1">
-              {filteredLinks.map((item) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  onClick={() => handleNavClick(item.href)}
-                  className="text-left px-4 py-3 rounded-xl border border-white/10 bg-white/5 hover:border-[#d09800] hover:bg-white/10 text-sm text-zinc-200 hover:text-white transition-colors cursor-pointer flex items-center justify-between gap-2"
-                >
-                  <span className="truncate">{item.name}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#d09800] shrink-0" />
-                </button>
-              ))}
-              {filteredLinks.length === 0 && (
-                <p className="col-span-full text-sm text-zinc-400 py-4">
-                  No matching sections found. Try &ldquo;Master Plan&rdquo;, &ldquo;Pricing&rdquo;, or &ldquo;Amenities&rdquo;.
-                </p>
-              )}
             </div>
           </div>
         </div>

@@ -324,15 +324,6 @@
   transition: bottom 0.2s ease-out, transform 0.22s ease-out 0.18s;
 }
 
-/* Eventive Search Icon Rotation */
-.ev-search-btn {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease;
-}
-
-.ev-search-btn.is-active {
-  transform: rotate(-180deg);
-}
-
 /* Eventive Radial Circle Expansion Backdrop & Scaled Inner Menu */
 .ev-radial-circle {
   position: fixed;
