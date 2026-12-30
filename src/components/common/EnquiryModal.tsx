@@ -60,6 +60,7 @@ export default function EnquiryModal({
     e.preventDefault();
     const cleanPhone = contactNo.replace(/\D/g, "");
     const cleanName = name.trim();
+    const cleanEmail = email.trim();
     if (!cleanName) {
       setErrorMsg("Please enter your full name.");
       setStatus("error");
@@ -67,6 +68,11 @@ export default function EnquiryModal({
     }
     if (!cleanPhone || cleanPhone.length !== 10) {
       setErrorMsg("Contact number must be 10 digits.");
+      setStatus("error");
+      return;
+    }
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setErrorMsg("Please enter a valid email address.");
       setStatus("error");
       return;
     }
@@ -100,7 +106,7 @@ export default function EnquiryModal({
         body: JSON.stringify({
           fullName: cleanName,
           phone: cleanPhone,
-          email: email.trim() || undefined,
+          email: cleanEmail,
           interestedDevelopment: activeProject,
           privacyConsent: consent,
         }),
@@ -116,7 +122,7 @@ export default function EnquiryModal({
           // Ignore storage errors in private browsing
         }
         onSuccess?.();
-        const msg = `Hello ROVERA, I would like to enquire about ${activeProject}.\nName: ${cleanName}\nPhone: ${cleanPhone}${email.trim() ? `\nEmail: ${email.trim()}` : ""}`;
+        const msg = `Hello ROVERA, I would like to enquire about ${activeProject}.\nName: ${cleanName}\nPhone: ${cleanPhone}\nEmail: ${cleanEmail}`;
         const waLink = `https://wa.me/917013485016?text=${encodeURIComponent(msg)}`;
         setWhatsappUrl(waLink);
         if (waWindow && !waWindow.closed) {
@@ -183,6 +189,12 @@ export default function EnquiryModal({
                   Continue to WhatsApp &rarr;
                 </a>
               )}
+              <a
+                href="tel:+917013485016"
+                className="w-full bg-zinc-950 text-white py-2.5 px-4 text-xs uppercase tracking-widest font-semibold hover:bg-zinc-800 transition-colors rounded block text-center"
+              >
+                Call Advisory Desk
+              </a>
               <button
                 type="button"
                 onClick={handleClose}
@@ -265,16 +277,17 @@ export default function EnquiryModal({
                 )}
               </div>
 
-              {/* Field 3: Email */}
+              {/* Field 3: Email * */}
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-neutral-400">
                   <Mail className="w-4 h-4" />
                 </span>
                 <input
                   type="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
+                  placeholder="Email *"
                   className="w-full pl-10 pr-3 py-3 bg-white border border-neutral-300 rounded text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-colors"
                 />
               </div>

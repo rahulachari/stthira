@@ -44,31 +44,33 @@ export default function Header() {
 
   useEffect(() => {
     let ticking = false;
+    const darkSections = Array.from(
+      document.querySelectorAll("section.bg-black, section.bg-zinc-950, [data-theme='dark']")
+    );
 
     const updateHeaderState = () => {
       const y = window.scrollY || window.pageYOffset || 0;
       const isScrolledNow = y > 60 || Boolean(isLegalOrSub);
-      setScrolled(isScrolledNow);
+      setScrolled((prev) => (prev === isScrolledNow ? prev : isScrolledNow));
 
       const lastY = lastScrollYRef.current;
-      if (y <= 110) {
-        setScrollDirection("up");
-      } else if (y - lastY > 6) {
-        setScrollDirection("down");
-      } else if (lastY - y > 4) {
-        setScrollDirection("up");
+      if (y <= 120) {
+        setScrollDirection((prev) => (prev === "up" ? prev : "up"));
+      } else if (y - lastY > 14) {
+        setScrollDirection((prev) => (prev === "down" ? prev : "down"));
+      } else if (lastY - y > 14) {
+        setScrollDirection((prev) => (prev === "up" ? prev : "up"));
       }
-      lastScrollYRef.current = y;
+      if (y <= 120 || Math.abs(y - lastY) > 14) {
+        lastScrollYRef.current = y;
+      }
 
       if (isLegalOrSub || y <= 60) {
-        setOnDark(true);
+        setOnDark((prev) => (prev === true ? prev : true));
         return;
       }
 
       const triggerY = 40;
-      const darkSections = document.querySelectorAll(
-        "section.bg-black, section.bg-zinc-950, [data-theme='dark'], section#about"
-      );
       let overDark = false;
       for (let i = 0; i < darkSections.length; i++) {
         const rect = darkSections[i].getBoundingClientRect();
@@ -77,7 +79,7 @@ export default function Header() {
           break;
         }
       }
-      setOnDark(overDark);
+      setOnDark((prev) => (prev === overDark ? prev : overDark));
     };
 
     const onScroll = () => {
@@ -146,21 +148,21 @@ export default function Header() {
     router.push(href);
   };
 
-  // Desktop/Tablet visual tone matching Eventive scroll header + ROVERA theme
+  // Desktop/Tablet visual tone matching Eventive scroll header + ROVERA theme (no heavy backdrop blur over video)
   const isOverlayOpen = mobileMenuOpen;
   const desktopHeaderTone = isOverlayOpen
     ? "bg-transparent text-white"
     : !scrolled
     ? "bg-transparent text-white"
     : onDark
-    ? "bg-black/60 backdrop-blur-xl border-b border-white/10 text-white"
-    : "bg-white/90 backdrop-blur-xl border-b border-zinc-200/80 shadow-[0_1px_0_0_rgba(0,0,0,0.06)] text-zinc-950";
+    ? "bg-[#09090b]/94 border-b border-white/10 text-white"
+    : "bg-white/95 border-b border-zinc-200/80 shadow-[0_1px_0_0_rgba(0,0,0,0.06)] text-zinc-950";
 
   // Mobile visual tone matching lagos.co.in (transparent at top hero -> crisp white sticky bar on scroll)
   const mobileHeaderTone = isOverlayOpen
     ? "bg-transparent text-white"
     : scrolled
-    ? "bg-white/95 backdrop-blur-md shadow-[0_1px_0_0_rgba(0,0,0,0.08)] text-zinc-950"
+    ? "bg-white/95 shadow-[0_1px_0_0_rgba(0,0,0,0.08)] text-zinc-950"
     : "bg-transparent text-white";
 
   const showLightInkOnDesktop = isOverlayOpen || !scrolled || onDark;
@@ -293,7 +295,7 @@ export default function Header() {
 
         {/* MOBILE TOP HEADER (< 768px): Lagos.co.in Layout (ROVERA Left, Hamburger + STTHIRA Right) */}
         <div
-          className={`flex md:hidden items-center justify-between h-16 px-4 transition-all duration-500 ${mobileHeaderTone}`}
+          className={`flex md:hidden items-center justify-between h-16 px-4 transition-colors duration-300 ${mobileHeaderTone}`}
         >
           {/* Mobile Left: ROVERA Logo */}
           <Link
@@ -461,14 +463,15 @@ export default function Header() {
       </div>
 
       {/* MOBILE BOTTOM STICKY ACTION BAR (< 768px): Lagos.co.in Style Matched to ROVERA Theme */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 border-t border-zinc-200 bg-white/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
-        <a
-          href="tel:+917013485016"
-          className="flex flex-col items-center justify-center py-2.5 text-[10px] font-medium uppercase tracking-widest text-zinc-900 hover:text-[#d09800] transition-colors"
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 border-t border-zinc-200 bg-white/96 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <button
+          type="button"
+          onClick={() => openModalWithContext("ROVERA — Request Call Back")}
+          className="flex flex-col items-center justify-center py-2.5 text-[10px] font-medium uppercase tracking-widest text-zinc-900 hover:text-[#d09800] transition-colors cursor-pointer"
         >
           <Phone className="w-4 h-4 mb-1" />
           <span>Call Us</span>
-        </a>
+        </button>
         <button
           type="button"
           onClick={() => openModalWithContext("ROVERA — Connect via WhatsApp")}

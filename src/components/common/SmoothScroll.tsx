@@ -71,6 +71,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     // Only call ScrollTrigger.refresh when viewport width changes or initial load settles,
     // preventing sudden scroll-jumps when accordions or dynamic sections resize vertically.
     let lastWidth = window.innerWidth;
+    let lastHeight = document.body.scrollHeight;
     let resizeRaf: number | null = null;
     let triggerTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -78,7 +79,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       if (resizeRaf === null) {
         resizeRaf = requestAnimationFrame(() => {
           resizeRaf = null;
-          lenis.resize();
+          const nextHeight = document.body.scrollHeight;
+          if (Math.abs(nextHeight - lastHeight) > 4) {
+            lastHeight = nextHeight;
+            lenis.resize();
+          }
         });
       }
     };

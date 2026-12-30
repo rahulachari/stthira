@@ -51,11 +51,13 @@ function AnimatedCounter({
   target,
   decimals = 0,
   suffix = "",
+  padZero = 0,
   active = false,
 }: {
   target: number;
   decimals?: number;
   suffix?: string;
+  padZero?: number;
   active: boolean;
 }) {
   const [value, setValue] = useState(0);
@@ -79,7 +81,9 @@ function AnimatedCounter({
     return () => clearInterval(timer);
   }, [active, target, decimals]);
 
-  const formatted = decimals > 0 ? value.toFixed(decimals) : formatIndianNumber(value);
+  const rawFormatted = decimals > 0 ? value.toFixed(decimals) : formatIndianNumber(value);
+  const formatted =
+    padZero > 0 && decimals === 0 ? String(Math.round(value)).padStart(padZero, "0") : rawFormatted;
   return (
     <>
       {formatted}
@@ -220,24 +224,31 @@ export default function RoveraView() {
   const [formLoading, setFormLoading] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Snapshot number counter active state on scroll into view
+  // Snapshot & About number counter active state on scroll into view
   const snapshotRef = useRef<HTMLDivElement>(null);
   const [snapshotActive, setSnapshotActive] = useState(false);
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const [aboutActive, setAboutActive] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSnapshotActive(true);
-          observer.disconnect();
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target === snapshotRef.current) {
+            setSnapshotActive(true);
+            observer.unobserve(entry.target);
+          } else if (entry.target === aboutRef.current) {
+            setAboutActive(true);
+            observer.unobserve(entry.target);
+          }
+        });
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
-    if (snapshotRef.current) {
-      observer.observe(snapshotRef.current);
-    }
+    if (snapshotRef.current) observer.observe(snapshotRef.current);
+    if (aboutRef.current) observer.observe(aboutRef.current);
 
     return () => observer.disconnect();
   }, []);
@@ -307,23 +318,11 @@ export default function RoveraView() {
     };
   }, [pageLoading]);
 
-  // Eagerly reveal sections already above/near viewport as well as on scroll
+  // Single lightweight IntersectionObserver for .reveal-on-scroll (no scroll-event layout polling)
   useEffect(() => {
     if (pageLoading || typeof window === "undefined") return;
 
     const elements = Array.from(document.querySelectorAll(".reveal-on-scroll"));
-
-    const revealVisibleOrPassed = () => {
-      const limit = window.innerHeight + 160;
-      elements.forEach((el) => {
-        if (!el.classList.contains("is-revealed")) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= limit) {
-            el.classList.add("is-revealed");
-          }
-        }
-      });
-    };
 
     const observer =
       "IntersectionObserver" in window
@@ -336,23 +335,23 @@ export default function RoveraView() {
                 }
               });
             },
-            { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
+            { threshold: 0.01, rootMargin: "120px 0px" }
           )
         : null;
 
     const raf = requestAnimationFrame(() => {
-      revealVisibleOrPassed();
+      const limit = window.innerHeight + 160;
       elements.forEach((el) => {
-        if (!el.classList.contains("is-revealed")) {
+        if (el.getBoundingClientRect().top <= limit) {
+          el.classList.add("is-revealed");
+        } else {
           observer?.observe(el);
         }
       });
     });
 
-    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", revealVisibleOrPassed);
       observer?.disconnect();
     };
   }, [pageLoading]);
@@ -871,19 +870,14 @@ export default function RoveraView() {
 
           {/* Mobile & Tablet Compact Grid (< lg) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:hidden">
-            {entranceHighlights.map((item, idx) => {
+            {entranceHighlights.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
                   className="bg-white border border-zinc-200 rounded-xl p-5 flex flex-col items-center justify-center text-center hover:border-zinc-400 transition-colors min-h-[116px]"
                 >
-                  <div className="flex items-center gap-2 mb-2.5 text-[#d09800]">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-400">
-                      0{idx + 1}
-                    </span>
-                    <Icon className="w-4 h-4 stroke-[1.75]" />
-                  </div>
+                  <Icon className="w-5 h-5 text-[#d09800] stroke-[1.75] mb-2.5" />
                   <span className="font-sans text-xs sm:text-sm font-semibold text-zinc-900 tracking-tight leading-snug">
                     {item.label}
                   </span>
@@ -895,10 +889,7 @@ export default function RoveraView() {
           {/* Desktop Detailed 3-Column Grid (>= lg) */}
           <div className="hidden lg:grid lg:grid-cols-3 gap-6">
             <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">01</span>
-                <Maximize2 className="w-4 h-4 text-[#d09800]" />
-              </div>
+              <Maximize2 className="w-5 h-5 text-[#d09800]" />
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 8-Meter Monumental Height
               </h3>
@@ -908,10 +899,7 @@ export default function RoveraView() {
             </div>
 
             <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">02</span>
-                <ShieldCheck className="w-4 h-4 text-[#d09800]" />
-              </div>
+              <ShieldCheck className="w-5 h-5 text-[#d09800]" />
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 Dual-Lane Access Control
               </h3>
@@ -921,10 +909,7 @@ export default function RoveraView() {
             </div>
 
             <div className="p-7 bg-white border border-zinc-200 rounded-xl space-y-3">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">03</span>
-                <Sparkles className="w-4 h-4 text-[#d09800]" />
-              </div>
+              <Sparkles className="w-5 h-5 text-[#d09800]" />
               <h3 className="font-componentry text-xl font-medium tracking-[-0.03em] text-zinc-950">
                 Architectural Twilight Uplighting
               </h3>
@@ -1248,12 +1233,12 @@ export default function RoveraView() {
                       e.stopPropagation();
                       openEnquiry("Unlock Master Plan");
                     }}
-                    className="group inline-flex items-center gap-2.5 bg-zinc-950 hover:bg-[#d09800] text-white hover:text-black px-6 sm:px-10 py-3.5 sm:py-4 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] shadow-2xl border border-white/15 transition-colors duration-300 cursor-pointer"
+                    className="group inline-flex items-center gap-2.5 bg-zinc-950 hover:bg-[#d09800] text-white hover:text-black px-7 sm:px-10 h-12 rounded-full font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] shadow-2xl border border-white/15 transition-colors duration-300 cursor-pointer active:scale-95"
                   >
                     <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#d09800] group-hover:text-black transition-colors" />
                     <span>KNOW MORE</span>
                   </button>
-                  <p className="mt-3 px-3.5 py-1 bg-black/65 text-white/95 text-[11px] sm:text-xs font-mono tracking-wide backdrop-blur-sm">
+                  <p className="mt-3 px-4 py-1.5 rounded-full bg-black/65 text-white/95 text-[11px] sm:text-xs font-mono tracking-wide backdrop-blur-sm">
                     Submit your details to unlock the Master Plan
                   </p>
                 </div>
@@ -1571,12 +1556,12 @@ export default function RoveraView() {
           </motion.div>
 
           {/* 4 Grounded First-Project Business Metric Cards (2x2 on mobile, 4x1 on desktop) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-10 sm:mt-14">
+          <div ref={aboutRef} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-10 sm:mt-14">
             {[
-              { value: "01", label: "Flagship Plotted Community • Built With Zero Shortcuts" },
-              { value: "100%", label: "Clear Freehold Title & Statutory RERA Compliance" },
-              { value: "24", label: "Capped Villa Plots Preserving Low-Density Value" },
-              { value: "40%+", label: "Dedicated Open Green Canopy & Wide Boulevards" },
+              { target: 1, padZero: 2, suffix: "", label: "Flagship Plotted Community • Built With Zero Shortcuts" },
+              { target: 100, padZero: 0, suffix: "%", label: "Clear Freehold Title & Statutory RERA Compliance" },
+              { target: 24, padZero: 0, suffix: "", label: "Capped Villa Plots Preserving Low-Density Value" },
+              { target: 40, padZero: 0, suffix: "%+", label: "Dedicated Open Green Canopy & Wide Boulevards" },
             ].map((stat, idx) => (
               <motion.div
                 key={stat.label}
@@ -1586,8 +1571,13 @@ export default function RoveraView() {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-2xl bg-white border border-zinc-200/90 p-5 sm:p-7 flex flex-col justify-between min-h-[125px] sm:min-h-[155px] shadow-2xs"
               >
-                <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#d09800]">
-                  {stat.value}
+                <span className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#d09800] tabular-nums">
+                  <AnimatedCounter
+                    target={stat.target}
+                    padZero={stat.padZero}
+                    suffix={stat.suffix}
+                    active={aboutActive}
+                  />
                 </span>
                 <p className="text-xs sm:text-sm text-zinc-600 font-normal leading-snug mt-3">
                   {stat.label}

@@ -232,8 +232,9 @@
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 14px, 0);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
 }
 
 .reveal-on-scroll.is-revealed {
@@ -248,48 +249,42 @@
   left: 0;
   width: 100%;
   z-index: 60;
-  transition:
-    transform 0.34s cubic-bezier(0.28, 0.11, 0.32, 1),
-    background-color 0.32s ease,
-    border-color 0.32s ease,
-    backdrop-filter 0.32s ease,
-    box-shadow 0.32s ease;
-  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.28, 0.11, 0.32, 1);
 }
 
 @media (min-width: 768px) {
   .rovera-header.ev-scroll-down {
-    transform: translateY(-110%);
+    transform: translate3d(0, -110%, 0);
   }
 
   .rovera-header.ev-scroll-up {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Pure GPU-Composited 3-Line Morphing Hamburger (Eventive Style) */
+/* Crisp GPU-Composited 3-Line Morphing Hamburger (Consistent Across Mobile/Tablet/Desktop) */
 .ev-menu {
   position: relative;
-  width: 24px;
+  width: 22px;
   height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  cursor: pointer;
+  display: block;
+  flex-shrink: 0;
 }
 
 .ev-bar {
   position: absolute;
   left: 0;
-  width: 24px;
-  height: 2.25px;
+  top: 50%;
+  margin-top: -1px;
+  width: 22px;
+  height: 2px;
   border-radius: 9999px;
   background-color: currentColor;
   transform-origin: center;
-  will-change: transform, opacity;
   transition:
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease;
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ev-bar-1 {
@@ -297,8 +292,8 @@
 }
 
 .ev-bar-2 {
-  transform-origin: left center;
-  transform: translate3d(0, 0, 0) scaleX(0.72);
+  width: 15px;
+  transform: translate3d(0, 0, 0);
 }
 
 .ev-bar-3 {
@@ -311,51 +306,42 @@
 
 .ev-menu.js-toggled .ev-bar-2 {
   opacity: 0;
-  transform: translate3d(0, 0, 0) scaleX(0);
+  transform: translate3d(-6px, 0, 0);
 }
 
 .ev-menu.js-toggled .ev-bar-3 {
   transform: translate3d(0, 0, 0) rotate(-45deg);
 }
 
-/* Smooth GPU Clip-Path Radial Fullscreen Menu (Mobile & Desktop Ratios) */
+/* Smooth Glitch-Free Fullscreen Menu Curtain (No scroll-time compositor layer) */
 .ev-menu-overlay {
-  clip-path: circle(0px at calc(100% - 122px) 32px);
-  -webkit-clip-path: circle(0px at calc(100% - 122px) 32px);
-  will-change: clip-path;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transition:
-    clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    -webkit-clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.34s;
 }
 
 .ev-menu-overlay.is-open {
-  clip-path: circle(165vmax at calc(100% - 122px) 32px);
-  -webkit-clip-path: circle(165vmax at calc(100% - 122px) 32px);
-}
-
-@media (min-width: 768px) {
-  .ev-menu-overlay {
-    clip-path: circle(0px at 42px 40px);
-    -webkit-clip-path: circle(0px at 42px 40px);
-  }
-
-  .ev-menu-overlay.is-open {
-    clip-path: circle(165vmax at 42px 40px);
-    -webkit-clip-path: circle(165vmax at 42px 40px);
-  }
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
 .ev-menu-scale {
-  transform: scale(0.96);
+  transform: translate3d(0, -10px, 0) scale(0.98);
   opacity: 0;
-  will-change: transform, opacity;
   transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
-    opacity 0.32s ease 0.08s;
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
 }
 
 .ev-menu-overlay.is-open .ev-menu-scale {
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;
 }
 
