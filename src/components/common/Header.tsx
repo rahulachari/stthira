@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Phone, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Phone, MessageSquare } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
@@ -223,20 +223,20 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Right: Enquiry CTA + STTHIRA Logo */}
+          {/* Right: Plain Enquiry Button + STTHIRA Logo */}
           <div className="justify-self-end flex items-center gap-3 lg:gap-4 shrink-0">
-            {/* Enquiry Expanding Circle Pill */}
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 openModalWithContext("ROVERA (Devanahalli–Doddaballapura Road)");
               }}
-              className="rovera-enquiry-btn font-mono text-[10px] lg:text-xs uppercase tracking-wider shrink-0"
+              className={`rovera-enquiry-btn font-mono text-[10px] lg:text-xs uppercase tracking-wider shrink-0 ${
+                showLightInkOnDesktop
+                  ? "text-white border-white/35"
+                  : "text-zinc-950 border-zinc-950/25"
+              }`}
             >
-              <span className="rovera-enquiry-icon">
-                <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
-              </span>
               <span>Enquiry</span>
             </button>
 
