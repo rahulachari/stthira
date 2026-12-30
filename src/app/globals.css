@@ -241,40 +241,132 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* Transparent Edge-to-Edge Navigation Bar (Left Brand, Right Controls) */
+/* Header Navigation Shell: Eventive Desktop/Tablet + Lagos Mobile */
 .rovera-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 40;
-  pointer-events: none;
-  padding: 16px 28px 0 28px;
-  background: transparent;
-  transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 60;
+  transition:
+    transform 0.34s cubic-bezier(0.28, 0.11, 0.32, 1),
+    background-color 0.32s ease,
+    border-color 0.32s ease,
+    backdrop-filter 0.32s ease,
+    box-shadow 0.32s ease;
+  will-change: transform;
 }
 
-.rovera-header-inner {
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 60px;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+@media (min-width: 768px) {
+  .rovera-header.ev-scroll-down {
+    transform: translateY(-110%);
+  }
+
+  .rovera-header.ev-scroll-up {
+    transform: translateY(0);
+  }
+}
+
+/* Eventive Animated 3-Line Morphing Hamburger */
+.ev-menu {
   position: relative;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.ev-menu::before,
+.ev-menu::after,
+.ev-menu-mid {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 2.5px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.ev-menu::before {
+  width: 24px;
+  top: 0;
+  transition: top 0.2s ease-out 0.18s, transform 0.2s ease-out;
+}
+
+.ev-menu-mid {
+  width: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: width 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.ev-menu::after {
+  width: 24px;
+  bottom: 0;
+  transition: bottom 0.2s ease-out 0.18s, transform 0.2s ease-out;
+}
+
+.ev-menu.js-toggled::before {
+  top: calc(50% - 1.25px);
+  transform: rotate(-45deg);
+  transition: top 0.2s ease-out, transform 0.22s ease-out 0.18s;
+}
+
+.ev-menu.js-toggled .ev-menu-mid {
+  width: 24px;
+  top: calc(50% - 1.25px);
+  transform: rotate(-45deg);
+  transition: width 0.18s ease-out, transform 0.22s ease-out 0.18s;
+}
+
+.ev-menu.js-toggled::after {
+  bottom: calc(50% - 1.25px);
+  transform: rotate(45deg);
+  transition: bottom 0.2s ease-out, transform 0.22s ease-out 0.18s;
+}
+
+/* Eventive Search Icon Rotation */
+.ev-search-btn {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.ev-search-btn.is-active {
+  transform: rotate(-180deg);
+}
+
+/* Eventive Radial Circle Expansion Backdrop & Scaled Inner Menu */
+.ev-radial-circle {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.72s cubic-bezier(0.16, 1, 0.3, 1), height 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ev-radial-circle.is-open {
+  width: 260vmax;
+  height: 260vmax;
+}
+
+.ev-menu-scale {
+  transform: scale(0.88);
+  opacity: 0;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.ev-menu-scale.is-open {
+  transform: scale(1);
+  opacity: 1;
 }
 
 /* Signature Expanding Gold Circle Enquiry Pill Button */
 .rovera-enquiry-btn {
   background: #0a0a0c;
   padding: 5px 18px 5px 5px;
-  height: 44px;
+  height: 42px;
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
@@ -295,8 +387,8 @@
   position: absolute;
   top: 4px;
   left: 4px;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   background: #d09800;
   border-radius: 50%;
   z-index: -1;
@@ -313,8 +405,8 @@
 }
 
 .rovera-enquiry-icon {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #d09800;
   color: #000000;
@@ -329,20 +421,11 @@
   transform: translateX(2px) rotate(-45deg);
 }
 
-@media (max-width: 767px) {
-  .rovera-header {
-    padding: 10px 14px 0 14px;
-  }
-
-  .rovera-header-inner {
-    height: 52px;
-    gap: 8px;
-  }
-
+@media (min-width: 768px) and (max-width: 1023px) {
   .rovera-enquiry-btn {
     height: 36px;
-    padding: 3px 11px 3px 3px;
-    gap: 6px;
+    padding: 3px 12px 3px 3px;
+    gap: 7px;
   }
 
   .rovera-enquiry-btn::before,

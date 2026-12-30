@@ -41,7 +41,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-white text-neutral-900 border-t border-neutral-200 font-sans">
+    <footer className="bg-white text-neutral-900 border-t border-neutral-200 font-sans pb-16 md:pb-0">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-8 sm:pb-10">
         {/* Upper Footer Band — Clean Spacing & Brand Alignment */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start pb-12 sm:pb-16">
