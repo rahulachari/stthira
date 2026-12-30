@@ -267,88 +267,94 @@
   }
 }
 
-/* Eventive Animated 3-Line Morphing Hamburger */
+/* Pure GPU-Composited 3-Line Morphing Hamburger (Eventive Style) */
 .ev-menu {
   position: relative;
   width: 24px;
   height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
   cursor: pointer;
 }
 
-.ev-menu::before,
-.ev-menu::after,
-.ev-menu-mid {
-  content: '';
+.ev-bar {
   position: absolute;
   left: 0;
-  height: 2.5px;
+  width: 24px;
+  height: 2.25px;
   border-radius: 9999px;
   background-color: currentColor;
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
 }
 
-.ev-menu::before {
-  width: 24px;
-  top: 0;
-  transition: top 0.2s ease-out 0.18s, transform 0.2s ease-out;
+.ev-bar-1 {
+  transform: translate3d(0, -6px, 0);
 }
 
-.ev-menu-mid {
-  width: 17px;
-  top: 50%;
-  transform: translateY(-50%);
-  transition: width 0.2s ease-out, transform 0.2s ease-out;
+.ev-bar-2 {
+  transform-origin: left center;
+  transform: translate3d(0, 0, 0) scaleX(0.72);
 }
 
-.ev-menu::after {
-  width: 24px;
-  bottom: 0;
-  transition: bottom 0.2s ease-out 0.18s, transform 0.2s ease-out;
+.ev-bar-3 {
+  transform: translate3d(0, 6px, 0);
 }
 
-.ev-menu.js-toggled::before {
-  top: calc(50% - 1.25px);
-  transform: rotate(-45deg);
-  transition: top 0.2s ease-out, transform 0.22s ease-out 0.18s;
+.ev-menu.js-toggled .ev-bar-1 {
+  transform: translate3d(0, 0, 0) rotate(45deg);
 }
 
-.ev-menu.js-toggled .ev-menu-mid {
-  width: 24px;
-  top: calc(50% - 1.25px);
-  transform: rotate(-45deg);
-  transition: width 0.18s ease-out, transform 0.22s ease-out 0.18s;
+.ev-menu.js-toggled .ev-bar-2 {
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scaleX(0);
 }
 
-.ev-menu.js-toggled::after {
-  bottom: calc(50% - 1.25px);
-  transform: rotate(45deg);
-  transition: bottom 0.2s ease-out, transform 0.22s ease-out 0.18s;
+.ev-menu.js-toggled .ev-bar-3 {
+  transform: translate3d(0, 0, 0) rotate(-45deg);
 }
 
-/* Eventive Radial Circle Expansion Backdrop & Scaled Inner Menu */
-.ev-radial-circle {
-  position: fixed;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.72s cubic-bezier(0.16, 1, 0.3, 1), height 0.72s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+/* Smooth GPU Clip-Path Radial Fullscreen Menu (Mobile & Desktop Ratios) */
+.ev-menu-overlay {
+  clip-path: circle(0px at calc(100% - 122px) 32px);
+  -webkit-clip-path: circle(0px at calc(100% - 122px) 32px);
+  will-change: clip-path;
+  transition:
+    clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ev-radial-circle.is-open {
-  width: 260vmax;
-  height: 260vmax;
+.ev-menu-overlay.is-open {
+  clip-path: circle(165vmax at calc(100% - 122px) 32px);
+  -webkit-clip-path: circle(165vmax at calc(100% - 122px) 32px);
+}
+
+@media (min-width: 768px) {
+  .ev-menu-overlay {
+    clip-path: circle(0px at 42px 40px);
+    -webkit-clip-path: circle(0px at 42px 40px);
+  }
+
+  .ev-menu-overlay.is-open {
+    clip-path: circle(165vmax at 42px 40px);
+    -webkit-clip-path: circle(165vmax at 42px 40px);
+  }
 }
 
 .ev-menu-scale {
-  transform: scale(0.88);
+  transform: scale(0.96);
   opacity: 0;
+  will-change: transform, opacity;
   transition:
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.35s ease;
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    opacity 0.32s ease 0.08s;
 }
 
-.ev-menu-scale.is-open {
+.ev-menu-overlay.is-open .ev-menu-scale {
   transform: scale(1);
   opacity: 1;
 }

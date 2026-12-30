@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
           <div className="p-6 bg-white border border-neutral-200 text-xs sm:text-sm font-sans space-y-1">
             <p><strong>Sanctuary:</strong> {COMPANY_INFO.name}</p>
             <p><strong>Address:</strong> {COMPANY_INFO.address}</p>
-            <p><strong>Phone:</strong> {COMPANY_INFO.phone}</p>
+            <p><strong>Email:</strong> {COMPANY_INFO.email}</p>
           </div>
         </div>
       </section>

@@ -29,7 +29,15 @@ export default function Header() {
   const [onDark, setOnDark] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
+  const [enquiryProject, setEnquiryProject] = useState(
+    "ROVERA (Devanahalli–Doddaballapura Road)"
+  );
   const lastScrollYRef = useRef(0);
+
+  const openModalWithContext = (projectLabel?: string) => {
+    setEnquiryProject(projectLabel || "ROVERA (Devanahalli–Doddaballapura Road)");
+    setEnquiryModalOpen(true);
+  };
   const pathname = usePathname();
   const router = useRouter();
   const isLegalOrSub = pathname?.startsWith("/legal") || pathname?.startsWith("/admin");
@@ -180,8 +188,10 @@ export default function Header() {
                 showLightInkOnDesktop ? "text-white" : "text-zinc-950"
               }`}
             >
-              <span className={`ev-menu block ${mobileMenuOpen ? "js-toggled" : ""}`}>
-                <span className="ev-menu-mid" />
+              <span className={`ev-menu ${mobileMenuOpen ? "js-toggled" : ""}`} aria-hidden="true">
+                <span className="ev-bar ev-bar-1" />
+                <span className="ev-bar ev-bar-2" />
+                <span className="ev-bar ev-bar-3" />
               </span>
               <span className="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.2em] font-semibold">
                 {mobileMenuOpen ? "Close" : "Menu"}
@@ -218,7 +228,7 @@ export default function Header() {
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                setEnquiryModalOpen(true);
+                openModalWithContext("ROVERA (Devanahalli–Doddaballapura Road)");
               }}
               className="rovera-enquiry-btn font-mono text-[10px] lg:text-xs uppercase tracking-wider shrink-0"
             >
@@ -318,8 +328,10 @@ export default function Header() {
                 showLightInkOnMobile ? "text-white" : "text-zinc-950"
               }`}
             >
-              <span className={`ev-menu block ${mobileMenuOpen ? "js-toggled" : ""}`}>
-                <span className="ev-menu-mid" />
+              <span className={`ev-menu ${mobileMenuOpen ? "js-toggled" : ""}`} aria-hidden="true">
+                <span className="ev-bar ev-bar-1" />
+                <span className="ev-bar ev-bar-2" />
+                <span className="ev-bar ev-bar-3" />
               </span>
             </button>
 
@@ -378,23 +390,14 @@ export default function Header() {
 
       {/* EVENTIVE RADIAL EXPANDING FULLSCREEN MENU (Mobile & Desktop) */}
       <div
-        className={`fixed inset-0 z-50 ${
-          mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
+        className={`ev-menu-overlay fixed inset-0 z-50 bg-[#09090b] text-white ${
+          mobileMenuOpen ? "is-open pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden={!mobileMenuOpen}
       >
-        {/* Expanding Dark Radial Circle Origin (Top-Left on Desktop/Tablet, Top-Right on Mobile) */}
-        <div
-          className={`ev-radial-circle bg-[#09090b] top-8 right-16 md:left-10 md:right-auto ${
-            mobileMenuOpen ? "is-open" : ""
-          }`}
-        />
-
         {/* Scaled Inner Fullscreen Menu */}
         <div
-          className={`ev-menu-scale relative z-10 h-full w-full flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-24 pb-8 overflow-y-auto text-white ${
-            mobileMenuOpen ? "is-open" : ""
-          }`}
+          className="ev-menu-scale relative z-10 h-full w-full flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-20 pb-24 sm:pt-24 sm:pb-10 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Fullscreen Navigation Menu"
@@ -410,9 +413,9 @@ export default function Header() {
                   type="button"
                   onClick={() => handleNavClick(item.href)}
                   style={{
-                    transitionDelay: mobileMenuOpen ? `${Math.min(idx * 35 + 160, 560)}ms` : "0ms",
+                    transitionDelay: mobileMenuOpen ? `${Math.min(idx * 28 + 120, 440)}ms` : "0ms",
                   }}
-                  className={`group flex items-center justify-between py-3.5 sm:py-4 border-b border-white/10 text-left transition-all duration-400 cursor-pointer ${
+                  className={`group flex items-center justify-between py-3.5 sm:py-4 border-b border-white/10 text-left transition-all duration-350 cursor-pointer ${
                     mobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
                   }`}
                 >
@@ -431,19 +434,23 @@ export default function Header() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  setEnquiryModalOpen(true);
+                  openModalWithContext("ROVERA — Reserve Your Villa Plot");
                 }}
                 className="px-7 py-3 bg-[#d09800] text-black text-xs uppercase tracking-widest font-semibold hover:bg-white transition-colors rounded-full cursor-pointer"
               >
                 Reserve Your Villa Plot
               </button>
-              <a
-                href="tel:+917013485016"
-                className="px-5 py-3 border border-white/25 text-white hover:border-[#d09800] hover:text-[#d09800] text-xs uppercase tracking-widest font-medium rounded-full transition-colors inline-flex items-center gap-2"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openModalWithContext("ROVERA — Request Instant Callback");
+                }}
+                className="px-5 py-3 border border-white/25 text-white hover:border-[#d09800] hover:text-[#d09800] text-xs uppercase tracking-widest font-medium rounded-full transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>+91 70134 85016</span>
-              </a>
+                <span>Call Advisory</span>
+              </button>
             </div>
             <div className="flex items-center justify-between sm:justify-end gap-4 text-xs text-zinc-400">
               <span>© 2026 ROVERA SANCTUARY</span>
@@ -462,11 +469,10 @@ export default function Header() {
           <Phone className="w-4 h-4 mb-1" />
           <span>Call Us</span>
         </a>
-        <a
-          href="https://wa.me/917013485016?text=Hello%20ROVERA%2C%20I%20would%20like%20to%20know%20more%20about%20your%20luxury%20villa%20plots."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[10px] font-medium uppercase tracking-widest text-zinc-900 hover:text-[#d09800] border-x border-zinc-200 transition-colors"
+        <button
+          type="button"
+          onClick={() => openModalWithContext("ROVERA — Connect via WhatsApp")}
+          className="flex flex-col items-center justify-center py-2.5 text-[10px] font-medium uppercase tracking-widest text-zinc-900 hover:text-[#d09800] border-x border-zinc-200 transition-colors cursor-pointer"
         >
           <svg
             viewBox="0 0 24 24"
@@ -477,10 +483,10 @@ export default function Header() {
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
           </svg>
           <span>WhatsApp</span>
-        </a>
+        </button>
         <button
           type="button"
-          onClick={() => setEnquiryModalOpen(true)}
+          onClick={() => openModalWithContext("ROVERA (Devanahalli–Doddaballapura Road)")}
           className="flex flex-col items-center justify-center py-2.5 text-[10px] font-semibold uppercase tracking-widest bg-zinc-950 text-white hover:bg-[#d09800] hover:text-black transition-colors cursor-pointer"
         >
           <MessageSquare className="w-4 h-4 mb-1 text-[#d09800]" />
@@ -491,7 +497,7 @@ export default function Header() {
       <EnquiryModal
         isOpen={enquiryModalOpen}
         onClose={() => setEnquiryModalOpen(false)}
-        projectName="ROVERA (Devanahalli–Doddaballapura Road)"
+        projectName={enquiryProject}
       />
     </>
   );

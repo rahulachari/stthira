@@ -360,13 +360,31 @@ export default function RoveraView() {
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanPhone = formPhone.replace(/\D/g, "");
+    const cleanName = formName.trim();
+    if (!cleanName) {
+      alert("Please enter your full name.");
+      return;
+    }
     if (!cleanPhone || cleanPhone.length !== 10) {
       alert("Please enter a valid 10-digit contact number.");
       return;
     }
+
+    let waWindow: Window | null = null;
+    try {
+      waWindow = window.open("about:blank", "_blank");
+      if (waWindow && waWindow.document) {
+        waWindow.document.title = "Connecting to WhatsApp...";
+        waWindow.document.body.innerHTML =
+          '<p style="font-family:sans-serif;text-align:center;margin-top:40px;color:#333;">Preparing your ROVERA WhatsApp enquiry...</p>';
+      }
+    } catch {
+      waWindow = null;
+    }
+
     setFormLoading(true);
 
-    const clientName = formName.trim() || "Prospective Buyer";
+    const clientName = cleanName;
     const clientPhone = cleanPhone;
     const clientEmail = formEmail.trim();
     const clientConfig = formConfig;
@@ -386,7 +404,8 @@ export default function RoveraView() {
           privacyConsent: true,
         }),
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (res.ok && data.success) {
         try {
           localStorage.setItem("rovera_master_plan_unlocked", "true");
           window.dispatchEvent(new CustomEvent("rovera:master-plan-unlocked"));
@@ -394,15 +413,26 @@ export default function RoveraView() {
           // Ignore storage errors
         }
         setMasterPlanUnlocked(true);
+        setFormSubmitted(true);
+        setFormName("");
+        setFormPhone("");
+        setFormEmail("");
+        if (waWindow && !waWindow.closed) {
+          waWindow.location.replace(whatsappUrl);
+        } else {
+          window.location.assign(whatsappUrl);
+        }
+      } else {
+        try {
+          waWindow?.close();
+        } catch {}
+        alert(data.error || "Unable to submit your details. Please try again.");
       }
-      setFormSubmitted(true);
-      window.open(whatsappUrl, "_blank");
-      setFormName("");
-      setFormPhone("");
-      setFormEmail("");
     } catch {
-      setFormSubmitted(true);
-      window.open(whatsappUrl, "_blank");
+      try {
+        waWindow?.close();
+      } catch {}
+      alert("Network error. Please try again.");
     } finally {
       setFormLoading(false);
     }

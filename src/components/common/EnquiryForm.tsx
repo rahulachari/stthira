@@ -45,6 +45,13 @@ export default function EnquiryForm({
       return;
     }
 
+    let waWindow: Window | null = null;
+    try {
+      waWindow = window.open("about:blank", "_blank");
+    } catch {
+      waWindow = null;
+    }
+
     setLoading(true);
     setStatus("idle");
     setErrorMsg("");
@@ -65,15 +72,29 @@ export default function EnquiryForm({
       const data = await res.json();
       if (res.ok && data.success) {
         setStatus("success");
+        try {
+          localStorage.setItem("rovera_master_plan_unlocked", "true");
+          window.dispatchEvent(new CustomEvent("rovera:master-plan-unlocked"));
+        } catch {}
         const msg = `Hello ROVERA, I would like to enquire about ${defaultDevelopment || "ROVERA Sanctuary"}.\nName: ${name || "Prospective Buyer"}\nPhone: ${phone.trim()}${email.trim() ? `\nEmail: ${email.trim()}` : ""}`;
         const waLink = `https://wa.me/917013485016?text=${encodeURIComponent(msg)}`;
-        window.open(waLink, "_blank");
+        if (waWindow && !waWindow.closed) {
+          waWindow.location.replace(waLink);
+        } else {
+          window.location.assign(waLink);
+        }
         if (onSuccess) onSuccess();
       } else {
+        try {
+          waWindow?.close();
+        } catch {}
         setStatus("error");
         setErrorMsg(data.error || "Submission failed. Please check your information.");
       }
     } catch {
+      try {
+        waWindow?.close();
+      } catch {}
       setStatus("error");
       setErrorMsg("Network error. Please try again.");
     } finally {
